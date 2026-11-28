@@ -1,0 +1,522 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta property="og:type" content="website">
+<meta property="og:title" content="مزرعة الوراثة">
+<meta property="og:description" content="مربع بانيت وتجارب مندل على البازلاء والأرانب والأبقار. — محمد عادل | MASTER PHAGE">
+<meta property="og:image" content="https://mohamedabdelkader5454-creator.github.io/science-games/teacher.jpg">
+<meta property="og:url" content="https://mohamedabdelkader5454-creator.github.io/science-games/genetics.html">
+<meta name="twitter:card" content="summary">
+<meta name="description" content="مربع بانيت وتجارب مندل على البازلاء والأرانب والأبقار.">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+</head>
+<body>
+<title>مزرعة الوراثة</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lalezar&family=Cairo:wght@500;700;800&family=Fredoka:wght@600;700&display=swap">
+<style>
+/* LAYOUT: مزرعة نهارية مرسومة فوق كل شاشة، وتحتها لوح خشب واحد بعرض الموبايل (حتى 640px) فيه خطوة التجربة الحالية. مصمم للموبايل أولًا. */
+:root{
+ --sky:#bfe6ff;--grass:#7cc95a;--grass-d:#4f9a3a;--soil:#8a5a33;--barn:#c8423a;--wheat:#f3c64b;
+ --wood:#fff8ea;--wood-2:#f3e6c9;--ink:#2d2a1f;--ink-2:#6b6350;--line:#e2cfa4;
+ --dom:#d9661f;--rec:#2f7fc4;--ok:#2f9b4f;--bad:#d2443a;--coin:#f2b01e;
+ --fd:"Lalezar","Cairo",Tahoma,sans-serif;--fb:"Cairo","Segoe UI",Tahoma,Arial,sans-serif;--fg:"Fredoka","Cairo",system-ui,sans-serif;
+ color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html,body{background:var(--grass);overscroll-behavior:none;-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--ink);font:500 18px/1.6 var(--fb);direction:rtl;overflow-x:clip;
+ background:linear-gradient(180deg,var(--sky) 0,var(--sky) 180px,var(--grass) 180px,var(--grass-d) 100%) fixed}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:#2d5a27}
+h1,h2,h3{font-family:var(--fd);font-weight:400;line-height:1.25;margin:0;text-wrap:balance}
+button{font:inherit;font-weight:700;color:inherit;cursor:pointer;min-height:48px;min-width:48px;border-radius:16px;border:2.5px solid var(--line);background:#fff;padding:8px 16px;
+ touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;transition:transform .12s,background .2s,border-color .2s;box-shadow:0 3px 0 var(--line)}
+button:active{transform:translateY(2px);box-shadow:0 1px 0 var(--line)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--rec);outline-offset:2px}
+button:disabled{opacity:.5;cursor:not-allowed}
+.go{background:var(--barn);border-color:#9e2f28;color:#fff;font-family:var(--fd);font-weight:400;font-size:22px;box-shadow:0 4px 0 #8d2a23;min-height:56px;padding:6px 22px}
+.go:active{box-shadow:0 1px 0 #8d2a23}
+.gt{direction:ltr;unicode-bidi:isolate;display:inline-block;font-family:var(--fg);font-weight:700;letter-spacing:1px}
+.gt .A{color:var(--dom)}.gt .a{color:var(--rec)}
+[hidden]{display:none!important}
+
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:#2d5a27;color:#fff;box-shadow:0 2px 0 #1e4019}
+.top-in{max-width:680px;margin:0 auto;display:flex;align-items:center;gap:6px;padding-block:6px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.pill{background:#ffffff22;border-radius:999px;padding:4px 12px;font-weight:800;white-space:nowrap;font-size:17px;font-variant-numeric:tabular-nums}
+.top button{min-height:48px;background:#ffffff18;border-color:#ffffff40;color:#fff;box-shadow:none;padding:4px 12px;font-size:16px}
+.top .grow{margin-inline-end:auto}
+.wrap{max-width:680px;margin:0 auto;padding-block:0 18px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+
+.farm{display:block;width:100%;height:auto;border-radius:0 0 26px 26px}
+.farmbox{position:relative;margin:0 calc(-1*max(16px,env(safe-area-inset-left,0px))) 0 calc(-1*max(16px,env(safe-area-inset-right,0px)))}
+.sun{transform-origin:340px 34px;animation:spin 30s linear infinite}
+.cloud{animation:drift 26s linear infinite}.cloud.c2{animation-duration:38s;animation-delay:-12s}
+@keyframes drift{from{transform:translateX(-120px)}to{transform:translateX(460px)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.bob{animation:bob 2.4s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-3px)}}
+.mill{transform-origin:62px 92px;animation:spin 6s linear infinite}
+
+.plank{background:var(--wood);border:3px solid var(--line);border-radius:24px;padding:16px 14px;margin-top:-8px;position:relative;box-shadow:0 6px 0 #00000022}
+.eyebrow{font-weight:800;color:var(--grass-d);font-size:15px}
+.title{font-size:clamp(26px,7vw,34px);color:var(--ink)}
+.muted{color:var(--ink-2)}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+.steps{display:flex;gap:6px;margin:6px 0 12px}
+.steps i{flex:1;height:8px;border-radius:4px;background:var(--wood-2)}.steps i.on{background:var(--wheat)}.steps i.done{background:var(--grass)}
+
+/* المساعد */
+.buddy{display:flex;gap:10px;align-items:flex-start;margin:10px 0}
+.buddy svg{flex:none;width:64px;height:64px}
+.bubble{flex:1;background:#fff;border:2.5px solid var(--line);border-radius:18px;border-start-start-radius:4px;padding:8px 12px;font-weight:700;font-size:17px;line-height:1.5}
+.bubble.yay{border-color:var(--ok);background:#eefbe9;animation:pop .3s}.bubble.no{border-color:var(--bad);background:#fff0ee;animation:pop .3s}
+@keyframes pop{from{transform:scale(.93)}}
+.shake{animation:shk .45s}@keyframes shk{20%,60%{transform:translateX(-8px) rotate(-1deg)}40%,80%{transform:translateX(8px) rotate(1deg)}}
+
+/* البداية */
+.hero h1{font-size:clamp(46px,13vw,72px);color:var(--barn);text-shadow:0 3px 0 #fff,0 5px 0 #0002;line-height:1.1}
+.sig{display:flex;align-items:center;gap:12px;background:#fff;border:2.5px solid var(--line);border-radius:999px;padding:6px 18px 6px 6px;width:max-content;max-width:100%;margin-top:12px}
+.sig img{width:56px;height:56px;border-radius:50%;object-fit:cover;border:3px solid var(--wheat);flex:none}
+.sig b{font-family:var(--fd);font-weight:400;font-size:22px;display:block;line-height:1.1}
+.sig i{font-style:normal;direction:ltr;unicode-bidi:isolate;display:block;color:var(--barn);font-weight:800;letter-spacing:2.5px;font-size:14px}
+.lvlist{display:grid;gap:10px;margin-top:14px}
+.lv{display:flex;align-items:center;gap:12px;text-align:start;padding:10px 12px;width:100%;min-height:72px}
+.lv .n{flex:none;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--wheat);font-family:var(--fd);font-size:24px}
+.lv b{display:block;font-family:var(--fd);font-weight:400;font-size:21px}
+.lv small{display:block;color:var(--ink-2);font-size:15px;line-height:1.4}
+.lv .st{margin-inline-start:auto;color:var(--coin);font-size:20px;white-space:nowrap}
+.lv.done{border-color:var(--grass);box-shadow:0 3px 0 var(--grass)}
+
+/* اختيار الأبوين */
+.trait{background:var(--wood-2);border-radius:14px;padding:8px 12px;font-weight:700;font-size:16px}
+.mission{border:2.5px dashed var(--coin);border-radius:14px;padding:6px 12px;font-weight:700;font-size:16px;margin-top:8px;background:#fff8dc}
+.who{font-family:var(--fd);font-size:21px;margin:12px 0 6px}
+.opts3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.org{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 4px 8px;border-radius:16px;min-height:150px;line-height:1.3}
+.org svg{width:100%;max-width:96px;height:auto}
+.org .k{font-size:15px;font-weight:800}
+.org .gt{font-size:22px}
+.org.sel{border-color:var(--grass-d);background:#eefbe9;box-shadow:0 3px 0 var(--grass-d)}
+
+/* مربع بانيت */
+.pun{display:grid;grid-template-columns:64px repeat(2,minmax(0,1fr));gap:8px;margin:10px auto 0;max-width:380px;direction:ltr}
+.ph{display:grid;place-items:center;border-radius:14px;font-size:14px;font-weight:800;color:var(--ink-2);direction:rtl;text-align:center;line-height:1.2}
+.chip{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;margin:auto;font-family:var(--fg);font-weight:700;font-size:30px;background:#fff;border:3px solid currentColor;
+ touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;box-shadow:0 3px 0 #0002;padding:0;min-width:58px}
+.chip.A{color:var(--dom)}.chip.a{color:var(--rec)}
+.chip.sel{background:#fff3c4;transform:scale(1.1)}
+.pc{min-height:92px;border:3px dashed var(--line);border-radius:18px;background:#fff;display:flex;align-items:center;justify-content:center;gap:2px;font-family:var(--fg);font-weight:700;font-size:34px;transition:background .2s,border-color .2s;padding:0;box-shadow:none}
+.pc.hot{border-color:var(--wheat);background:#fff8dc}
+.pc.ok{border-style:solid;border-color:var(--ok);background:#eefbe9;animation:pop .3s}
+.pc.bad{border-color:var(--bad);background:#fff0ee;animation:shk .45s}
+.pc .slot{width:32px;text-align:center;opacity:.25;color:var(--ink-2)}
+.pc .slot.f{opacity:1}
+.pc .A{color:var(--dom)}.pc .a{color:var(--rec)}
+.corner{font-size:14px}
+.ghost{position:fixed;z-index:50;pointer-events:none;transform:translate(-50%,-60%) scale(1.15);margin:0}
+.punhint{font-size:16px;margin-top:8px}
+
+/* التوقع */
+.q{font-family:var(--fd);font-size:22px;margin:12px 0 8px}
+.ans{display:grid;gap:8px}
+.ans button{text-align:start;font-size:18px;min-height:56px}
+.ans button.ok{border-color:var(--ok);background:#eefbe9;box-shadow:0 3px 0 var(--ok)}
+.ans button.ng{border-color:var(--bad);background:#fff0ee;box-shadow:0 3px 0 var(--bad)}
+.exp{background:#eefbe9;border:2px solid var(--ok);border-radius:14px;padding:10px 12px;margin-top:10px;font-size:17px}
+.exp.ng{background:#fff0ee;border-color:var(--bad)}
+
+/* الأبناء */
+.kids{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:10px}
+.kid{background:#fff;border:2.5px solid var(--line);border-radius:16px;text-align:center;padding:4px 2px 6px;line-height:1.25;min-height:118px}
+.kid svg{width:100%;max-width:80px;height:auto;display:block;margin:0 auto}
+.kid .gt{font-size:19px}.kid small{display:block;font-size:14px;font-weight:800}
+.kid.born{animation:born .55s cubic-bezier(.2,1.6,.4,1)}
+@keyframes born{0%{transform:scale(0) translateY(30px);opacity:0}100%{transform:none;opacity:1}}
+.kid.wait{background:var(--wood-2);border-style:dashed;display:grid;place-items:center;font-size:30px;color:var(--ink-2)}
+.tally{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+.tally div{background:#fff;border-radius:14px;border:2px solid var(--line);padding:6px 10px;text-align:center;font-size:15px;font-weight:700}
+.tally b{display:block;font-family:var(--fd);font-weight:400;font-size:30px;font-variant-numeric:tabular-nums}
+.res{background:#fff;border:3px solid var(--wheat);border-radius:20px;padding:12px;margin-top:12px;text-align:center}
+.res .big{font-family:var(--fd);font-size:34px;color:var(--barn)}
+.coinfly{position:fixed;z-index:45;font-size:28px;pointer-events:none;animation:cf 1s ease-in forwards}
+@keyframes cf{to{transform:translate(var(--dx),var(--dy)) scale(.5);opacity:.2}}
+
+/* اللغز */
+.parents{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.pbox{background:#fff;border:2.5px solid var(--line);border-radius:16px;text-align:center;padding:6px;line-height:1.3}
+.pbox svg{width:100%;max-width:100px;height:auto;display:block;margin:0 auto}
+.pbox.unk{border-style:dashed;border-color:var(--rec)}
+.pbox .gt{font-size:24px}
+.qmark{font-family:var(--fd);font-size:56px;color:var(--rec);height:96px;display:grid;place-items:center}
+
+/* المتجر */
+.shop{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;text-align:start}
+.shop button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-height:76px;font-size:17px}
+.shop button small{color:var(--ink-2);font-weight:700}
+.shop button.own{border-color:var(--grass);background:#eefbe9}
+
+/* مودال */
+.modal{position:fixed;inset:0;z-index:30;background:#1f3a18cc;display:flex;overflow-y:auto;padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.modal .plank{margin:auto;max-width:560px;width:100%;animation:pop .3s}
+.laws{display:grid;gap:8px;margin-top:8px}
+.laws li{background:#fff;border-radius:12px;padding:8px 12px;font-size:17px;list-style:none}
+.laws{padding:0}
+
+/* النهاية */
+.namebox{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.namebox input{flex:1 1 200px;font:inherit;font-size:20px;padding:10px 14px;border-radius:16px;border:2.5px solid var(--line);background:#fff;color:var(--ink);min-height:56px}
+.cert{margin-top:16px;background:#fffdf6;border-radius:10px;padding:10px;box-shadow:0 14px 30px #0004;animation:pop .5s}
+.cert-in{border:4px double var(--grass-d);border-radius:6px;padding:18px 14px;text-align:center;position:relative;overflow:hidden;
+ background:radial-gradient(circle at 10% 10%,#7cc95a18 0 60px,transparent 61px),radial-gradient(circle at 90% 90%,#f3c64b22 0 70px,transparent 71px)}
+.cert .ce{font-weight:800;color:var(--grass-d);font-size:16px}
+.cert h2{font-size:clamp(24px,6.5vw,34px);color:var(--barn);margin:2px 0}
+.cert .cn{font-family:var(--fd);font-size:clamp(30px,8vw,42px);border-bottom:3px solid var(--wheat);display:inline-block;padding:0 16px;margin:4px 0}
+.cert p{margin:6px auto;max-width:44ch;color:var(--ink-2);font-size:16px}
+.cert .cp{display:inline-flex;gap:10px;align-items:baseline;background:var(--grass-d);color:#fff;border-radius:999px;padding:4px 20px;margin-top:6px;font-weight:800}
+.cert .cp b{font-family:var(--fd);font-weight:400;font-size:30px;color:#fff3c4}
+.cfoot{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin-top:18px;flex-wrap:wrap;text-align:start}
+.cfoot .dt{font-size:15px;color:var(--ink-2)}
+.cfoot .sig{margin:0;border-color:var(--wheat)}
+.peas{font-size:26px;letter-spacing:4px}
+
+footer.sigf{max-width:680px;margin:0 auto;padding-block:4px 26px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;justify-content:center}
+footer.sigf div{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 10px;color:#fff;font-size:15px;background:#00000026;border-radius:999px;padding:6px 16px 6px 8px}
+footer.sigf img{width:34px;height:34px;border-radius:50%;object-fit:cover;border:2px solid var(--wheat)}
+footer.sigf b{font-family:var(--fd);font-weight:400;font-size:18px}
+footer.sigf i{font-style:normal;direction:ltr;unicode-bidi:isolate;color:#fff3c4;font-weight:800;letter-spacing:2px;font-size:14px}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:40;width:100vw;height:100vh}
+.err{background:var(--bad);color:#fff;padding:10px 14px;font-weight:700}
+@media(min-width:560px){.kid{min-height:132px}.org{min-height:170px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+
+<div id="app" dir="rtl" lang="ar">
+<div id="errBox" class="err" hidden></div>
+<canvas id="fx" aria-hidden="true"></canvas>
+<header class="top" id="top" hidden><div class="top-in">
+ <span class="pill grow" id="hPts">⭐ 0</span>
+ <span class="pill" id="hCoins">🪙 0</span>
+ <button id="bLaws">قوانين مندل</button>
+ <button id="bSnd" aria-label="الصوت" aria-pressed="true">🔊</button>
+</div></header>
+<main class="wrap" id="view"></main>
+<footer class="sigf"><div><img src="data:image/jpeg;base64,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" alt=""><span>إعداد المعلم</span><b>محمد عادل</b><i>| MASTER PHAGE</i></div></footer>
+<div class="modal" id="modal" hidden><div class="plank" id="modalIn"></div></div>
+</div>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{const r=a.slice();for(let i=r.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[r[i],r[j]]=[r[j],r[i]]}return r};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const AV='data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBAYFBQUGBgYHCQ4JCQgICRINDQoOFRIWFhUSFBQXGiEcFxgfGRQUHScdHyIjJSUlFhwpLCgkKyEkJST/2wBDAQYGBgkICREJCREkGBQYJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCT/wAARCADIAMgDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD1dYxtyKp3PGa0QuErNvcjNckNjrZnyGmYzSPndT4hV2JFCU7bUgWmTuIYmdgcKC35DNVYm5h+J/Elp4d097md8lc7VB5JrwrxF4pn1OYy3EsjIQWVGOR17fnVvxv4zn1y/eMqgjVyYlUHkHpznn8q4kukUwlaTzpGzheQox65/wA8VrGNhDZb6e+mGGYLGRtUA8D+vvSRPFA0h8yZnVfkLuOnpjp71A8rzzA7hvznA9B/TmmC0Mh2MFXBxx245qmJFmOeVyJNqsCflZv4CO+D6cc+9QzXMj5THlYO3cBnH0z3+lPS1kUrCoO7pkU7yJYf9cH3A4G6p5kVyspOTEzjBLE8ZP8AOn21tsiZ5SztIRgLyx9ac1nNOzBOo/PrUjNOvyqhRQPSndE8pYTTw8HmTBYYlI+TOQPYk/eJ/wAii5kNwoit4lMan7xHBPoP8aqNI5kVpiZAnKoeg/Ck8y4uHaSWTykySQvX6CncZbw0ICvLHkYb5gSc+uKYqrKcCUEjptGapSHpkBF67N+0n69zT47y4bEcLBAODjj/AOvRcRoras0YlJYDO0sB788VNHJEmXdw7DgDd0P4VSDb5fLleSdwOiElfyqdYgGVGh2L1P3Qf507hY6jwj4kbSNSQxMXjXl0Jx+IPqM173p19HqFnBcROHWVA6njOK+XVkmsJluM5QnbkDr7mvS/h/46e1kS0unD2wBCuPvJ3PPcd8flUTjfUcX0PX2GajK81JkFQVIIIyMUzFZIoNvGaKUGimI7Pb8vNZl7yTWpMwUVk3TbiayitC2Z0nWnR0jj5qclWhMmHSvPvir4nuNFtFtIsILlSDJuxtHeu/I+Xrj3r59+J95LeeJ7yymlDJGcLKpyQMA4FaRV2QzjLqcw+Y1qTIzJn5Wyw9efSsrc0wVykjMRwMcZP8617PQ5ryVltsogTnPU81678OvhjEsqajfQK6xACNZOefXFFWqoI1o0XUdjzPw98Oda1V0d4HhtwAxDDBP4V2lt8LZooEYWnmSuxC7zgfX3r3K30+JEI2AZqdbaJdvHTpmvOlXm9z1aeFpx0seR6X8M0aJWngCMpyHK5JJ7fSrNx8NYZVdZIw2DkMoH8vwr1hY1xwoxSSxxngKPyrJzl3OhUo7WPCtS+FwBf7MrK+PuAcn8e1YV/wCD2tozGYgjqBhZM5+n+eK+hZrRGLEqGJP5Vhap4fgucs6ndnKse1CryW5MsNF7I+d/+EaZWlcxtJhsYxgjjoKqNoLbXMUedpxjoR+Br2rU/CfmmTcxb3jG049OtY8fhOTMm2If7LMdrGt44k5pYPseRNoLXCN5YZmByQwqkdOngz5qyKB0I5zXvEPghZFH7tQEwVcHDAj8Oaq3ngZbst+7CMgznHXpVrF2ZlLA6Hhqb4gcx3H+6rYz+VNZtzbmUDIxsYkkj25r0/Uvhybg71i8sqcfWuK1Hw3dWIxPG3l5PIXaR/jXRCvGRy1MNOBmwXVtJEsT7kY8gdvyPP8AWtOzkSxO9V3A5xwMfT06GsHYIJ1MoJCnC8YJ96u2DvGDEVIX+AZ6D29q6LnMfR/g3Wk1TTo0U7hGoG4jBI5x/LtXQ4ryf4UXrXWquqM5SJCjDPAHPP516zisHuWMIopxopiOpnkLLWbOSM1aDFlzVS4PNZrYsq5yeaetR96mQVSJZX1RgmnXDNIYwImO8fw8da+dHt5NZvGO8yMD8zEZLnNe4/ES6+y+FbsoxDuBGADjOTXmGg2JiljlC/MxCEepP8utaxlypsIx5nY6HwZ4WS8mhIXhSAwI4A/zmvXobeOGNY0ACqMADtXO+FtPSzRHCBSU+b3buf1xXRecoBH6mvLrVeaR7VClyxAgg4HNLgHoDQHGMcZ9aaDtcjOax5jqSFLOvHammTaeRUp2kcdfeq8i44waLXLQ2ecFRzz61Cy+YpwfpT2RR97r2pjbQu3IJqHEdyhPbB85ALDvUKQkEg96vsrAZX8qgYBTypBNQVYBEAOMVHJGu8YH41JvJGFz9aiJOD6iqRLSGtaRyZG1T65FZWp+FLTUoSrxKSOlbkGM89TU6rk57VrCRlOCPCvHHwsmjWS7sU5XLFB/SvN4/MkDIwKlDtJx8y85/pX1xc2iXKFWA6YP0rw34jeFI/DWufao1VILwFgRwFYV6VCb2Z5GKope8jqPhLpUlppktw6KEuXDjK/N9Cfbr+NeidK5P4bRyL4Wttzo+M8r256V1Wat7nGBooooA6GP7lUbokGrecLVO5YHNSMrBsmrERzVZetWo+acRM4r4l3kkradpkZXa7mWQ+oHA/U1z2nWxSWOJHDSu4lUdeDkf0FXvHNyZPGMMAYhYrdclvVielWvCsEMmoRGUKuxeGbjv0zU1ZaWN6ETurPEduiKCAFHWrKbi3QYqqA6t8ucHvV2MBU3MQMda8qzbPaukh69ctz6UnJ7c9qzdV8U6VpA2zTK0p6IDz/9asR/iZYKrF1EKrwNx6mtVh5Mn6zCJ16yYP0p+SAT2NcKfiZpG4RpMHZuuO1bVl4ntbzbtmQ7h0zSdCcdWVHEwkzXYGQc8Y4B9ariMqSCT7ClN2JY8jqDTEmJG7IAFZ3fU6tGroN5RhnNOYKwYE8j1FISrcn17U0yiTHp2yaYrETwFOjDBqIqSc4BA9KlYE8c5+vShQMdcfWi4nEbEOeePY1aUELz0xUAxg8ZFTo2eBycVUbGUkMBO7+lcb8VNH/tHQPtG3Jt2DZPYGuzIGc96x/GcinwzfrIoKmOumlKzscdeN4swPhuIk8NpFCrhY5GUlmzuOetdT3rnvAdubfwxZ5bIcM459Sa6DIrtlueOSDpRTQ1FIDbc4WqExy1XZT8tUJfvGoGNXlgB1rSW08qEsZFZ1HKLzistpPKjklPGxGbP0FYXhGO6jkubsSuVdCzqxzuJ6fjXNWxDpyUUelg8Cq1OVST20OX8d6zp9h4nO2zaW7ukj2Tgg+WoGOAenOfesi+sNQ8Rxo9jB54g5kjD/N+APU9a9G1HQLHVQbtreI3KxlUkKgsM+lR+CNIWLT3uWXDTS5+gBxTWLbjdClgYxnyvY4LVNX01RaxeFYtdsrppMPFJdl1x2VQMknPuMY/K5dXfim1i8u+8QOpccwgea6/VuAD+JqXwhpTNqGq6qFzsleC3OPukklj9cYH4mrt3pDZEjOWx6npW7qRTsc8acmro4K9nlumIbU7kMOCWjxu/HJrFv7C5nlEcN/Cf4im4j/Cu9bTtMErG8uU3DjZ3P0AqWLTdJe2MotZQmCGYx4oeIS6AsPKW7PJbmx1O2cyNEzjrlT/AEp2neI72xlQiWdSnPBzj8K9Nk03T/LJCtHnsVIFZdz4ZtLwnyigbGOxoWIjLRg8NKOsWbnh34jLdW5ilf8AfYBBzjd6g+9dnp3iJbuLhvvHHHavG28PTWd2kZPksf8AVvnhz6V3/hTSbsLEZpAfL5IHf61x14xWx6OFqTejPQIp08tCrde5pwmUKSSOKou6xqSBgKMYHSuO8TeLH08SLGclu1c8YtuyO6pU5FdncNfxBx8wx70st9A2GVga8KuPiJcJuUMxbtk5FZy+PtRDlhOw9gRiuyGFb3PNqY9LY+ifOUj5GGMZqWOTbgjvXgOnfEzUYWG+UlScc9veu/8ADfxEhvTDFKyhn4BzwT6exonhWthU8ZGWjPQSSxJB6Vz3je7EPh26B/iG3it22uI7qPfGeD71zHiqMX19p2lnkTT+Y4/2V5P8qVOL5kOtNcrZp6NaNY6TaWzYBjhRTj6VaNSFegAxTSua7TyBgY0U9Uopiubky8VScc1pyJxVGZMGsyildqZLO4jUZLRsB+VN8NW6QaUjuwXzu59Bx/jU44cZ5FZXiG6ls0htbdcIqBQBXn4yNpqR72Vz5qLprvcvSzQLK8cUiSrHwxQ5wcZwa0dLtBbadb23Rgoz9T1/nWJoPhxNL04Xk5drjUHVnQ9EHOPxxmuiiy7oB6ioh7sdSqtnPTocj4ZtoxoZMUYSOa4nlCjsDIwH6AVl+ImeKFyBIFH92ul8MRD+wreMDlDJGw9GV2B/lT9S0z7REVZARVSfvsyjFcqPFZdQvbq7W3061jtWL5M0o+Y1UvtW1qCWW1uL59pO10QAA44r0TUtGEUhJgPAODiuWv8ARYp33zW7mT+8CQcfhXXCtDscFXDVHqmQ6OmtapbyzRSxNHAQu2QYLDHrUliJRdbpIzDLnlc/e/xrQhuLuKzSxtUaKBegVAM/U9c1Pa2M0h82RZNkA3sx6ADmpqTi9i6VKcfiZZvNKTVdMlhkGDsLK3dWAyDWN4avvGGtru0qW2CIdrF4x8xHc8Vo3HiMR6Zd3cEYSJUMaKQGaVj8oAwcDn8a77wF4b/4Rzw9b2kgX7QV3zHHVzyfy6fhUL3Y2ludMI+0neL0scXfa34z04Muo6NaTpwDJCdpP5H+lcZqeqQarPLut5Y5M7fKIySa9w8QWkc9nLDKNu5SM/hXiNg0dw99fSAyK8hWMjv/AJ4pw5Wm5LYWJUotKL37mcugwzEGcwRn+6Bn9eKkPgqzuRmNFYf7P/66h1Oea1G7yRgtgZP41PY69Hbxgy2pJ/vQvyproSna8TznVpp8syheeCoIDuAu0A6lQGAqCy0+azKm0vEZgchZFKnj9K7nTdaS7QRRyLcO33opV2uv40k+h22o4ntcLz8w6EGiNdp2mipYdNc1Nmr4D8Wx6eWtNYk+zrMRskkJ8sHuM9BXQ6fIuq+LLq9ikWSCxiFujqdyszjJwR7VxGm2Utld7fLLqWDMjAEMPTHetLxZ4U/sCwi1vRpZrXygDcxxOVAz/EuOgBPIrRRi3dETnLl5WejtioyK87sfF19baCNSHiWyvLhAPM027gImB3Y+Vh94d8+ldvoN/Nq2j2l9PCsMlxGJCikkDJ46+3NUYWLyiinqtFMR0Eh4qhOetX5+BxWZOayRoQkfNmq+saVJq6rLauiSW5HmBs9PwqcHFXoCTE80fD4Ckf3setc2KjdJ9jvy6ryTa7lA3y3UttEr7hHuJA7MoA/rV62k5I9ehrnvtcK+I2t4YvJHlF2B7sTj+lbUUmCVJ5rma91Hde82V7NP7N1a8s2+WK6Y3kB7HOBIv1DYb6PWi7oVORVDUbf+0I0j8xopUYSQyr96Jx3H4ZBHcHFRLqMloFXVbcwY4+0RqWgb3yOU+jfmahty2NFFR3LE0UMhO5FJrOl0zziSkQ/Kte3MF0vmQOky/wB6Ngw/SpJJUXhcAVLTW5oop7GHbeHIiczDI64FS3ltDZwnYirH/EAO1X2uANx3dvyFcpqmsz6tINO0WQkzErLeAZWJR12f3m9+g9zxVwTkyJpLRblC20iLxB4it7e0t1j0vS5BNK4XAluOqoP93qfQ4FemRRFY9xODWZo+nQaZZxWlrGI441CqOp9SSe5JySe5rUkc7SB2ro3dwpw5FYyNa3SxsndwRXhXhfS9UngURQKlsWlD7sH5ldhjnnP0r3q+xNFjup61wWgWYsNX1axJHlxXjXCA9dsq5/LdupqXLF2MMRT55RucLdaX5haOdXUZzxzg1Ho/h22F8Gvbs/ZQc4jQhm9vpXpupaLDKdyoCDyayZtBVhtjUI35UoYho56mBjJ3aOd8S2+m3e2ayjkW6jICui4/P1qPw/qF3eShLmMx3EfyvxgSL2NdMuiTqAGwwrQs9GQsSUG7OeaJVrxsKOH5ZXRFHa7Ue4W3ed0XIjjGWf2FVtb1HxFqWi3Zm0hLGwWJ/O85gXZcHpz647V1CRfY4QykIwIG4joO9V/EBj1KyttNjZimozLE7KcExr8zkfguM+9dGGfu6nPioO91scz4H8DaZd6HFqGp23nzXLF1VmICoDgDA9cZrvY4Y4YlijRURAFVVGAoHQAUW9tFa28UEKbIolCIvoAMAVIa6b3OFjQKKMiimI35ulZNyOa1Z+lZk4yTWJoVwOamileDLJ6dPWo1XmnOypGzNwAM0OKkrMcJuEuZHEjWUufGl5JKkiCONVXcMdPb8a7GM78PnrXj9tqcl14yu5XYFTcMNwzyAQB/KvWLK5jMYCnK5wnOSQK5MRDlskenhqnPeTNSCNSQ3erSLnkZHuKqQlQMdat+cqr+FcR6cdiheaJp0rmV7OISHrJGPLb/AL6XBrMn0sRL+6vtRjGeB9o3j/x4Gtqa6GDg5FUXBm56Uc72RahHqjn7jTFu5xDcT3V0rfwTy5T8VGAfxBrbsre106NSAu4Dk4/L8Pas3UC9g4uFHyrnP0rhPFHiPXJ5hb6LjzX43Fd2Pwqoyk9Li5YxV7HrlvqEUq4BAzwCKnd0JBEgPqK808NXGsaZYxwa1NHPNgt5qDbg+hH9a2ItfDsdrZqnKQ4tW10OqkdOVJFcdrMB0vWl1TpCyeVcnrhM8P8A8BbGfZm9KjPjGwe9+zC9iaYfKUDcj/6/tWpdTpc2iPkElseoII6VSm7WZjOKk7xLMLZGD0NJ9iVzuU4NZlpa3mloEtkF1aj7sBfbJEPRWPDL6A4I6ZxWgutWUR/0vzrJj2uYmQf99fdP51LhfVDcl9rQnEARdrKM1ZhtkA3DGarDULSdQYrmCXvlJFP8jUUur2lmB511CpPRdwLH6Acn8qIqV7GU3G1yXUIluGS1JwG5P0qtpaC+vn1FebaFDbWnoy5+eQfUgAey+9Iltc63kzRSWlm/DhvllnH93H8C+v8AEfatpIkiQIiqqqAFVRgADoAK9OjDlV2eNiKvM+VdBDTCwFPNROK2OUazelFNooEdDNVGUcmrkx4qm5OahGjIsc0y8KLaStJnYFO7A7Y5qUUsiB4nQgEMCDke1Aj5z068aHX53c5UysMZ6/Metel+H9UJlW28zKQIFDngnJ9e31615Rff8S3xDqEci7tkz7c/7x5rrdCuRJEJVUgqw3OTzgZz7d+n0qMRG+p1YaVtD1yz1BJcMMBCPlJ7nPSrc0m/5V781y+gXovY1YbSqHkA559f1q9rOrx6faM4Y5bgEdhXlSi+ayPapzXLc0ZrqCAiJ5F3noM8k1JHcwtja4OR+VeVXnjwQM4EmyUAgtnp7CjTfF0tzmC23yM5HJfLDNbqhZGH1u7seiajd2pkMLMDkc+gHv6CuWXW9OF8YbZoh5fLuMD3rB1HUruSF4lQmRBuXcOGOP6fzNYFvYX8kAmhjd3yAxVep6k/X/61WqUUtQliJvRI9OW/s9XhbyigOcH2rLuLK3jO0yhSc55rhdK1aezvtiAoseS5BJGc9yfSmNrdzduWVmzvIL/7OP51Coa6DeK0szal8PpJqUi2uxlyHJHUGu3060mSBEkP3OR9a4zwlqgRljuTukdiN2MEDsD+lei2ssMsalGBOOlKcLaGlGomixbDeB+taCofL2Zwp7VRjxG3TGatiTA9KxTtobuz2Kl5plnOS0tnayH1aFSf5VDbWVvasPs0MMJOFzGgU/pVm5mwpX0qjp14l3qzQJ8wgj3yH0YnC/pmtqMXOXkcWJqKnFvqbYAAAHagmlprHFeojwhpqJjipGNQOetMQhNFNzxRQB0MvIqo/Wrsg4qo61miyNRUi5IwBkniq93dwWFtJc3Mixwxjczt0Ap/wx16PxhqV9c29oy2NiRGs0h5kkIzwO2Bz+IrSFOU9VsRKSR4B8XdHbSvFX2lUdIpxlj0GR1FRaPqYYxovzQsMZHGDjk16j8XfCMl7p11bBQ9zbymRGfqwPv7g/pXgVldvZg2rPyvBJPKnuKi3OnF7o6H+7kmtmeteHNWSOZrZeisAT0yCcDPrTvHuoNPbQwQsd4YYCHqScf5NcDpmou33MqQFOeu7B6f59a7CWWO5VS7jORhgMk4xXHUhyy5jvpVOaPKc5beDrrVZz57eWDzgfSul07R7/wuAsFtDdowyJW+V846H1rr9LtEaNXO0nFaq28RTDLxXK68m7PY7qeHgtTiTPflYy9gybM/Mqh8A9elXtP1aK2UCJ4yp4ZQMcentXTi2iByABxWde6Zp90x82JCT0ZeD+dO6Z3QpRtdMzL628OXFthrQxu/VYzgGqclpokdosEFq67VOw571dXwjCZN8V7cKvoSG/nVS88M3EeZF1JjgfdMYxTS8yJ0VvZHHw2dzpbS3Uj7F3nbzwT6ityLXcuq+YY2UBvqen+fpVe4t9YKJA1pHeruODu2bR+tYGqaXrNzczTeXHbqv8KtkfhXRzJ/EeVOm6b909V0fX4tQRAzgE/5/nmt9Zv3JY/w14b4b1K8F9bWx3HbKF3DPTvXpusa4LSILGSxK5ZQMkc1jVp+8rGlGt7rbH6/r6WsJkR+ASp/Kk+GyfaLG71QksbyYkMeuF4FeceJb65vpo7G3OTLLtIB5Zm9Pzr2fw7pSaJotpYRjAhjAJ7k9zXdRp8sbnl4qq5SsaBpppxpprZHKMaoHqdhUbCmIhxRTwuaKLAdBIaqzyxwRvJK6oiDLMxwAPWpby4hs7eS4uJUiijG5nY4AFeL+O/iBNrMjWViTHYg8k8GX3Pt7U6NF1HpsE6iiRfELx2dalNnZsy2MZyOxlPqfb0Fehfs263FLoepaaNomhufOI7sGA5/TFfPtzOW5JNdD8MfGbeCvGFpfSORZTfuLodthP3vwOD+delyqK5Vsct23dn1J400U39r9ugXfNEuGUD76f4ivlT4meFjpepDUrWILFOGLbRwp9T+lfY9vcJPCsiMHjkAZWHQg15v8SfBMV1bzSxxk20oPmIo/wBWfUe1ebXg4y9pH5noUJqcfZS+R8uWV1ldpYD5cDP+eK7DRbuNyplzKQn4D0rkPEOg3Wg6pIsoKwljhx0weRVjQtTEUpCOQQMDIxk1nUipxuiqU3TlyyPdfD8iXFsuzIQHaM9c1suCFZQuK848Na20FtEzSlgZAAF75OOBXodnfxy2/mSSAgqWL9sV5FWk0z3KNZNamTqF5JbbsD5Quc1zM3iqNXCyq8bZIx15rq9ThjvyRyFXnOMbjj+lcJrdgkEG6Aq21/nz+f8AKnTim7MqpJpXizfsdfikbYswBz271sCZJI/mYtx2rk/Dvh/hndgXDDj0rrbfTzbp13UptJ2RUKk2tWJHF8vCgDtVG8tY2tpFIxkHnFacm84UDaK5rXdbjtn8jdnPBxUxi5PQmpNRV2Y2mta2Ec8iIHIfjp0PP+PPtWJqmu58wq7ZduWJ7dOP51W1XWniVowNo3bmHYH/ACM1B4V8P3njLWfs6llthzLL0wvtXqU6XVnj1q9tEdh8LvD7avq765dRloLc/uP7rNzz+Fev1T0zT7fSbGKztYkiiiUKFUYFW81ucTd9Raaw4pGNJu7UxCGozjNPY1E1ADhRTQeKKYjyPxl49vvEUhjZhDaofkhU8fU+priZJ2dsnPPemTzmU8H9KgMmMgV6tlFWjscmr1YrnLetQyAMCOtP3HpnjvTHxUMo+kP2fPHw17Qj4evJM3umqAhY8yQ9j+HT8q9clQSRlHAIPGDXxB4X8TXXg3xDaa1Zsd8D5dB/y0Q/eU/UV9o6DrVp4j0e11OykEkFzGJEYehFc80axZ5J8U/hvDJa3Fzbo0kTZbywM7G7YHp/Kvna6tJdEv2hIwwwMkYJr7mvIVlUqwBB9a8P+KXwyiminv7NDgDJjX+E+v056VyOPs3dbHWpe0VnujyPTdUklEWZz8jbgq+3vXYad4u850toT8iDGFPU5zXl9zaXOkTCKRSpPIPqKntNWNs29XIZuOOlTKmpaoIVpRdmesv4vlxJA0heSIqMDpjHJ/HmsrUL9JbUSI+6Rl3EA9yR/wDqrhE1mRZhIWJYjDEn73al/thmIyRtUkqB2FZewsdKxV9Gep2+rxrbr5RVdoAAHUsOoq9H4z8qZbaRRvI3KDXlMOuvC29mJUc4BxU0urrcQNJKRjGBj9B/Os3hlfUv62+h3ur+MAyoYJTyGBJwORXAan4gm+0Ru0gLHkn0rPl1Fpi7s2zIwR6nGKn8NeGNR8VXGYkYwq2GdumM9vWt6dCMTmq4iUi34e8O3/jPUmjjwkKcyMTjgenvXvXhzw7Z+HdPjtraJAyZBfHLfjRoGg2fh+wS0tYlUJ1YDluc81pFq0b7HO3ck34pN9RF8Um6puFiYvmkzUO6l30cw7EpNMJpN3FMLYp3FYdmimbqKYrHzGJi6Bl6Hkc9qYCSaKK9Q5R+78qbjj1oopMCvMNy17V+zn8QDZ3T+E72UeVJmW1LH7p/iQfz/Oiis5LUpM+hpQGXIrJ1C2WZCrKCDRRXNI3ieT+PPh5bXgkuba3U8EGIL0z1K+9eOax4EnjG+yPmocYHQg96KK4Kk3TknE76UFVi+boczc2dzCxt5EYMp3A9c1A8rkBMHPSiiuyDutTimuV6EkTvIoQ9zzUix3EreVFHI+84UBe/pRRTk7IS1Z2Ph34c6hqahr0i3i3AFX+8fy9xXu+meG7Pw7pdlFZRqscsQc4HVuhoorlp1HPmb6HVWpxhGPL1LBOKYWooq7nONzmlzxRRSKQU0nFFFJAG+gtmiiqQhCwFFFFO4j//2Q==';
+
+/* ===== الصفات الخمسة (حرفي) ===== */
+const TR={
+ color:{org:'pea',rule:'لون البذور: الأصفر سائد (Y) والأخضر متنحي (y).',L:'Y',l:'y',d:'أصفر',r:'أخضر',name:'لون البذور',orgName:'نبات البازلاء'},
+ length:{org:'pea',rule:'طول الساق: الطويل سائد (T) والقصير متنحي (t).',L:'T',l:'t',d:'طويل',r:'قصير',name:'طول الساق',orgName:'نبات البازلاء'},
+ shape:{org:'pea',rule:'شكل البذرة: الملساء سائدة (R) والمجعدة متنحية (r).',L:'R',l:'r',d:'أملس',r:'مجعد',name:'شكل البذرة',orgName:'نبات البازلاء'},
+ rabbit:{org:'rabbit',rule:'لون فر الأرنب: الأسود سائد (B) والأبيض متنحي (b).',L:'B',l:'b',d:'أسود',r:'أبيض',name:'لون فر الأرنب',orgName:'الأرنب'},
+ cow:{org:'cow',rule:'قرون البقرة: عدم وجود قرون سائد (P) ووجود قرون متنحي (p).',L:'P',l:'p',d:'بدون قرون',r:'بقرون',name:'قرون البقرة',orgName:'البقرة'}};
+const LAWS=['الصفة الوراثية بتتحكم فيها جين ليه أليلين (نسختين)، واحد من الأب وواحد من الأم.',
+ 'الأليل السائد (حرف كبير زي B) بيظهر أثره لو موجود ولو نسخة واحدة — يعني النقي BB والهجين Bb شكلهم واحد.',
+ 'الأليل المتنحي (حرف صغير زي b) مبيظهرش أثره غير لو النسختين متنحيتين (bb).',
+ 'الفرد النقي: عنده نسختين متماثلتين (BB أو bb). الفرد الهجين: عنده نسختين مختلفتين (Bb).',
+ 'مربع بانيت: جدول من 4 خانات بنوزع فيه أليلات الأب والأم عشان نتوقع نتائج التزاوج.',
+ 'النتائج الثلاثة الأساسية (حرفيًا): نقي سائد × نقي متنحي (BB × bb) → الجيل الأول كله هجين Bb وكلهم شكلهم زي الصفة السائدة (100%). هجين × هجين (Bb × Bb) → النسبة 3 سائد : 1 متنحي (25% BB و50% Bb و25% bb). هجين × نقي متنحي (Bb × bb) → النسبة 1 : 1 (50% Bb سائد الشكل و50% bb متنحي الشكل).'];
+
+/* ===== علم الوراثة: كل حاجة بتتحسب من الأليلات ===== */
+const isA=ch=>ch===ch.toUpperCase();
+const norm=(a,b)=>isA(b)&&!isA(a)?b+a:a+b;            // السائد الأول
+const phen=(g,t)=>g.includes(TR[t].L)?'d':'r';
+const kinds=t=>{const T=TR[t];return[{g:T.L+T.L,k:'نقي سائد'},{g:T.L+T.l,k:'هجين'},{g:T.l+T.l,k:'نقي متنحي'}]};
+const kindOf=(g)=>g[0]===g[1]?(isA(g[0])?'نقي سائد':'نقي متنحي'):'هجين';
+function punnett(f,m){return[0,1].map(j=>[0,1].map(i=>norm(f[i],m[j])))} // صفوف = أليلات الأم، أعمدة = أليلات الأب
+function counts(f,m){const c={};punnett(f,m).flat().forEach(g=>c[g]=(c[g]||0)+1);return c}
+function babyOf(f,m){return norm(pick(f.split('')),pick(m.split('')))}  // الابن بياخد أليل عشوائي من كل أب
+const gt=g=>`<span class="gt">${g.split('').map(ch=>`<span class="${isA(ch)?'A':'a'}">${ch}</span>`).join('')}</span>`;
+function phenRatio(f,m,t){const n=punnett(f,m).flat().filter(g=>phen(g,t)==='d').length;return n} // من 4
+function ratioText(n,t){const T=TR[t];return n===4?`كلهم ${T.d} (100%)`:n===3?`3 ${T.d} : 1 ${T.r}`:n===2?`1 ${T.d} : 1 ${T.r}`:`كلهم ${T.r} (100%)`}
+function genoText(c,t){const T=TR[t],G=[T.L+T.L,T.L+T.l,T.l+T.l];return G.filter(g=>c[g]).map(g=>`${c[g]*25}% ${g}`).join(' و')}
+function genoHTML(c,t){const T=TR[t],G=[T.L+T.L,T.L+T.l,T.l+T.l];return G.filter(g=>c[g]).map(g=>`<span class="gt">${c[g]*25}%</span> ${gt(g)}`).join(' و')}
+const ALL_GENO=t=>{const T=TR[t],D=T.L+T.L,H=T.L+T.l,R=T.l+T.l;return[{[D]:4},{[H]:4},{[R]:4},{[D]:2,[H]:2},{[D]:1,[H]:2,[R]:1},{[H]:2,[R]:2}]};
+const sameC=(a,b)=>{const k=new Set([...Object.keys(a),...Object.keys(b)]);return[...k].every(x=>(a[x]||0)===(b[x]||0))};
+function crossExplain(f,m,t){const T=TR[t],D=T.L+T.L,H=T.L+T.l,R=T.l+T.l,s=[f,m].sort().join('|');
+ if(s===[D,R].sort().join('|'))return`نقي سائد × نقي متنحي (${D} × ${R}) → الجيل الأول كله هجين ${H} وكلهم شكلهم زي الصفة السائدة (100%).`;
+ if(f===H&&m===H)return`هجين × هجين (${H} × ${H}) → النسبة 3 سائد : 1 متنحي (25% ${D} و50% ${H} و25% ${R}).`;
+ if(s===[H,R].sort().join('|'))return`هجين × نقي متنحي (${H} × ${R}) → النسبة 1 : 1 (50% ${H} سائد الشكل و50% ${R} متنحي الشكل).`;
+ const c=counts(f,m),n=phenRatio(f,m,t);return`${kindOf(f)} × ${kindOf(m)} (${f} × ${m}) → ${genoText(c,t)}، والشكل: ${ratioText(n,t)}.`}
+
+/* ===== المستويات ===== */
+const MISS=[{k:['DD','RR'],t:'تحدي مندل: زوّج نقي سائد مع نقي متنحي'},{k:['H','H'],t:'تحدي: زوّج هجين مع هجين'},{k:['H','RR'],t:'تحدي: زوّج هجين مع نقي متنحي'}];
+const LEVELS=[
+ {t:'تهجين مندل',sub:'3 تجارب على البازلاء، كل تجربة على صفة واحدة.',exps:['color','length','shape']},
+ {t:'موسم التفريخ',sub:'3 تجارب على الأرانب والأبقار، كل تجربة على صفة واحدة.',exps:['rabbit','cow','rabbit']},
+ {t:'المحقق الوراثي',sub:'3 ألغاز: شوف الأبناء واستنتج تركيب الأبوين.',puz:true}];
+const PUZ=[
+ {t:'rabbit',q:'كل الأبناء سوداء والأم بيضاء — إيه تركيب الأب؟',known:{who:'الأم',g:'bb'},ask:'الأب',ans:'BB',opts:['BB','Bb','bb'],cross:(x)=>[x,'bb']},
+ {t:'rabbit',q:'نصف الأبناء أبيض ونصفها أسود والأب أسود هجين — إيه تركيب الأم؟',known:{who:'الأب',g:'Bb'},ask:'الأم',ans:'bb',opts:['BB','Bb','bb'],cross:(x)=>['Bb',x]},
+ {t:'cow',q:'الأب والأم الاتنين من غير قرون، و3 أرباع العجول من غير قرون وربعها بقرون — إيه تركيب الأبوين؟',known:null,ask:'الأبوين',ans:'Pp × Pp',opts:['PP × pp','Pp × Pp','Pp × pp','PP × Pp'],cross:(x)=>x.split(' × ')}];
+
+/* ===== رسومات كرتونية: كل رسمة بتوضح صفة واحدة بس ===== */
+function pea(t,p,kid){const pot=`<path d="M34 84 h32 l-4 14 h-24z" fill="#b8693a"/><rect x="31" y="80" width="38" height="7" rx="3" fill="#cf7c47"/>`;
+ if(t==='length'){const h=p==='d'?64:26,top=82-h;let lv='';for(let y=78;y>top+6;y-=12)lv+=`<path d="M50 ${y} q-12 -2 -15 -10 q10 0 15 7z" fill="#5fb446"/><path d="M50 ${y-6} q12 -2 15 -10 q-10 0 -15 7z" fill="#5fb446"/>`;
+  return`<svg viewBox="0 0 100 100"><path d="M50 82 V${top}" stroke="#3f8f2f" stroke-width="4" stroke-linecap="round"/>${lv}<circle cx="50" cy="${top}" r="5" fill="#f4f0ff" stroke="#b9a7e6" stroke-width="2"/>${pot}</svg>`}
+ const col=t==='color'?(p==='d'?'#f5cf2e':'#79c043'):'#d8c49a',wr=t==='shape'&&p==='r';
+ const seed=(x)=>wr?`<path d="M${x-7} 42 q2 -6 7 -7 q5 1 7 6 q1 5 -3 8 q-4 3 -8 1 q-4 -3 -3 -8z" fill="${col}" stroke="#8a7a52" stroke-width="1.5"/><path d="M${x-3} 40 q3 2 1 5 M${x+3} 39 q-2 3 1 6" stroke="#8a7a52" stroke-width="1.3" fill="none"/>`
+  :`<circle cx="${x}" cy="42" r="7.5" fill="${col}" stroke="#0002" stroke-width="1.2"/><circle cx="${x-2.5}" cy="39.5" r="2" fill="#fff9"/>`;
+ return`<svg viewBox="0 0 100 100"><path d="M50 82 V54" stroke="#3f8f2f" stroke-width="4" stroke-linecap="round"/><path d="M50 72 q-14 -2 -17 -12 q12 0 17 8z" fill="#5fb446"/><path d="M50 66 q14 -2 17 -12 q-12 0 -17 8z" fill="#5fb446"/>
+ <path d="M18 44 Q50 18 82 44 Q50 62 18 44z" fill="#6cc04f" stroke="#3f8f2f" stroke-width="2"/><path d="M22 44 Q50 54 78 44" fill="#8fd16f"/>${[32,44,56,68].map(seed).join('')}${pot}</svg>`}
+function rabbit(p){const f=p==='d'?'#2e2b36':'#ffffff',s=p==='d'?'#17151c':'#9a9aa8',ie='#f2a5b8';
+ return`<svg viewBox="0 0 100 100"><ellipse cx="50" cy="92" rx="30" ry="5" fill="#0002"/><ellipse cx="38" cy="16" rx="7" ry="20" fill="${f}" stroke="${s}" stroke-width="2" transform="rotate(-12 38 30)"/><ellipse cx="38" cy="18" rx="3" ry="13" fill="${ie}" transform="rotate(-12 38 30)"/>
+ <ellipse cx="60" cy="16" rx="7" ry="20" fill="${f}" stroke="${s}" stroke-width="2" transform="rotate(12 60 30)"/><ellipse cx="60" cy="18" rx="3" ry="13" fill="${ie}" transform="rotate(12 60 30)"/>
+ <ellipse cx="54" cy="70" rx="28" ry="21" fill="${f}" stroke="${s}" stroke-width="2"/><circle cx="80" cy="70" r="7" fill="${f}" stroke="${s}" stroke-width="2"/><circle cx="48" cy="46" r="18" fill="${f}" stroke="${s}" stroke-width="2"/>
+ <circle cx="41" cy="44" r="3.5" fill="${p==='d'?'#fff':'#2e2b36'}"/><circle cx="55" cy="44" r="3.5" fill="${p==='d'?'#fff':'#2e2b36'}"/><circle cx="42" cy="43" r="1.3" fill="${p==='d'?'#2e2b36':'#fff'}"/><circle cx="56" cy="43" r="1.3" fill="${p==='d'?'#2e2b36':'#fff'}"/>
+ <path d="M45 52 l3 3 l3 -3z" fill="#f28aa5"/><path d="M48 55 q-3 4 -6 2 M48 55 q3 4 6 2" stroke="${p==='d'?'#ddd':'#555'}" stroke-width="1.4" fill="none"/><ellipse cx="40" cy="89" rx="8" ry="4" fill="${f}" stroke="${s}" stroke-width="2"/><ellipse cx="66" cy="89" rx="8" ry="4" fill="${f}" stroke="${s}" stroke-width="2"/></svg>`}
+function cow(p){const horns=p==='r'?`<path d="M30 26 q-12 -4 -14 -16 q8 6 18 8z" fill="#f4e7c4" stroke="#8a7650" stroke-width="2"/><path d="M70 26 q12 -4 14 -16 q-8 6 -18 8z" fill="#f4e7c4" stroke="#8a7650" stroke-width="2"/>`:`<path d="M44 20 q6 -8 12 0" stroke="#7a4a2a" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+ return`<svg viewBox="0 0 100 100"><ellipse cx="50" cy="93" rx="34" ry="5" fill="#0002"/><rect x="26" y="68" width="8" height="22" rx="3" fill="#fff" stroke="#555" stroke-width="2"/><rect x="66" y="68" width="8" height="22" rx="3" fill="#fff" stroke="#555" stroke-width="2"/>
+ <ellipse cx="50" cy="64" rx="34" ry="20" fill="#fff" stroke="#555" stroke-width="2"/><path d="M28 58 q8 -10 16 -2 q-2 10 -12 10z" fill="#8a5a33"/><path d="M62 70 q8 -8 14 0 q-4 8 -12 6z" fill="#8a5a33"/>
+ ${horns}<ellipse cx="22" cy="30" rx="9" ry="5" fill="#fff" stroke="#555" stroke-width="2" transform="rotate(-20 22 30)"/><ellipse cx="78" cy="30" rx="9" ry="5" fill="#fff" stroke="#555" stroke-width="2" transform="rotate(20 78 30)"/>
+ <path d="M30 26 Q50 14 70 26 L66 50 Q50 58 34 50z" fill="#fff" stroke="#555" stroke-width="2"/><path d="M50 18 q8 4 10 14 q-8 0 -10 -6z" fill="#8a5a33"/>
+ <circle cx="41" cy="34" r="3.5" fill="#2d2a1f"/><circle cx="59" cy="34" r="3.5" fill="#2d2a1f"/><circle cx="42" cy="33" r="1.2" fill="#fff"/><circle cx="60" cy="33" r="1.2" fill="#fff"/>
+ <ellipse cx="50" cy="50" rx="14" ry="9" fill="#f7b9c4" stroke="#555" stroke-width="2"/><circle cx="45" cy="50" r="2" fill="#a2566a"/><circle cx="55" cy="50" r="2" fill="#a2566a"/></svg>`}
+const draw=(t,g)=>{const p=phen(g,t),o=TR[t].org;return o==='pea'?pea(t,p):o==='rabbit'?rabbit(p):cow(p)};
+const babyWord=t=>TR[t].org==='pea'?'نبات':TR[t].org==='rabbit'?'أرنوب':'عجل';
+
+/* ===== المساعد «حبّاية» ===== */
+function pod(m){const face=m==='no'?'<path d="M30 28 l6 3 M50 28 l-6 3" stroke="#2d2a1f" stroke-width="2.5" stroke-linecap="round"/><circle cx="34" cy="35" r="3" fill="#2d2a1f"/><circle cx="46" cy="35" r="3" fill="#2d2a1f"/><ellipse cx="40" cy="46" rx="5" ry="4" fill="#2d2a1f"/>'
+ :m==='yay'?'<path d="M29 35 q4 -6 8 0 M43 35 q4 -6 8 0" stroke="#2d2a1f" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M32 42 q8 10 16 0z" fill="#2d2a1f"/>'
+ :'<circle cx="34" cy="35" r="3.2" fill="#2d2a1f"/><circle cx="46" cy="35" r="3.2" fill="#2d2a1f"/><path d="M34 43 q6 5 12 0" stroke="#2d2a1f" stroke-width="2.5" fill="none" stroke-linecap="round"/>';
+ return`<svg viewBox="0 0 80 80" aria-hidden="true"><path d="M40 8 q4 -6 10 -4" stroke="#3f8f2f" stroke-width="3" fill="none"/><circle cx="40" cy="40" r="26" fill="${m==='no'?'#a6d98a':'#8fd16f'}" stroke="#3f8f2f" stroke-width="3"/>${face}<circle cx="27" cy="44" r="4" fill="#f7a8a8" opacity=".6"/><circle cx="53" cy="44" r="4" fill="#f7a8a8" opacity=".6"/></svg>`}
+function buddyHTML(){return`<div class="buddy"><span id="pod">${pod('calm')}</span><div class="bubble" id="bub" role="status" aria-live="polite"></div></div>`}
+function say(t,m){const b=$('#bub');if(!b)return;b.textContent=t;b.className='bubble'+(m?' '+m:'');$('#pod').innerHTML=pod(m||'calm');if(m){b.style.animation='none';b.offsetWidth;b.style.animation=''}}
+
+/* ===== الصوت ===== */
+const SND={on:true,ac:null,
+ ctx(){if(!this.on)return null;try{this.ac=this.ac||new(window.AudioContext||window.webkitAudioContext)();if(this.ac.state==='suspended')this.ac.resume();return this.ac}catch(e){return null}},
+ t(f,d,ty='sine',v=.14,f2=null,dl=0,lp=0){const a=this.ctx();if(!a)return;const t=a.currentTime+dl,o=a.createOscillator(),g=a.createGain();o.type=ty;o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);
+  g.gain.setValueAtTime(1e-4,t);g.gain.exponentialRampToValueAtTime(v,t+.02);g.gain.exponentialRampToValueAtTime(1e-4,t+d);let n=o;if(lp){const fl=a.createBiquadFilter();fl.type='lowpass';fl.frequency.value=lp;o.connect(fl);n=fl}n.connect(g).connect(a.destination);o.start(t);o.stop(t+d+.05)},
+ tap(){this.t(660,.06,'triangle',.07,880)},grab(){this.t(520,.08,'sine',.1,880)},drop(){this.t(300,.1,'sine',.16,650)},
+ sprout(){this.t(220,.25,'sine',.14,900);this.t(1300,.06,'triangle',.06,1700,.2)},
+ moo(){const a=this.ctx();if(!a)return;const t=a.currentTime,o=a.createOscillator(),l=a.createOscillator(),lg=a.createGain(),g=a.createGain(),f=a.createBiquadFilter();o.type='sawtooth';f.type='lowpass';f.frequency.value=700;
+  o.frequency.setValueAtTime(140,t);o.frequency.linearRampToValueAtTime(175,t+.25);o.frequency.linearRampToValueAtTime(120,t+.9);l.frequency.value=6;lg.gain.value=5;l.connect(lg).connect(o.frequency);
+  g.gain.setValueAtTime(1e-4,t);g.gain.exponentialRampToValueAtTime(.16,t+.12);g.gain.exponentialRampToValueAtTime(1e-4,t+.95);o.connect(f).connect(g).connect(a.destination);o.start(t);l.start(t);o.stop(t+1);l.stop(t+1)},
+ squeak(){this.t(1500,.08,'sine',.1,2300);this.t(1700,.09,'sine',.09,2600,.11);this.t(2100,.07,'sine',.07,1500,.23)},
+ cluck(){[0,.12,.22].forEach(d=>this.t(700,.06,'square',.05,420,d))},
+ boing(){this.t(420,.12,'square',.07,160);this.t(180,.32,'sawtooth',.06,90,.11)},
+ ok(){[523,659,784].forEach((f,i)=>this.t(f,.16,'triangle',.14,null,i*.08))},
+ coin(){this.t(988,.08,'square',.06);this.t(1319,.22,'square',.06,null,.08)},
+ sparkle(){for(let i=0;i<7;i++)this.t(1400+Math.random()*1600,.09,'sine',.05,null,i*.06)},
+ win(){[392,523,659,784,1047,1319].forEach((f,i)=>this.t(f,.26,'triangle',.13,null,i*.11));setTimeout(()=>this.sparkle(),700)}};
+const birthSound=t=>{const o=TR[t].org;o==='cow'?SND.moo():o==='rabbit'?SND.squeak():SND.sprout()};
+
+/* ===== قصاصات ===== */
+const cv=$('#fx'),cx=cv.getContext('2d');let PP=[],raf=0;const RM=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+function burst(n,x,y){if(RM())return;cv.width=innerWidth;cv.height=innerHeight;x=x??innerWidth/2;y=y??innerHeight*.3;const C=['#f3c64b','#c8423a','#7cc95a','#2f7fc4','#ffffff','#f28aa5'];
+ for(let i=0;i<n;i++)PP.push({x,y,vx:(Math.random()-.5)*12,vy:-Math.random()*11-3,r:4+Math.random()*5,c:pick(C),a:Math.random()*6,l:1,leaf:Math.random()<.3});if(!raf)raf=requestAnimationFrame(tick)}
+function tick(){cx.clearRect(0,0,cv.width,cv.height);PP=PP.filter(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.3;p.vx*=.99;p.a+=.15;p.l-=.01;cx.save();cx.globalAlpha=Math.max(0,p.l);cx.translate(p.x,p.y);cx.rotate(p.a);cx.fillStyle=p.leaf?'#5fb446':p.c;
+ if(p.leaf){cx.beginPath();cx.ellipse(0,0,p.r,p.r/2.2,0,0,7);cx.fill()}else cx.fillRect(-p.r/2,-p.r/4,p.r,p.r/2);cx.restore();return p.l>0&&p.y<cv.height+30});raf=PP.length?requestAnimationFrame(tick):0}
+function burstAt(el,n){const r=el.getBoundingClientRect();burst(n,r.left+r.width/2,r.top+r.height/3)}
+function coinFly(el,n){if(RM())return;const r=el.getBoundingClientRect(),t=$('#hCoins').getBoundingClientRect();for(let i=0;i<Math.min(n,6);i++){const c=document.createElement('div');c.className='coinfly';c.textContent='🪙';
+ c.style.left=(r.left+r.width/2-14+(Math.random()-.5)*40)+'px';c.style.top=(r.top+r.height/2-14)+'px';c.style.setProperty('--dx',(t.left-r.left-r.width/2)+'px');c.style.setProperty('--dy',(t.top-r.top-r.height/2)+'px');c.style.animationDelay=i*.08+'s';
+ document.body.appendChild(c);setTimeout(()=>c.remove(),1400)}}
+
+/* ===== الحالة ===== */
+const S={pts:0,coins:0,unlocked:1,done:{},own:{},cur:null};
+const SHOP=[{id:'flowers',n:'عباد الشمس',p:10},{id:'barnBlue',n:'حظيرة زرقا',p:10},{id:'fence',n:'سور أبيض',p:10},{id:'chick',n:'كتكوت ودجاجة',p:15},{id:'duck',n:'بطة',p:20},{id:'sheep',n:'خروف',p:25},{id:'mill',n:'طاحونة هوا',p:30}];
+function hud(){$('#hPts').textContent='⭐ '+S.pts;$('#hCoins').textContent='🪙 '+S.coins}
+function addCoins(n,el){S.coins+=n;hud();if(n>0){SND.coin();if(el)coinFly(el,n)}}
+
+/* ===== المزرعة المرسومة ===== */
+function farm(){const o=S.own,barn=o.barnBlue?'#3f7fc4':'#c8423a',fence=o.fence?'#ffffff':'#b07a45';
+ let deco='';
+ if(o.flowers)deco+=[300,318,336].map((x,i)=>`<g class="bob" style="animation-delay:${i*.3}s"><path d="M${x} 172 V150" stroke="#3f8f2f" stroke-width="3"/><circle cx="${x}" cy="148" r="8" fill="#f3c64b"/><circle cx="${x}" cy="148" r="3.5" fill="#7a4a2a"/></g>`).join('');
+ if(o.chick)deco+=`<g class="bob"><ellipse cx="236" cy="176" rx="11" ry="9" fill="#fff" stroke="#999"/><circle cx="246" cy="167" r="6" fill="#fff" stroke="#999"/><path d="M251 167 l5 1 l-5 2z" fill="#f3a21e"/><path d="M244 160 l2 -4 l2 4z" fill="#d2443a"/><circle cx="222" cy="180" r="5" fill="#ffe14d"/><path d="M226 180 l3 1 l-3 1z" fill="#f3a21e"/></g>`;
+ if(o.duck)deco+=`<ellipse cx="150" cy="188" rx="30" ry="7" fill="#7fc4ef"/><g class="bob" style="animation-delay:.5s"><ellipse cx="150" cy="184" rx="11" ry="6" fill="#fff" stroke="#999"/><circle cx="159" cy="176" r="5" fill="#fff" stroke="#999"/><path d="M163 176 l6 1 l-6 2z" fill="#f3a21e"/></g>`;
+ if(o.sheep)deco+=`<g class="bob" style="animation-delay:.8s"><circle cx="268" cy="158" r="9" fill="#fff"/><circle cx="278" cy="155" r="9" fill="#fff"/><circle cx="288" cy="159" r="8" fill="#fff"/><ellipse cx="295" cy="156" rx="5" ry="6" fill="#4a4a4a"/><path d="M270 165 v8 M286 165 v8" stroke="#4a4a4a" stroke-width="3"/></g>`;
+ if(o.mill)deco+=`<path d="M58 150 L62 96 L66 150z" fill="#e9e0cc" stroke="#8a7650"/><g class="mill"><path d="M62 92 L62 66 L68 68 L66 92z M62 92 L88 92 L86 98 L62 96z M62 92 L62 118 L56 116 L58 92z M62 92 L36 92 L38 86 L62 88z" fill="#fff" stroke="#8a7650" stroke-width="1.5"/></g><circle cx="62" cy="92" r="3" fill="#8a7650"/>`;
+ return`<svg class="farm" viewBox="0 0 400 200" preserveAspectRatio="xMidYMax slice" aria-label="المزرعة">
+ <defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fd3ff"/><stop offset="1" stop-color="#d6f0ff"/></linearGradient></defs>
+ <rect width="400" height="200" fill="url(#sk)"/>
+ <g class="sun"><circle cx="340" cy="34" r="17" fill="#ffd84a"/>${[0,45,90,135,180,225,270,315].map(a=>`<rect x="338" y="6" width="4" height="9" rx="2" fill="#ffd84a" transform="rotate(${a} 340 34)"/>`).join('')}</g>
+ <g class="cloud"><ellipse cx="60" cy="40" rx="26" ry="10" fill="#fff"/><ellipse cx="78" cy="34" rx="16" ry="10" fill="#fff"/></g><g class="cloud c2"><ellipse cx="40" cy="70" rx="20" ry="8" fill="#fff" opacity=".9"/><ellipse cx="54" cy="65" rx="12" ry="8" fill="#fff" opacity=".9"/></g>
+ <path d="M0 130 Q80 96 170 126 T400 118 V200 H0z" fill="#9bd97b"/><path d="M0 150 Q120 128 230 148 T400 144 V200 H0z" fill="#7cc95a"/>
+ <g><rect x="176" y="96" width="62" height="56" fill="${barn}" stroke="#5a2a20" stroke-width="2"/><path d="M170 98 L207 72 L244 98z" fill="#7a2f28" stroke="#5a2a20" stroke-width="2"/>
+ <rect x="196" y="120" width="22" height="32" fill="#fff4e0" stroke="#5a2a20" stroke-width="2"/><path d="M196 120 L218 152 M218 120 L196 152" stroke="${barn}" stroke-width="3"/><rect x="199" y="102" width="16" height="10" fill="#fff4e0"/></g>
+ <g fill="${fence}" stroke="#6b4a2a" stroke-width="1">${Array.from({length:14},(_,i)=>`<rect x="${4+i*28}" y="160" width="6" height="24" rx="2"/>`).join('')}<rect x="0" y="166" width="400" height="4"/><rect x="0" y="176" width="400" height="4"/></g>
+ <rect x="0" y="186" width="400" height="14" fill="#6ab84a"/>${deco}</svg>`}
+
+/* ===== شاشات ===== */
+const V=()=>$('#view');
+function screen(html,showTop=true){$('#top').hidden=!showTop;V().innerHTML=`<div class="farmbox">${farm()}</div><section class="plank" id="plank">${html}</section>`;scrollTo(0,0)}
+function modal(html,btns){$('#modalIn').innerHTML=html+`<div class="row" style="justify-content:center;margin-top:14px">${btns.map((b,i)=>`<button class="${i===0?'go':''}" data-mb="${i}">${b[0]}</button>`).join('')}</div>`;
+ $('#modal').hidden=false;$$('#modalIn [data-mb]').forEach(x=>x.onclick=()=>{SND.tap();$('#modal').hidden=true;btns[+x.dataset.mb][1]&&btns[+x.dataset.mb][1]()})}
+
+function startScreen(){screen(`<div class="hero"><div class="eyebrow">علوم · الصف الثالث الإعدادي · وحدة الوراثة</div><h1>مزرعة الوراثة</h1>
+ <p class="muted" style="margin:4px 0 0">ازرع بسلة، ولِّد أرانب وعجول، واتوقع شكل الأبناء بمربع بانيت زي العالم مندل بالظبط. في كل تجربة صفة واحدة بس.</p>
+ <div class="sig"><img src="${AV}" alt="محمد عادل"><div><b>محمد عادل</b><i>MASTER PHAGE</i></div></div></div>
+ <div class="lvlist">${LEVELS.map((L,i)=>`<div class="lv" style="border:2.5px solid var(--line);border-radius:16px;background:#fff"><span class="n">${i+1}</span><span><b>${L.t}</b><small>${L.sub}</small></span></div>`).join('')}</div>
+ <div class="row" style="margin-top:14px"><button class="go" id="bGo" style="flex:1">يلا على المزرعة</button></div>`,false);
+ $('#bGo').onclick=()=>{SND.ctx();SND.ok();mapScreen()}}
+
+function mapScreen(){S.cur=null;const lvDone=i=>LEVELS[i].puz?PUZ.every((_,k)=>S.done[`3-${k}`]):LEVELS[i].exps.every((_,k)=>S.done[`${i+1}-${k}`]);
+ screen(`<div class="eyebrow">المزرعة بتاعتك</div><h2 class="title">اختار المستوى</h2>${buddyHTML()}
+ <div class="lvlist">${LEVELS.map((L,i)=>{const open=i<S.unlocked,d=lvDone(i),n=L.puz?PUZ.length:L.exps.length,c=Array.from({length:n},(_,k)=>S.done[`${i+1}-${k}`]).filter(Boolean).length;
+  return`<button class="lv${d?' done':''}" data-lv="${i}" ${open?'':'disabled'}><span class="n">${open?i+1:'🔒'}</span><span><b>${L.t}</b><small>${open?L.sub:'خلّص المستوى اللي قبله الأول'}</small></span><span class="st">${c}/${n}</span></button>`}).join('')}</div>
+ <div class="row" style="margin-top:12px"><button id="bShop" style="flex:1">🏪 متجر المزرعة (🪙 ${S.coins})</button>${lvDone(2)?'<button class="go" id="bEnd" style="flex:1">الشهادة</button>':''}</div>`);
+ say(S.unlocked===1&&!Object.keys(S.done).length?'أنا «حبّاية»، حباية بسلة في مزرعة مندل! 🌱 ابدأ بالمستوى الأول، وكل توقع صح هيكسبك نقط وعملات تزيّن بيها المزرعة.':pick(['شغل عالمي يا دكتور! كمّل.','المزرعة منورة بيك 🌻','عندك عملات؟ جرّب المتجر وزيّن المزرعة!']));
+ $$('[data-lv]').forEach(b=>b.onclick=()=>{SND.tap();const i=+b.dataset.lv;LEVELS[i].puz?nextPuzzle():nextExp(i)});
+ $('#bShop').onclick=shopModal;const e=$('#bEnd');if(e)e.onclick=endScreen}
+function nextExp(lv){const k=LEVELS[lv].exps.findIndex((_,j)=>!S.done[`${lv+1}-${j}`]);startExp(lv,k<0?0:k)}
+function nextPuzzle(){const k=PUZ.findIndex((_,j)=>!S.done[`3-${j}`]);startPuzzle(k<0?0:k)}
+
+function shopModal(){SND.tap();modal(`<h2 class="title">متجر المزرعة</h2><p class="muted" style="margin:2px 0 10px">معاك 🪙 ${S.coins}. اشتري ديكور للمزرعة بالعملات اللي كسبتها من التوقعات الصح.</p>
+ <div class="shop">${SHOP.map(it=>`<button data-it="${it.id}" class="${S.own[it.id]?'own':''}" ${!S.own[it.id]&&S.coins<it.p?'disabled':''}>${it.n}<small>${S.own[it.id]?'✓ في المزرعة':'🪙 '+it.p}</small></button>`).join('')}</div>`,[['رجوع',()=>mapScreen()]]);
+ $$('[data-it]').forEach(b=>b.onclick=()=>{const it=SHOP.find(x=>x.id===b.dataset.it);if(S.own[it.id]||S.coins<it.p)return;S.coins-=it.p;S.own[it.id]=1;hud();SND.coin();
+  it.id==='chick'?SND.cluck():it.id==='sheep'?SND.moo():SND.sparkle();$('#modal').hidden=true;mapScreen();burst(80);say(`${it.n} وصلت المزرعة! 🎉`,'yay')})}
+
+/* ===== التجربة ===== */
+function stepsBar(n){return`<div class="steps">${[1,2,3,4].map(i=>`<i class="${i<n?'done':i===n?'on':''}"></i>`).join('')}</div>`}
+function expHead(n){const E=S.cur,T=TR[E.t];return`<div class="eyebrow">المستوى ${E.lv+1}: ${LEVELS[E.lv].t} · تجربة ${E.k+1} من 3</div><h2 class="title">${T.orgName}: ${T.name}</h2>${stepsBar(n)}<div class="trait">صفة واحدة بس في التجربة دي — ${T.rule}</div>`}
+function startExp(lv,k){const t=LEVELS[lv].exps[k];S.cur={lv,k,t,f:null,m:null,cells:[[[],[]],[[],[]]],cellMiss:0,pts:0,coins:0,mis:MISS[k],again:!!S.done[`${lv+1}-${k}`]};chooseStep()}
+function award(p,c,el){const E=S.cur;if(E&&E.again)return false;E.pts+=p;S.pts+=p;hud();if(c){E.coins+=c;addCoins(c,el)}return true}
+function chooseStep(){const E=S.cur,T=TR[E.t],ks=kinds(E.t),par=E.t==='rabbit'||E.t==='cow'?['الأب (الذكر)','الأم (الأنثى)']:['نبات الأب','نبات الأم'];
+ screen(`${expHead(1)}<div class="mission">🎯 ${E.mis.t} = 🪙 +5 زيادة</div>
+ ${['f','m'].map((w,wi)=>`<div class="who">${par[wi]}</div><div class="opts3">${ks.map(o=>`<button class="org${E[w]===o.g?' sel':''}" data-w="${w}" data-g="${o.g}" aria-pressed="${E[w]===o.g}">${draw(E.t,o.g)}<span class="k">${o.k}</span>${gt(o.g)}<small class="muted" style="font-size:14px">${phen(o.g,E.t)==='d'?T.d:T.r}</small></button>`).join('')}</div>`).join('')}
+ ${buddyHTML()}<div class="row"><button class="go" id="bNext" style="flex:1" ${E.f&&E.m?'':'disabled'}>يلا على مربع بانيت</button></div>`);
+ say(`اختار ${par[0]} و${par[1]}. لاحظ إن النقي السائد والهجين شكلهم واحد، والفرق في التركيب الجيني بس!`);
+ $$('[data-w]').forEach(b=>b.onclick=()=>{E[b.dataset.w]=b.dataset.g;SND.tap();$$(`[data-w="${b.dataset.w}"]`).forEach(x=>{const s=x===b;x.classList.toggle('sel',s);x.setAttribute('aria-pressed',s)});$('#bNext').disabled=!(E.f&&E.m)});
+ $('#bNext').onclick=()=>{SND.ok();punStep()}}
+
+/* مربع بانيت التفاعلي (سحب أو لمس) */
+let selChip=null,dragS=null;
+function punStep(){const E=S.cur,f=E.f.split(''),m=E.m.split('');E.cells=[[[],[]],[[],[]]];selChip=null;
+ const ch=(a,who,i)=>`<button class="chip ${isA(a)?'A':'a'}" data-a="${a}" data-who="${who}" aria-label="أليل ${a} من ${who==='f'?'الأب':'الأم'}">${a}</button>`;
+ screen(`${expHead(2)}<p class="punhint">الأب ${gt(E.f)} فوق، والأم ${gt(E.m)} على الجنب. <b>اسحب</b> كل أليل لخانته، أو <b>المس</b> الأليل وبعدين المس الخانة. كل خانة بتاخد أليل من الأب اللي فوقها وأليل من الأم اللي جنبها.</p>
+ <div class="pun" id="pun"><div class="ph corner">الأم ↓ / الأب →</div>${ch(f[0],'f',0)}${ch(f[1],'f',1)}
+ ${[0,1].map(j=>`${ch(m[j],'m',j)}${[0,1].map(i=>`<div class="pc" data-i="${i}" data-j="${j}" role="button" tabindex="0" aria-label="خانة"><span class="slot">؟</span><span class="slot">؟</span></div>`).join('')}`).join('')}</div>
+ ${buddyHTML()}<div class="row"><button class="go" id="bNext" style="flex:1" disabled>كمّل للتوقع</button></div>`);
+ say('أنا جاهز! املأ الخانات الأربعة. 🧺');
+ $$('.chip').forEach(c=>{c.addEventListener('pointerdown',chipDown);c.addEventListener('click',()=>{if(c._dragged){c._dragged=false;return}selChip=selChip===c?null:c;$$('.chip').forEach(x=>x.classList.toggle('sel',x===selChip));SND.tap()})});
+ $$('.pc').forEach(c=>{c.onclick=()=>{if(selChip)dropOn(c,selChip.dataset.a,selChip.dataset.who)};c.onkeydown=e=>{if((e.key==='Enter'||e.key===' ')&&selChip){e.preventDefault();dropOn(c,selChip.dataset.a,selChip.dataset.who)}}});
+ $('#bNext').onclick=()=>{SND.ok();predictStep()}}
+function chipDown(e){const c=e.currentTarget;e.preventDefault();const g=c.cloneNode(true);g.classList.add('ghost');g.style.left=e.clientX+'px';g.style.top=e.clientY+'px';document.body.appendChild(g);
+ dragS={c,g,x0:e.clientX,y0:e.clientY,moved:false,id:e.pointerId};try{c.setPointerCapture(e.pointerId)}catch(_){};SND.grab();
+ c.onpointermove=ev=>{if(!dragS||ev.pointerId!==dragS.id)return;dragS.g.style.left=ev.clientX+'px';dragS.g.style.top=ev.clientY+'px';if(Math.hypot(ev.clientX-dragS.x0,ev.clientY-dragS.y0)>8)dragS.moved=true;
+  $$('.pc').forEach(x=>x.classList.remove('hot'));const t=cellAt(ev.clientX,ev.clientY);if(t)t.classList.add('hot')};
+ c.onpointerup=c.onpointercancel=ev=>{if(!dragS)return;const D=dragS;dragS=null;D.g.remove();c.onpointermove=c.onpointerup=c.onpointercancel=null;$$('.pc').forEach(x=>x.classList.remove('hot'));
+  if(!D.moved)return;c._dragged=true;setTimeout(()=>c._dragged=false,0);const t=cellAt(ev.clientX,ev.clientY);if(t)dropOn(t,c.dataset.a,c.dataset.who);else SND.tap()}}
+function cellAt(x,y){const el=document.elementFromPoint(x,y);return el&&el.closest('.pc')}
+document.addEventListener('touchmove',e=>{if(dragS)e.preventDefault()},{passive:false});
+function dropOn(cell,a,who){const E=S.cur,i=+cell.dataset.i,j=+cell.dataset.j,arr=E.cells[j][i];if(cell.classList.contains('ok'))return say('الخانة دي اتملت صح خلاص، شوف خانة تانية.');
+ if(arr.length>=2)return;arr.push({a,who});SND.drop();renderCell(cell,arr);
+ if(arr.length<2)return;
+ const need=norm(E.f[i],E.m[j]),got=norm(arr[0].a,arr[1].a),fromOk=arr.some(x=>x.who==='f')&&arr.some(x=>x.who==='m');
+ if(got===need&&fromOk){cell.classList.add('ok');cell.innerHTML=gt(need);SND.ok();burstAt(cell,20);say(pick(['صح كده! 👌','تمام التمام!','برافو، الخانة دي مظبوطة.']),'yay');
+  if($$('.pc.ok').length===4){const pts=Math.max(0,40-10*E.cellMiss),got=award(pts,E.cellMiss===0?5:0,$('#pun'));
+   say(got?`مربع بانيت كامل! +${pts} نقطة${E.cellMiss===0?' و🪙 5 عشان مفيش ولا غلطة':''}. يلا نتوقع.`:'مربع بانيت كامل! (تدريب من غير نقط) يلا نتوقع.','yay');$('#bNext').disabled=false;SND.sparkle()}}
+ else{E.cellMiss++;cell.classList.add('bad');SND.boing();const pl=$('#plank');pl.classList.remove('shake');pl.offsetWidth;pl.classList.add('shake');
+  say(!fromOk?`أوبا! 😵 الخانة محتاجة أليل واحد من الأب وأليل واحد من الأم، مش الاتنين من نفس الأب!`:`لأ يا معلم 🙈 الخانة دي تحت أليل الأب «${E.f[i]}» وجنب أليل الأم «${E.m[j]}»، يعني لازم يبقى فيها ${need}.`,'no');
+  setTimeout(()=>{arr.length=0;cell.classList.remove('bad');renderCell(cell,arr)},700)}}
+function renderCell(cell,arr){cell.innerHTML=[0,1].map(k=>arr[k]?`<span class="slot f ${isA(arr[k].a)?'A':'a'}">${arr[k].a}</span>`:'<span class="slot">؟</span>').join('')}
+
+/* التوقع */
+function predictStep(){const E=S.cur,T=TR[E.t],n=phenRatio(E.f,E.m,E.t),c=counts(E.f,E.m);
+ const phOpts=[4,3,2,0].map(k=>({t:ratioText(k,E.t),ok:k===n}));
+ const gAll=ALL_GENO(E.t),gOk=gAll.find(x=>sameC(x,c)),gOpts=shuffle([gOk,...shuffle(gAll.filter(x=>x!==gOk)).slice(0,3)]).map(x=>({h:genoHTML(x,E.t),ok:x===gOk}));
+ E.answered=0;
+ screen(`${expHead(3)}<div class="pun" style="pointer-events:none"><div class="ph corner">الأم ↓ / الأب →</div><div class="ph">${gt(E.f[0])}</div><div class="ph">${gt(E.f[1])}</div>
+ ${[0,1].map(j=>`<div class="ph">${gt(E.m[j])}</div>${[0,1].map(i=>`<div class="pc ok" style="min-height:64px">${gt(norm(E.f[i],E.m[j]))}</div>`).join('')}`).join('')}</div>
+ <div class="q">1) إيه نسبة شكل الأبناء؟</div><div class="ans" id="a1">${phOpts.map((o,i)=>`<button data-i="${i}">${o.t}</button>`).join('')}</div><div id="e1"></div>
+ <div class="q">2) إيه نسب التركيب الجيني للأبناء؟</div><div class="ans" id="a2">${gOpts.map((o,i)=>`<button data-i="${i}">${o.h}</button>`).join('')}</div><div id="e2"></div>
+ ${buddyHTML()}<div class="row"><button class="go" id="bNext" style="flex:1" disabled>${T.org==='pea'?'ازرع 8 نباتات 🌱':'ولّد 8 صغار 🐣'}</button></div>`);
+ say('اتوقع من المربع: كل خانة = ربع الأبناء (25%).');
+ const wire=(id,opts,ex,expTxt)=>$$(`#${id} button`).forEach(b=>b.onclick=()=>{const o=opts[+b.dataset.i];$$(`#${id} button`).forEach(x=>{x.disabled=true;if(opts[+x.dataset.i].ok)x.classList.add('ok')});
+  if(o.ok){award(50,5,b);SND.ok();burstAt(b,50);say(pick(['توقع عبقري! 🧠','مندل نفسه هيصقفلك! 👏','الله ينوّر!']),'yay')}
+  else{b.classList.add('ng');SND.boing();say(pick(['أوبس! 🙈 بص على الخانات الأربعة تاني.','قربت! عد الخانات كويس.']),'no')}
+  $('#'+ex).innerHTML=`<div class="exp${o.ok?'':' ng'}">${expTxt}</div>`;if(++E.answered===2)$('#bNext').disabled=false});
+ wire('a1',phOpts,'e1',`${esc(crossExplain(E.f,E.m,E.t))}`);
+ wire('a2',gOpts,'e2',`التركيب الجيني من المربع: ${genoHTML(c,E.t)} (كل خانة 25%).`);
+ $('#bNext').onclick=()=>{SND.tap();growStep()}}
+
+/* الأبناء بيتولدوا فعلًا من الأليلات */
+function growStep(){const E=S.cur,T=TR[E.t],bw=babyWord(E.t);E.kids=Array.from({length:8},()=>babyOf(E.f,E.m));
+ screen(`${expHead(4)}<h3 style="font-size:22px;margin-top:6px">${T.org==='pea'?'المزرعة بتزرع فعلًا…':'موسم التفريخ بدأ في الحظيرة…'}</h3>
+ <div class="kids" id="kids">${E.kids.map(()=>`<div class="kid wait">${T.org==='pea'?'🌰':'❔'}</div>`).join('')}</div>
+ <div class="tally"><div>${T.d}<b id="tD">0</b></div><div>${T.r}<b id="tR">0</b></div></div>
+ <div id="resBox"></div>${buddyHTML()}`);
+ say(`كل ${bw} بياخد أليل واحد بالصدفة من الأب وأليل من الأم. يلا نشوف!`);
+ let i=0,d=0,r=0;const next=()=>{if(i>=8)return finish();const g=E.kids[i],p=phen(g,E.t),el=$$('#kids .kid')[i];el.className='kid born';el.innerHTML=`${draw(E.t,g)}${gt(g)}<small>${p==='d'?T.d:T.r}</small>`;
+  birthSound(E.t);p==='d'?d++:r++;$('#tD').textContent=d;$('#tR').textContent=r;if(i%3===0)say(pick(T.org==='pea'?['طلع! 🌱','نبتة جديدة!','بص بص!']:T.org==='rabbit'?['أرنوب جديد! 🐰','نط نط نط!','مفاجأة!']:['مووو! 🐮','عجل جديد!','الحظيرة بتكبر!']));i++;setTimeout(next,RM()?60:650)};
+ setTimeout(next,500);
+ function finish(){const n=phenRatio(E.f,E.m,E.t),bonus=sameMission();if(bonus){award(0,5,$('#kids'))}
+  S.done[`${E.lv+1}-${E.k}`]=1;const lastExp=E.k===2;if(lastExp)S.unlocked=Math.max(S.unlocked,E.lv+2);
+  $('#resBox').innerHTML=`<div class="res"><div class="big">${E.again?'تدريب من غير نقط':`+${E.pts} ⭐ · +${E.coins} 🪙`}</div>
+  <p style="margin:4px 0">مربع بانيت توقّع: <b>${ratioText(n,E.t)}</b>. والمزرعة طلّعت: <b>${d} ${T.d}</b> و<b>${r} ${T.r}</b>.</p>
+  <p class="muted" style="margin:4px 0;font-size:16px">${(d*4===n*8)?'النتيجة جات زي التوقع بالظبط!':'كل ابن بياخد الأليلات بالصدفة، فالعدد الفعلي في 8 أبناء ممكن يختلف شوية عن نسبة المربع.'}</p>${bonus?'<p style="margin:4px 0;font-weight:800;color:var(--grass-d)">🎯 عملت التحدي! +5 🪙</p>':''}
+  <div class="row" style="justify-content:center;margin-top:8px"><button class="go" id="bNx">${lastExp?'خلّص المستوى':'التجربة اللي بعدها'}</button><button id="bAgain">جرّب تزاوج تاني</button></div></div>`;
+  SND.win();burst(140);say('الصغار وصلوا بالسلامة! 🎉','yay');setTimeout(()=>$('#resBox').scrollIntoView({behavior:'smooth',block:'nearest'}),100);
+  $('#bNx').onclick=()=>{SND.tap();if(lastExp)return levelDone(E.lv);startExp(E.lv,E.k+1)};
+  $('#bAgain').onclick=()=>{SND.tap();S.cur={...E,f:null,m:null,pts:0,coins:0,cellMiss:0,cells:[[[],[]],[[],[]]],again:true};chooseStep()}}
+ function sameMission(){if(E.again)return false;const T2=TR[E.t],code=g=>g===T2.L+T2.L?'DD':g===T2.l+T2.l?'RR':'H';return[code(E.f),code(E.m)].sort().join()===E.mis.k.slice().sort().join()}}
+function levelDone(lv){SND.win();burst(200);modal(`<div class="eyebrow">خلصت المستوى ${lv+1}</div><h2 class="title">${LEVELS[lv].t} ✓</h2><p>نقطك: ⭐ ${S.pts} · عملاتك: 🪙 ${S.coins}</p><p class="muted">${lv===0?'المستوى التاني اتفتح: موسم التفريخ في الحظيرة!':'المستوى التالت اتفتح: المحقق الوراثي!'}</p>`,[['على المزرعة',mapScreen]])}
+
+/* ===== المحقق الوراثي ===== */
+function startPuzzle(k){const P=PUZ[k],T=TR[P.t],ans=P.cross(P.ans),kidsG=punnett(ans[0],ans[1]).flat(),n=kidsG.filter(g=>phen(g,P.t)==='d').length;S.cur={puz:k,tries:0,again:!!S.done[`3-${k}`]};
+ const fBox=P.known&&P.known.who==='الأب'?P.known:null,mBox=P.known&&P.known.who==='الأم'?P.known:null;
+ const box=(who,kn)=>kn?`<div class="pbox">${draw(P.t,kn.g)}<b>${who}</b><br>${gt(kn.g)} <small class="muted">(${kindOf(kn.g)})</small></div>`:`<div class="pbox unk"><div class="qmark">؟</div><b>${who}</b><br><small class="muted">${P.known?'':'من غير قرون'}</small></div>`;
+ screen(`<div class="eyebrow">المستوى 3: المحقق الوراثي · لغز ${k+1} من 3</div><h2 class="title">🔍 ${T.orgName}: ${T.name}</h2>${stepsBar(k+1)}<div class="trait">${T.rule}</div>
+ <div class="q">${esc(P.q)}</div><div class="parents">${box('الأب',fBox)}${box('الأم',mBox)}</div>
+ <h3 style="font-size:20px;margin-top:12px">الأبناء (نسبة كل 4): ${ratioText(n,P.t)}</h3>
+ <div class="kids">${kidsG.map(g=>`<div class="kid">${draw(P.t,g)}<small>${phen(g,P.t)==='d'?T.d:T.r}</small></div>`).join('')}</div>
+ <div class="q">إيه تركيب ${P.ask}؟</div><div class="ans" id="pa">${P.opts.map((o,i)=>`<button data-i="${i}">${o.split(' × ').map(gt).join(' × ')}</button>`).join('')}</div><div id="pe"></div>
+ ${buddyHTML()}<div class="row"><button class="go" id="bNext" style="flex:1" hidden>${k<2?'اللغز اللي بعده':'شوف الشهادة'}</button></div>`);
+ say('شغّل مخك يا محقق! 🕵️ جرّب كل اختيار في دماغك بمربع بانيت وشوف أنهي واحد يدي نفس الأبناء.');
+ $$('#pa button').forEach(b=>b.onclick=()=>{const o=P.opts[+b.dataset.i],ok=o===P.ans,E=S.cur;
+  if(ok){$$('#pa button').forEach(x=>x.disabled=true);b.classList.add('ok');const pts=E.tries===0?100:50;E.pts=0;E.coins=0;const got=award(pts,E.tries===0?10:5,b);SND.ok();burst(120);
+   S.done[`3-${k}`]=1;const cr=P.cross(o);say(got?`قبضت على الحل! 🕵️ +${pts} نقطة`:'قبضت على الحل! 🕵️ (تدريب من غير نقط)','yay');
+   $('#pe').innerHTML=`<div class="exp">صح! ${esc(crossExplain(cr[0],cr[1],P.t))}</div>`;$('#bNext').hidden=false}
+  else{E.tries++;b.disabled=true;b.classList.add('ng');SND.boing();const cr=P.cross(o),m=phenRatio(cr[0],cr[1],P.t);
+   say('لأ يا شرلوك 😅 جرّب تاني!','no');$('#pe').innerHTML=`<div class="exp ng">لو التركيب كان ${o}: ${esc(crossExplain(cr[0],cr[1],P.t))} يعني الأبناء كانوا هيبقوا ${ratioText(m,P.t)}، مش ${ratioText(n,P.t)}.</div>`}});
+ $('#bNext').onclick=()=>{SND.tap();k<2?startPuzzle(k+1):endScreen()}}
+
+/* ===== النهاية ===== */
+function endScreen(){screen(`<div class="eyebrow">خلصت مزرعة الوراثة</div><h2 class="title">برافو يا عالم وراثة! 🌱</h2>
+ <p style="margin:4px 0">مجموع نقطك: <b>⭐ ${S.pts}</b> · عملاتك: <b>🪙 ${S.coins}</b></p>
+ <form class="namebox" id="nf"><input id="stuName" maxlength="40" placeholder="اكتب اسمك هنا" autocomplete="name" aria-label="اسم الطالب"><button class="go" type="submit">اطلع شهادتي</button></form>
+ <div id="nErr" style="color:var(--bad);font-weight:800;margin-top:6px" hidden>اكتب اسمك الأول عشان يتكتب في الشهادة.</div>
+ <div class="cert" id="cert" hidden><div class="cert-in"><div class="peas">🟡🟢🟡</div><div class="ce">شهادة تقدير</div><h2>عالم وراثة صغير على خطى مندل</h2><p>تُمنح هذه الشهادة إلى</p><div class="cn" id="cName"></div>
+ <p>لإتمام تجارب «مزرعة الوراثة»: تهجين البازلاء، وتفريخ الأرانب والأبقار، وحل ألغاز المحقق الوراثي بمربع بانيت.</p><div class="cp">مجموع النقاط <b>${S.pts}</b></div>
+ <div class="cfoot"><div class="dt">التاريخ: <span id="cDate"></span></div><div class="sig"><img src="${AV}" alt=""><div><b>محمد عادل</b><i>MASTER PHAGE</i></div></div></div></div></div>
+ <div class="row" style="margin-top:14px"><button id="bReplay" style="flex:1">🔄 العب من الأول</button></div>`);
+ SND.win();burst(200);
+ $('#nf').onsubmit=e=>{e.preventDefault();const n=$('#stuName').value.trim();if(!n){$('#nErr').hidden=false;SND.boing();return}$('#nErr').hidden=true;$('#cName').textContent=n;
+  let d;try{d=new Date().toLocaleDateString('ar-EG',{year:'numeric',month:'long',day:'numeric'})}catch(_){d=new Date().toLocaleDateString()}$('#cDate').textContent=d;$('#cert').hidden=false;SND.win();
+  setTimeout(()=>{$('#cert').scrollIntoView({behavior:'smooth',block:'start'});burstAt($('#cert'),150)},100)};
+ $('#bReplay').onclick=()=>{SND.tap();Object.assign(S,{pts:0,coins:0,unlocked:1,done:{},own:{},cur:null});hud();mapScreen()}}
+
+/* ===== أزرار عامة ===== */
+$('#bLaws').onclick=()=>{SND.tap();modal(`<h2 class="title">📜 قوانين مندل</h2><ul class="laws">${LAWS.map(l=>`<li>${esc(l)}</li>`).join('')}</ul><h3 style="font-size:20px;margin-top:10px">الصفات اللي في اللعبة</h3><ul class="laws">${Object.values(TR).map(t=>`<li>${esc(t.rule)}</li>`).join('')}</ul>`,[['فهمت',null]])};
+$('#bSnd').onclick=()=>{SND.on=!SND.on;$('#bSnd').textContent=SND.on?'🔊':'🔇';$('#bSnd').setAttribute('aria-pressed',SND.on);if(SND.on)SND.tap()};
+
+/* ===== فحص منطقي للنسب قبل التشغيل ===== */
+function validate(){const err=[];
+ Object.keys(TR).forEach(t=>{const T=TR[t],D=T.L+T.L,H=T.L+T.l,R=T.l+T.l;
+  const c1=counts(D,R);if(!(c1[H]===4&&phenRatio(D,R,t)===4))err.push(t+': نقي سائد × نقي متنحي');
+  const c2=counts(H,H);if(!(c2[D]===1&&c2[H]===2&&c2[R]===1&&phenRatio(H,H,t)===3))err.push(t+': هجين × هجين');
+  const c3=counts(H,R);if(!(c3[H]===2&&c3[R]===2&&phenRatio(H,R,t)===2))err.push(t+': هجين × نقي متنحي');
+  if(T.L!==T.l.toUpperCase())err.push(t+': رموز')});
+ PUZ.forEach((P,i)=>{const ok=P.cross(P.ans),n=phenRatio(ok[0],ok[1],P.t);const others=P.opts.filter(o=>o!==P.ans).filter(o=>{const c=P.cross(o);return phenRatio(c[0],c[1],P.t)===n&&(P.known||(phen(c[0],P.t)==='d'&&phen(c[1],P.t)==='d'))});if(others.length)err.push('لغز '+(i+1)+' مش وحيد الحل')});
+ if(phenRatio('BB','bb','rabbit')!==4||phenRatio('Bb','bb','rabbit')!==2||phenRatio('Pp','Pp','cow')!==3)err.push('نسب الألغاز');
+ return err}
+const errs=validate();if(errs.length){$('#errBox').hidden=false;$('#errBox').textContent='خطأ في منطق الوراثة: '+errs.join(' · ')}
+window.__gen={TR,punnett,counts,babyOf,phenRatio,validate,PUZ,S};
+hud();startScreen();
+}
+</script>
+
+</body>
+</html>
