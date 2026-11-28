@@ -23,10 +23,10 @@ main{max-width:680px;margin:0 auto}
 .hero img{width:84px;height:84px;border-radius:50%;object-fit:cover;border:4px solid var(--gold);flex:none}
 h1{font-family:"Lalezar","Cairo",sans-serif;font-weight:400;font-size:clamp(30px,8vw,42px);line-height:1.2;margin:0;color:var(--acc)}
 .sig{font-weight:800}.sig i{font-style:normal;direction:ltr;unicode-bidi:isolate;color:var(--gold);letter-spacing:2px;font-size:15px}
-.grid{display:grid;gap:10px}
-.card{display:flex;align-items:center;gap:12px;min-height:76px;padding:10px 14px;background:var(--card);border:2.5px solid var(--line);border-radius:18px;text-decoration:none;color:inherit}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr))}
+.card{display:flex;flex-direction:column;gap:0;overflow:hidden;padding:0;background:var(--card);border:2.5px solid var(--line);border-radius:18px;text-decoration:none;color:inherit}
 .card:active{transform:scale(.98)}.card:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-.card .ic{font-size:34px;flex:none;width:48px;text-align:center}
+.card img{display:block;width:100%;aspect-ratio:1200/630;object-fit:cover;background:#dde5ef}.card img.ph{object-position:center 25%}.card>span{padding:10px 14px 12px}
 .card b{display:block;font-size:19px}.card small{display:block;color:var(--mut);font-size:15px;line-height:1.45}
 footer{text-align:center;color:var(--mut);margin-top:20px;font-size:15px}
 </style>
@@ -34,18 +34,18 @@ footer{text-align:center;color:var(--mut);margin-top:20px;font-size:15px}
 <body><main>
 <div class="hero"><img src="teacher.jpg" alt="محمد عادل"><div><h1>ألعاب العلوم</h1><div class="sig">محمد عادل <i>| MASTER PHAGE</i></div></div></div>
 <div class="grid">
-<a class="card" href="exams.html"><span class="ic">📝</span><span><b>الامتحانات الإلكترونية</b><small>علوم إعدادي · منصة الأسئلة: اختار صفك ووحدتك وامتحن، والتصحيح بيطلع فورًا مع مراجعة الغلطات.</small></span></a>
-<a class="card" href="nutrition.html"><span class="ic">🧪</span><span><b>معمل التغذية: محقق الغذاء</b><small>تانية إعدادي · اكشف عن الجلوكوز والنشا والبروتين والدهون بالكواشف.</small></span></a>
-<a class="card" href="elements.html"><span class="ic">⚛️</span><span><b>مغامرة العناصر</b><small>أولى إعدادي · وصّل الذرات للاستقرار، ورجّع كل عنصر لمكانه في الجدول الدوري.</small></span></a>
-<a class="card" href="cell.html"><span class="ic">🔬</span><span><b>رحلة جوه الخلية</b><small>أولى إعدادي · ادخل الخلية الحيوانية والنباتية والأميبا وقابل العضيات.</small></span></a>
-<a class="card" href="changes.html"><span class="ic">🕵️</span><span><b>محقق التغيرات</b><small>تانية إعدادي · 14 قضية: تغير فيزيائي ولا كيميائي؟</small></span></a>
-<a class="card" href="metals.html"><span class="ic">🧭</span><span><b>رحلة استكشاف الفلزات</b><small>تانية إعدادي · افحص 7 فلزات واختار الفلز المناسب لكل استخدام.</small></span></a>
-<a class="card" href="plates.html"><span class="ic">🌍</span><span><b>إنقاذ المدينة: مغامرة الصفائح</b><small>تانية إعدادي · حرّك الصفائح التكتونية وأنقذ 3 مدن من الزلازل.</small></span></a>
-<a class="card" href="fossils.html"><span class="ic">🦴</span><span><b>حفّار الحفريات</b><small>تانية إعدادي · احفر في 4 طبقات واكتشف 8 حفريات.</small></span></a>
-<a class="card" href="equations.html"><span class="ic">⚗️</span><span><b>معمل موازنة المعادلات</b><small>تالتة إعدادي · وازن المعادلات وصنّف التفاعلات وابني المعادلة.</small></span></a>
-<a class="card" href="electricity.html"><span class="ic">⚡</span><span><b>ورشة الكهرباء</b><small>تالتة إعدادي · جمّع الدوائر الكهربية بإيدك وشوف قانون أوم بيشتغل قدامك.</small></span></a>
-<a class="card" href="chemlab.html"><span class="ic">🧫</span><span><b>معمل الكيمياء الافتراضي</b><small>تالتة إعدادي · جرّب أنواع التفاعلات الكيميائية في معمل افتراضي آمن.</small></span></a>
-<a class="card" href="genetics.html"><span class="ic">🌱</span><span><b>مزرعة الوراثة</b><small>تالتة إعدادي · مربع بانيت وتجارب مندل على البازلاء والأرانب والأبقار.</small></span></a>
+<a class="card" href="exams.html"><img src="covers/exams.jpg" alt="" loading="lazy" ><span><b>📝 الامتحانات الإلكترونية</b><small>علوم إعدادي · منصة الأسئلة: اختار صفك ووحدتك وامتحن، والتصحيح بيطلع فورًا مع مراجعة الغلطات.</small></span></a>
+<a class="card" href="nutrition.html"><img src="covers/nutrition.jpg" alt="" loading="lazy" ><span><b>🧪 معمل التغذية: محقق الغذاء</b><small>تانية إعدادي · اكشف عن الجلوكوز والنشا والبروتين والدهون بالكواشف.</small></span></a>
+<a class="card" href="elements.html"><img src="covers/elements.jpg" alt="" loading="lazy" ><span><b>⚛️ مغامرة العناصر</b><small>أولى إعدادي · وصّل الذرات للاستقرار، ورجّع كل عنصر لمكانه في الجدول الدوري.</small></span></a>
+<a class="card" href="cell.html"><img src="covers/cell.jpg" alt="" loading="lazy" ><span><b>🔬 رحلة جوه الخلية</b><small>أولى إعدادي · ادخل الخلية الحيوانية والنباتية والأميبا وقابل العضيات.</small></span></a>
+<a class="card" href="changes.html"><img src="covers/changes.jpg" alt="" loading="lazy" ><span><b>🕵️ محقق التغيرات</b><small>تانية إعدادي · 14 قضية: تغير فيزيائي ولا كيميائي؟</small></span></a>
+<a class="card" href="metals.html"><img src="covers/metals.jpg" alt="" loading="lazy" ><span><b>🧭 رحلة استكشاف الفلزات</b><small>تانية إعدادي · افحص 7 فلزات واختار الفلز المناسب لكل استخدام.</small></span></a>
+<a class="card" href="plates.html"><img src="covers/plates.jpg" alt="" loading="lazy" ><span><b>🌍 إنقاذ المدينة: مغامرة الصفائح</b><small>تانية إعدادي · حرّك الصفائح التكتونية وأنقذ 3 مدن من الزلازل.</small></span></a>
+<a class="card" href="fossils.html"><img src="covers/fossils.jpg" alt="" loading="lazy" ><span><b>🦴 حفّار الحفريات</b><small>تانية إعدادي · احفر في 4 طبقات واكتشف 8 حفريات.</small></span></a>
+<a class="card" href="equations.html"><img src="covers/equations.jpg" alt="" loading="lazy" ><span><b>⚗️ معمل موازنة المعادلات</b><small>تالتة إعدادي · وازن المعادلات وصنّف التفاعلات وابني المعادلة.</small></span></a>
+<a class="card" href="electricity.html"><img src="covers/electricity.jpg" alt="" loading="lazy" ><span><b>⚡ ورشة الكهرباء</b><small>تالتة إعدادي · جمّع الدوائر الكهربية بإيدك وشوف قانون أوم بيشتغل قدامك.</small></span></a>
+<a class="card" href="chemlab.html"><img src="covers/chemlab.jpg" alt="" loading="lazy" ><span><b>🧫 معمل الكيمياء الافتراضي</b><small>تالتة إعدادي · جرّب أنواع التفاعلات الكيميائية في معمل افتراضي آمن.</small></span></a>
+<a class="card" href="genetics.html"><img src="covers/genetics.jpg" alt="" loading="lazy" ><span><b>🌱 مزرعة الوراثة</b><small>تالتة إعدادي · مربع بانيت وتجارب مندل على البازلاء والأرانب والأبقار.</small></span></a>
 </div>
 <footer>كل الألعاب بتشتغل على الموبايل والكمبيوتر · محمد عادل <span style="direction:ltr;unicode-bidi:isolate">| MASTER PHAGE</span></footer>
 </main></body></html>
