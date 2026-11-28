@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta property="og:type" content="website">
+<meta property="og:title" content="ورشة الكهرباء">
+<meta property="og:description" content="جمّع الدوائر الكهربية بإيدك وشوف قانون أوم بيشتغل قدامك. — محمد عادل | MASTER PHAGE">
+<meta property="og:image" content="https://mohamedabdelkader5454-creator.github.io/science-games/teacher.jpg">
+<meta property="og:url" content="https://mohamedabdelkader5454-creator.github.io/science-games/electricity.html">
+<meta name="twitter:card" content="summary">
+<meta name="description" content="جمّع الدوائر الكهربية بإيدك وشوف قانون أوم بيشتغل قدامك.">
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ورشة الكهرباء</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: ورشة كهرباء مدرسية، عملية وواضحة، بلسان مدرس مصري ودود
+   IDEA: لوحة تجميع (بريدبورد) عليها أسلاك نحاس وتيار ضوئي يجري فيها
+   PICTURE: مساحة عمل SVG داكنة بنقاط شبكة، مكونات مرسومة، نقاط صفراء تتحرك بسرعة التيار
+   COLOUR and TYPE: لوح فحمي #17232b، نحاس #e08a3c، تيار أصفر #ffd84a، أزرق كهربي #2f7bff؛ خط Cairo
+   LAYOUT: مخزن | لوحة العمل | المرشد والقراءات، وتتكدس على الموبايل */
+:root{color-scheme:light;
+--bg:light-dark(#eef1f3,#0b1216);--card:light-dark(#fff,#131d23);--ink:light-dark(#14212a,#e6edf1);--mut:light-dark(#53636d,#9aabb5);
+--line:light-dark(#d6dde2,#24333c);--soft:light-dark(#eef3f6,#1a2730);--deep:#1f66e0;--cu:#e08a3c;--el:light-dark(#1f66e0,#5b9bff);--amp:#ffd84a;
+--ok:light-dark(#1d8a4e,#4cc882);--bad:light-dark(#c4342b,#ff7a6e)}
+:root[data-theme]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Cairo,Tajawal,system-ui,sans-serif;overflow-x:clip;padding-bottom:58px}
+button{font:inherit;color:inherit;cursor:pointer;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);padding:8px 14px}
+button:focus-visible{outline:3px solid var(--cu);outline-offset:2px}button:disabled{opacity:.45;cursor:not-allowed}
+.pri{background:var(--cu);border-color:var(--cu);color:#fff;font-weight:700}.blu{background:var(--el);border-color:var(--el);color:#fff;font-weight:700}
+h1,h2,h3{line-height:1.2;margin:0;text-wrap:balance}
+bdi{direction:ltr;unicode-bidi:isolate}
+.top{position:sticky;top:0;z-index:20;background:var(--deep);color:#fff;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:8px max(3vw,12px)}
+.brand{display:flex;align-items:center;gap:10px;margin-inline-end:auto}.brand b{font-size:17px}.brand small{display:block;font-size:12px;opacity:.8;direction:ltr;text-align:right;letter-spacing:.5px}
+.top button{background:transparent;border-color:#ffffff40;color:#fff;font-size:14px;padding:6px 12px}
+.stat{font-weight:700;background:#ffffff18;border-radius:999px;padding:4px 12px}
+.warn{position:fixed;inset:auto 0 0 0;z-index:30;background:#c0392b;color:#fff;padding:8px max(3vw,12px);font-size:14px;font-weight:700;text-align:center;line-height:1.5}
+.wrap{max-width:1300px;margin:0 auto;padding:clamp(14px,3vw,30px) max(3vw,12px)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(14px,2.2vw,22px)}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(16px,3vw,40px);align-items:center;background:linear-gradient(135deg,#dcebff,#fff3df);color:#14212a;border:1px solid #cfe0f7;border-radius:24px;padding:clamp(20px,4vw,48px);overflow:hidden}
+.hero h1{font-size:clamp(34px,5.6vw,54px);font-weight:800}
+.logo{display:inline-flex;align-items:center;gap:10px;background:#fff;border:1px solid #cfe0f7;border-radius:999px;padding:6px 16px 6px 8px;margin-bottom:14px;font-weight:700}.logo i{font-style:normal;direction:ltr;letter-spacing:1.5px;color:#d0701f}
+.crumb{font-size:14px;color:#1f66e0;font-weight:600;margin:8px 0 14px}.hero p{font-size:17px;opacity:.92;max-width:60ch}
+.hero svg{width:100%;height:auto;display:block}
+.say{display:flex;gap:12px;align-items:flex-start;margin:16px 0}.say .av{flex:none;width:56px;height:56px}
+.bub{background:var(--card);color:var(--ink);border-radius:16px;border-start-start-radius:4px;padding:10px 14px;font-size:15px;border:1px solid var(--line)}
+.bub b.nm{display:block;color:var(--cu);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:16px;margin-top:20px}
+.card h2{font-size:21px;margin-bottom:10px}
+ol,ul{margin:0;padding-inline-start:20px}li{margin-bottom:5px}
+.lvls{display:grid;gap:8px}.lv{display:flex;justify-content:space-between;align-items:center;width:100%;text-align:start;gap:8px}
+.stars{color:#f5b301;letter-spacing:2px;white-space:nowrap}.stars s{color:var(--line);text-decoration:none}
+.rowb{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.mbar{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}.mbar button{font-size:14px;padding:6px 12px}.mbar button.on{background:var(--deep);color:#fff;border-color:var(--deep)}
+.game{display:grid;gap:14px;grid-template-columns:200px minmax(0,1fr) 360px;grid-template-areas:"pal ws side"}
+.pal{grid-area:pal}.wsc{grid-area:ws}.side{grid-area:side;display:grid;gap:12px;align-content:start}
+.pal h3,.side h3{font-size:16px;margin-bottom:8px}
+.parts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.pt{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 4px;font-size:13px;line-height:1.25;text-align:center;touch-action:none;user-select:none;-webkit-user-select:none}
+.pt svg{width:52px;height:30px}.pt small{color:var(--mut);font-size:11px}
+@keyframes pl{50%{r:13}}.pls{animation:pl .9s infinite}.fab{cursor:pointer}
+.ghost{position:fixed;z-index:50;pointer-events:none;background:var(--card);border:2px solid var(--cu);border-radius:10px;padding:4px 10px;font-weight:700;transform:translate(50%,-50%)}
+#ws{display:block;width:100%;height:clamp(380px,62vh,600px);background:#eef5fb;border:1px solid var(--line);border-radius:16px;touch-action:none;user-select:none;-webkit-user-select:none}
+.wsbar{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center}
+.wsbar .tip{flex:1 1 220px;font-size:14px;color:var(--mut)}
+.status{border-radius:12px;padding:10px 12px;font-size:15px;font-weight:600;background:var(--soft)}
+.status.ok{background:light-dark(#e3f5ea,#123222);color:var(--ok)}.status.err{background:light-dark(#fde8e6,#3a1714);color:var(--bad)}
+.rd{display:grid;gap:4px;font-size:15px}.rd div{display:flex;justify-content:space-between;gap:8px;background:var(--soft);border-radius:10px;padding:5px 10px}
+.rd b{direction:ltr;font-variant-numeric:tabular-nums;white-space:nowrap}
+.task{background:var(--soft);border-radius:12px;padding:10px 12px;font-size:15px}.task b{color:var(--cu)}
+.info h4{margin:0 0 6px;font-size:16px;color:var(--el)}.info p{margin:4px 0;font-size:14.5px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.chips button{min-height:40px;padding:4px 12px;font-size:14px}.chips button.on{background:var(--el);color:#fff;border-color:var(--el)}
+input[type=range]{width:100%;height:44px;accent-color:var(--cu)}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:5px 6px;border-bottom:1px solid var(--line);text-align:center}td{font-variant-numeric:tabular-nums}
+.gr{width:100%;height:auto;display:block}
+.obsl{display:grid;gap:4px;font-size:14px}.obsl div{background:var(--soft);border-radius:10px;padding:5px 10px}.obsl div.d{background:light-dark(#e3f5ea,#123222)}
+.bar{height:12px;border-radius:6px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;background:var(--amp)}
+.modal{position:fixed;inset:0;z-index:60;background:#060c10b8;display:none;align-items:center;justify-content:center;padding:16px}.modal.on{display:flex}
+.modal .card{max-width:680px;width:100%;max-height:86vh;overflow:auto}
+.why{border-inline-start:4px solid var(--cu);background:var(--soft);border-radius:12px;padding:10px 14px;margin:10px 0}
+.big{font-size:clamp(40px,8vw,64px);font-weight:800;color:var(--cu);line-height:1}
+.hide{display:none!important}
+@media (max-width:1150px){.game{grid-template-columns:190px minmax(0,1fr);grid-template-areas:"pal ws" "side side"}.side{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}}
+@media (max-width:760px){.game{display:flex;flex-direction:column}.side{display:contents}.side>:nth-child(1){order:1}.pal{order:2}.wsc{order:3}.side>:nth-child(2){order:4}.side>:nth-child(3){order:5}.parts{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .hero{grid-template-columns:1fr}.hero .pic{order:-1;max-width:380px;margin:0 auto}.brand small{display:none}.warn{font-size:12.5px}.top{position:static}#ws{height:min(70vh,520px)}}
+@media (max-width:400px){.parts{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+ <div class="brand"><svg width="32" height="32" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#ffd84a"/><path d="M22 6 L12 22 H19 L17 34 L28 17 H21 Z" fill="#17232b"/></svg>
+  <div><b>ورشة الكهرباء</b><small>محمد عادل | MASTER PHAGE</small></div></div>
+ <span class="stat"><span id="pts">0</span> نقطة</span><span class="stat"><span class="stars">★</span> <span id="sts">0</span></span>
+ <button id="bOhm">مثلث أوم</button><button id="bSnd">الصوت: شغال</button><button id="bHome">الرئيسية</button>
+</header>
+
+<main id="start" class="wrap">
+ <section class="hero">
+  <div>
+   <div class="logo"><svg width="30" height="30" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#e08a3c"/><path d="M22 7 L13 22 H19 L17 33 L27 17 H21 Z" fill="#fff"/></svg>محمد عادل <i>| MASTER PHAGE</i></div>
+   <h1>ورشة الكهرباء</h1>
+   <div class="crumb">الصف الثالث الإعدادي · الترم الأول · الوحدة الثانية: الكهربية والمغناطيسية · التيار الكهربي والدوائر الكهربية</div>
+   <p>هنا انت الكهربائي! هتجمّع الدائرة بإيدك: أعمدة ومفاتيح ومصابيح ومقاومات وأجهزة قياس. لما الدائرة تتقفل هتشوف التيار بيجري في الأسلاك، والمصباح بينوّر على قد شدة التيار، والأجهزة بتقرا كل لحظة. كل رقم بيتحسب حقيقي من قانون أوم.</p>
+   <div class="say"><span class="av" data-av></span><div class="bub"><b class="nm">مستر محمد</b>أهلًا يا بشمهندس! قدامك ست مهمات، من أول تنوير مصباح لحد تحدي «الأميتر يقرا 0.5 أمبير بالظبط». جاهز نمسك المفك ونبدأ؟</div></div>
+   <div class="rowb"><button class="pri" id="go">ابدأ الورشة</button><button id="go2" class="blu">مثلث قانون أوم</button></div>
+  </div>
+  <div class="pic"><svg viewBox="0 0 360 260" aria-label="دائرة كهربية فيها عمود ومصباح مضيء وأميتر">
+   <defs><radialGradient id="hgl"><stop offset="0" stop-color="#ffe98a"/><stop offset="1" stop-color="#ffd84a" stop-opacity="0"/></radialGradient></defs>
+   <g fill="#ffffff12"><circle cx="20" cy="20" r="2"/></g>
+   <path id="hp" d="M60 70 H300 V200 H60 Z" fill="none" stroke="#e08a3c" stroke-width="5" stroke-linejoin="round"/>
+   <path d="M60 70 H300 V200 H60 Z" fill="none" stroke="#ffd84a" stroke-width="6" stroke-linecap="round" stroke-dasharray="0.1 18"><animate attributeName="stroke-dashoffset" from="36" to="0" dur="1s" repeatCount="indefinite"/></path>
+   <circle cx="180" cy="70" r="70" fill="url(#hgl)"/>
+   <circle cx="180" cy="70" r="24" fill="#fff6c8" stroke="#fff" stroke-width="3"/><path d="M168 72 q6 -14 12 0 q6 -14 12 0" fill="none" stroke="#d98a00" stroke-width="2.5"/>
+   <g transform="translate(60 135)"><rect x="-22" y="-34" width="44" height="68" rx="6" fill="#2f7bff"/><rect x="-10" y="-40" width="20" height="8" rx="2" fill="#cfd8dc"/><text y="6" text-anchor="middle" fill="#fff" font-size="15" font-weight="800">1.5V</text></g>
+   <g transform="translate(300 135)"><circle r="26" fill="#fff" stroke="#33444f" stroke-width="3"/><text y="8" text-anchor="middle" font-size="24" font-weight="800" fill="#17232b">A</text></g>
+   <rect x="234" y="88" width="88" height="26" rx="6" fill="#0b1216"/><text x="278" y="107" text-anchor="middle" fill="#7dff9a" font-size="15" font-weight="800" direction="ltr">0.25 A</text>
+   <g transform="translate(180 200)"><rect x="-34" y="-12" width="68" height="24" rx="5" fill="#f4f6f8"/><path d="M-26 0 l6 -8 l8 16 l8 -16 l8 16 l8 -16 l6 8" fill="none" stroke="#17232b" stroke-width="2.5"/></g>
+   <text x="180" y="244" text-anchor="middle" fill="#1f66e0" font-size="17" font-weight="700" direction="ltr">I = V / R</text>
+  </svg></div>
+ </section>
+ <div class="grid">
+  <section class="card"><h2>هتتعلم إيه؟</h2><ul>
+   <li>شرطا مرور التيار: مصدر طاقة ومسار مقفول.</li><li>شدة التيار <bdi>I = Q / t</bdi> بالأمبير، وفرق الجهد <bdi>V = W / Q</bdi> بالفولت.</li>
+   <li>قانون أوم <bdi>I = V / R</bdi> والرسم البياني بين V و I.</li><li>توصيل الأعمدة والمصابيح على التوالي وعلى التوازي.</li><li>إزاي توصّل الأميتر والفولتميتر صح.</li></ul></section>
+  <section class="card"><h2>طريقة اللعب</h2><ol>
+   <li>اسحب المكوّن من المخزن للوحة الشغل، أو المسه يتحط لوحده.</li>
+   <li>علشان توصّل سلك: المس طرف (الدايرة الصغيرة) وبعدين المس الطرف التاني، أو اسحب من طرف لطرف.</li>
+   <li>زرار «جهّز المكونات» بيحط لك مكونات المهمة مترتبة، و«تراجع» بيلغي آخر خطوة.</li><li>المس المفتاح علشان تفتحه أو تقفله، والمس أي مكوّن علشان تشوف معلوماته وتمسحه أو تلفّه.</li>
+   <li>حرّك المكوّن بسحبه من جسمه. المس أي سلك علشان تختاره وتمسحه.</li>
+   <li>تابع القراءات والرسائل، ولما المهمة تخلص هيشرح لك مستر محمد «ليه حصل كده؟».</li></ol></section>
+  <section class="card"><h2>المهمات</h2><div class="lvls" id="mList"></div></section>
+ </div>
+</main>
+
+<main id="game" class="wrap hide">
+ <div class="mbar" id="mbar"></div>
+ <div class="game">
+  <section class="card pal"><h3>مخزن المكونات</h3><div class="parts" id="parts"></div></section>
+  <section class="card wsc">
+   <svg id="ws" aria-label="لوحة تجميع الدائرة"></svg>
+   <div class="wsbar"><span class="tip" id="tip">المس طرف وبعدين طرف تاني علشان توصّل سلك.</span>
+    <button id="bUndo" disabled>تراجع</button><button id="bDemo" class="pri">وصّل لي مثال</button><button id="bKit" class="blu">جهّز المكونات</button><button id="bDel" disabled>امسح المحدد</button><button id="bReset">إعادة المهمة</button></div>
+   <div id="quick" class="hide" style="margin-top:8px;background:var(--soft);border-radius:12px;padding:6px 12px"><label for="qr" style="font-weight:700;font-size:14px">منزلق الريوستات: <bdi id="qv"></bdi></label><input type="range" id="qr" min="0" max="20" step="0.1"></div>
+  </section>
+  <section class="side">
+   <div class="card"><div class="say" style="margin:0"><span class="av" data-av></span><div class="bub" id="ment"><b class="nm">مستر محمد</b><span></span></div></div>
+    <div class="task" id="task" style="margin-top:10px"></div>
+    <div class="rowb" style="margin-top:8px"><button id="bHint">تلميح (−نجمة)</button><button class="blu hide" id="bRec">سجّل القراءة</button></div>
+    <div id="mprog" style="margin-top:10px"></div></div>
+   <div class="card"><h3>حالة الدائرة</h3><div class="status" id="status"></div><div class="rd" id="reads" style="margin-top:8px"></div></div>
+   <div class="card info" id="info"><h4>معلومات المكوّن</h4><p style="color:var(--mut)">المس أي مكوّن في لوحة الشغل علشان تشوف معلوماته.</p></div>
+  </section>
+ </div>
+</main>
+
+<main id="end" class="wrap hide"><section class="card" style="max-width:720px;margin:0 auto;text-align:center">
+ <h2 style="font-size:clamp(26px,4vw,36px)">النتيجة النهائية</h2><div class="big" id="ePts">0</div><div style="color:var(--mut)">نقطة من 600</div>
+ <div class="lvls" id="eList" style="margin:16px 0;text-align:start"></div>
+ <div class="say" style="text-align:start"><span class="av" data-av></span><div class="bub" id="eMsg"></div></div>
+ <div class="rowb" style="justify-content:center"><button class="pri" id="again">إعادة اللعب</button><button id="eHome">الشاشة الرئيسية</button></div></section></main>
+
+<div class="warn">⚠ هذه التجارب محاكاة آمنة، لا تجرّب أي توصيلات حقيقية على كهرباء المنزل</div>
+
+<div class="modal" id="mOhm"><div class="card"><h2>مثلث قانون أوم</h2>
+ <svg viewBox="0 0 300 200" style="width:100%;max-width:360px;display:block;margin:8px auto" aria-label="مثلث أوم"><path d="M150 10 L290 190 H10 Z" fill="var(--soft)" stroke="var(--ink)" stroke-width="3"/><path d="M60 120 H240 M150 120 V190" stroke="var(--ink)" stroke-width="3"/>
+  <text x="150" y="98" text-anchor="middle" font-size="40" font-weight="800" fill="var(--cu)">V</text><text x="100" y="172" text-anchor="middle" font-size="36" font-weight="800" fill="var(--el)">I</text><text x="200" y="172" text-anchor="middle" font-size="36" font-weight="800" fill="var(--el)">R</text><text x="150" y="170" text-anchor="middle" font-size="26" font-weight="800" fill="var(--ink)">×</text></svg>
+ <div class="rd"><div><span>فرق الجهد (فولت)</span><b>V = I × R</b></div><div><span>شدة التيار (أمبير)</span><b>I = V / R</b></div><div><span>المقاومة (أوم)</span><b>R = V / I</b></div></div>
+ <p>غطّي بصباعك الكمية اللي عايز تحسبها: الباقي يقولك العلاقة. شدة التيار المار في موصل تتناسب طرديًا مع فرق الجهد بين طرفيه عند ثبوت درجة الحرارة.</p>
+ <div class="rowb"><button class="pri" data-close>تمام</button></div></div></div>
+
+<div class="modal" id="mDone"><div class="card"><h2 id="dT"></h2><div class="stars big" id="dS" style="text-align:center"></div>
+ <div class="say"><span class="av" data-av></span><div class="bub"><b class="nm">مستر محمد — ليه حصل كده؟</b><span id="dW"></span></div></div>
+ <div class="rowb" style="justify-content:center"><button class="pri" id="dNext"></button><button data-close>أفضل هنا</button></div></div></div>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const AV='<svg viewBox="0 0 80 80" width="100%" height="100%" aria-label="مستر محمد"><circle cx="40" cy="40" r="40" fill="#d6e4f5"/><path d="M10 80 Q13 57 40 55 Q67 57 70 80Z" fill="#2f6bd0"/><path d="M33 56 L40 66 L47 56" fill="#fff"/><circle cx="40" cy="35" r="16" fill="#e2b48a"/><path d="M22 30 Q24 14 40 14 Q57 14 58 30 L58 26 Q40 8 22 26Z" fill="#ffd84a"/><rect x="21" y="25" width="38" height="6" rx="3" fill="#ffd84a"/><circle cx="34" cy="37" r="1.8" fill="#1b2a30"/><circle cx="46" cy="37" r="1.8" fill="#1b2a30"/><path d="M34 45 Q40 50 46 45" stroke="#7a3b22" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M33 42 Q40 40 47 42" stroke="#2a1b12" stroke-width="2.4" fill="none"/></svg>';
+$$('[data-av]').forEach(e=>e.innerHTML=AV);
+const f2=(x,d=2)=>(Math.abs(x)<5e-4?0:x).toFixed(d);
+
+/* ---------- sound ---------- */
+const SND={on:true,ac:null,ctx(){if(!this.on)return null;try{this.ac=this.ac||new (window.AudioContext||window.webkitAudioContext)();if(this.ac.state==='suspended')this.ac.resume();return this.ac}catch(e){return null}},
+ t(f,d,ty,v,f2,dl){const a=this.ctx();if(!a)return;const t=a.currentTime+(dl||0),o=a.createOscillator(),g=a.createGain();o.type=ty||'sine';o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);g.gain.setValueAtTime(1e-4,t);g.gain.exponentialRampToValueAtTime(v||.15,t+.01);g.gain.exponentialRampToValueAtTime(1e-4,t+d);o.connect(g).connect(a.destination);o.start(t);o.stop(t+d+.05)},
+ put(){this.t(520,.1,'triangle',.12,780)},wire(){this.t(880,.08,'square',.06,1200)},click(){this.t(1400,.04,'square',.1,600)},
+ hum(){this.t(110,.25,'sawtooth',.05)},buzz(){this.t(160,.4,'sawtooth',.14,90)},ok(){[523,659,784].forEach((f,i)=>this.t(f,.18,'triangle',.16,null,i*.1))},
+ win(){[523,659,784,1047].forEach((f,i)=>this.t(f,.26,'triangle',.16,null,i*.13))}};
+
+/* ---------- components ---------- */
+const TY={
+ cell:{n:'عمود كهربي',s:'1.5V',max:4},sw:{n:'مفتاح',s:'',max:2},lamp:{n:'مصباح',s:'6Ω',max:3},res:{n:'مقاومة ثابتة',s:'',max:3},
+ rheo:{n:'ريوستات',s:'0–20Ω',max:1},amm:{n:'أميتر',s:'A',max:2},volt:{n:'فولتميتر',s:'V',max:2},wire:{n:'أسلاك توصيل',s:'',max:0}};
+const LAMP_R=6,CELL_r=.05,EMF=1.5,AMM_R=.01,WIRE_R=.001,VOLT_R=1e7,OPEN=1e-9;
+const RES_V=[2,5,10,15,20];
+let C=[],W=[],uid=1,sel=null,pend=null,UN=[];
+function snap(){UN.push(JSON.stringify([C,W]));if(UN.length>40)UN.shift();$('#bUndo').disabled=false}
+function undo(){if(!UN.length)return;[C,W]=JSON.parse(UN.pop());sel=null;pend=null;$('#bUndo').disabled=!UN.length;SND.click();infoP();update()}
+const term=(c,t)=>{const d=t?45:-45;return c.rot?{x:c.x,y:c.y+d}:{x:c.x+d,y:c.y}};
+function g(c){switch(c.type){case 'cell':return 1/CELL_r;case 'sw':return c.on?1/WIRE_R:OPEN;case 'lamp':return c.out?OPEN:1/LAMP_R;
+ case 'res':return 1/c.val;case 'rheo':return 1/Math.max(c.val,.05);case 'amm':return 1/AMM_R;case 'volt':return 1/VOLT_R}}
+
+/* ---------- solver: nodal analysis ---------- */
+function solve(over){const idx=new Map();C.forEach((c,i)=>idx.set(c.id,i));const n=C.length*2;if(!n)return null;
+ const A=Array.from({length:n},()=>new Float64Array(n)),b=new Float64Array(n);
+ const add=(p,q,G)=>{A[p][p]+=G;A[q][q]+=G;A[p][q]-=G;A[q][p]-=G};
+ for(let i=0;i<n;i++)A[i][i]+=1e-9;
+ const gs=C.map(c=>{const o=over&&over[c.id];return o!=null?o:g(c)});
+ C.forEach((c,i)=>{add(2*i,2*i+1,gs[i]);if(c.type==='cell'){b[2*i]+=EMF*gs[i];b[2*i+1]-=EMF*gs[i]}});
+ const wn=W.map(w=>[2*idx.get(w.a[0])+w.a[1],2*idx.get(w.b[0])+w.b[1]]);wn.forEach(([p,q])=>add(p,q,1/WIRE_R));
+ // gaussian elimination with partial pivoting
+ for(let k=0;k<n;k++){let p=k;for(let i=k+1;i<n;i++)if(Math.abs(A[i][k])>Math.abs(A[p][k]))p=i;
+  if(p!==k){[A[p],A[k]]=[A[k],A[p]];[b[p],b[k]]=[b[k],b[p]]}const d=A[k][k];if(Math.abs(d)<1e-30)continue;
+  for(let i=k+1;i<n;i++){const f=A[i][k]/d;if(!f)continue;for(let j=k;j<n;j++)A[i][j]-=f*A[k][j];b[i]-=f*b[k]}}
+ const V=new Float64Array(n);for(let i=n-1;i>=0;i--){let s=b[i];for(let j=i+1;j<n;j++)s-=A[i][j]*V[j];V[i]=Math.abs(A[i][i])<1e-30?0:s/A[i][i]}
+ const r={};C.forEach((c,i)=>{const vd=V[2*i]-V[2*i+1];r[c.id]={v:vd,i:c.type==='cell'?gs[i]*(vd-EMF):vd*gs[i]}});
+ const wi=W.map((w,k)=>(V[wn[k][0]]-V[wn[k][1]])/WIRE_R);return{c:r,w:wi};}
+let SOL=null;
+const bright=c=>{if(!SOL||c.out)return 0;const i=SOL.c[c.id].i;return Math.min(1,Math.sqrt(i*i*LAMP_R/3.4))};
+const cur=c=>SOL?Math.abs(SOL.c[c.id].i):0;const vol=c=>SOL?Math.abs(SOL.c[c.id].v):0;
+const lit=c=>bright(c)>.05;
+
+/* ---------- missions ---------- */
+const M=[
+ {t:'نوّر المصباح',need:'عمود + مفتاح + مصباح + أسلاك',task:'ابنِ دائرة بسيطة مقفولة من عمود ومفتاح ومصباح، واقفل المفتاح علشان المصباح ينوّر.',
+  intro:'أول درس في الكهربا: التيار محتاج حاجتين. مصدر طاقة، ومسار مقفول. يلا ننوّر أول مصباح!',
+  hint:'حط عمود ومفتاح ومصباح. وصّل طرف (+) للعمود بالمفتاح، والمفتاح بالمصباح، والمصباح بطرف (−) للعمود. وبعدين المس المفتاح علشان يتقفل.',
+  why:'المصباح نوّر لما اتحقق الشرطان: مصدر طاقة (العمود) ومسار مقفول. لما المفتاح كان مفتوح كان في فجوة في المسار فمفيش تيار. التيار طلع من القطب الموجب، عدّى في الأسلاك والمصباح، ورجع للقطب السالب.'},
+ {t:'اقرأ صح',need:'+ أميتر + فولتميتر',task:'وصّل الأميتر على التوالي مع المصباح، والفولتميتر على التوازي بين طرفي المصباح، وبعدين سجّل القراءتين.',rec:1,
+  intro:'جهاز الأميتر بيقيس شدة التيار، والفولتميتر بيقيس فرق الجهد. الاتنين ليهم طريقة توصيل، والغلط فيها ممكن يبوّظ الجهاز!',
+  hint:'الأميتر يدخل جوه الدائرة نفسها (افصل سلك وحط الأميتر مكانه). الفولتميتر يتوصل بسلكين إضافيين، واحد لكل طرف من أطراف المصباح.',
+  why:'الأميتر مقاومته صغيرة جدًا، فلما يتوصل على التوالي التيار كله بيعدي فيه من غير ما يأثر على الدائرة، وقراءته = شدة التيار I = Q / t. الفولتميتر مقاومته كبيرة جدًا، فلما يتوصل على التوازي مبياخدش تيار تقريبًا، وبيقيس الشغل المبذول لنقل الشحنة بين النقطتين V = W / Q.'},
+ {t:'أثبت قانون أوم',need:'عمود أو أكتر + ريوستات + مقاومة + أميتر + فولتميتر',task:'وصّل مقاومة ثابتة مع ريوستات وأميتر على التوالي، والفولتميتر على التوازي مع المقاومة الثابتة. حرّك منزلق الريوستات وسجّل 5 قراءات مختلفة.',rec:1,
+  intro:'دلوقتي هنثبت أشهر قانون في الكهربا. هنغيّر التيار بالريوستات ونشوف العلاقة بين V و I بعينينا على الرسم البياني.',
+  hint:'دائرة توالي: عمود ← ريوستات ← مقاومة ثابتة ← أميتر ← العمود. والفولتميتر بسلكين على طرفي المقاومة الثابتة. المس الريوستات وحرّك المنزلق، وبعد كل حركة اضغط «سجّل القراءة».',
+  why:'كل ما قلّلنا مقاومة الريوستات زاد فرق الجهد على المقاومة الثابتة فزاد التيار بنفس النسبة، فطلعت النقط على خط مستقيم بيعدي بنقطة الأصل. ده معناه إن I تتناسب طرديًا مع V، وميل الخط V / I ثابت ويساوي المقاومة: R = V / I.'},
+ {t:'بطاريات أقوى',need:'3 أعمدة + مصباح',task:'وصّل 3 أعمدة على التوالي مع المصباح، وبعدين وصّلهم على التوازي، وقارن إضاءة المصباح.',
+  intro:'إيه الفرق بين الكشاف اللي فيه أعمدة ورا بعض، والباور بانك اللي خلاياه جنب بعض؟ تعالى نجرّب.',
+  hint:'التوالي: + عمود يتوصل بـ − اللي بعده، وكده لحد ما يبقى في طرفين حرين تعمل بيهم الدائرة. التوازي: كل الأطراف (+) مع بعض، وكل الأطراف (−) مع بعض، والمصباح بين المجموعتين.',
+  why:'في التوالي القوة الدافعة الكلية = مجموع القوى: 1.5 + 1.5 + 1.5 = 4.5 فولت، فالتيار زاد والمصباح نوّر أكتر، زي الكشاف اليدوي. في التوازي القوة الدافعة بتفضل 1.5 فولت زي العمود الواحد فالإضاءة متتغيرش، لكن الأعمدة بتعيش أطول، زي فكرة الشاحن المتنقل (الباور بانك).'},
+ {t:'توالي ولا توازي',need:'عمود أو أكتر + مصباحين',task:'ابنِ دائرة بمصباحين على التوالي وبعدين على التوازي. في كل حالة فُك واحد من المصباحين (من معلومات المصباح) ولاحظ التاني.',
+  intro:'ليه لما لمبة في البيت تتحرق الباقي بيفضل منوّر؟ التجربة دي هتجاوبك.',
+  hint:'التوالي: المصباحين ورا بعض في مسار واحد. التوازي: كل مصباح ليه مسار لوحده بين طرفي العمود. المس المصباح واضغط «فُك المصباح».',
+  why:'في التوالي التيار واحد في المصباحين والجهد بيتقسم عليهم، والمقاومة المكافئة R\' = nR = 12 أوم أكبر، فالإضاءة أضعف، ولو فكيت واحد الدائرة تتفتح والتاني يطفي. في التوازي الجهد متساوي على الاتنين والتيار بيتوزع على المسارين، والمقاومة المكافئة R\' = R/n = 3 أوم أصغر، ولو فكيت واحد التاني يفضل منوّر. علشان كده أجهزة البيت متوصلة على التوازي.'},
+ {t:'التحدي النهائي',need:'أي مكونات',task:'اضبط الدائرة علشان الأميتر يقرا 0.50 أمبير بالظبط (من 0.495 لـ 0.505).',
+  intro:'التحدي الكبير! اختار عدد الأعمدة وطريقة توصيلها والمقاومات واضبط الريوستات لحد ما الأميتر يقرا 0.50 A بالظبط. استخدم I = V / R.',
+  hint:'مثال: 3 أعمدة على التوالي = 4.5 فولت. محتاج مقاومة كلية R = V / I = 4.5 ÷ 0.5 = 9 أوم تقريبًا. جرّب مقاومة 5 أوم + ريوستات حواليه 4 أوم، وكمّل الضبط بالمنزلق.',
+  why:'استخدمت قانون أوم صح: عشان التيار يبقى 0.5 أمبير لازم المقاومة الكلية تساوي القوة الدافعة ÷ 0.5. كل ما زودت المقاومة قل التيار، وكل ما زودت الأعمدة على التوالي زاد التيار. ده بالظبط اللي بيعمله مهندس الكهربا لما يصمم دائرة.'}
+];
+const KIT=[['cell','sw','lamp'],['cell','amm','lamp','volt'],['cell','cell','cell','rheo','res','amm','volt'],['cell','cell','cell','lamp'],['cell','lamp','lamp'],['cell','cell','cell','res','rheo','amm']];
+const DEMO=[{c:['cell','sw','lamp'],o:{1:{on:true}}},{c:['cell','amm','lamp'],v:2},{c:['cell','cell','cell','rheo','res','amm'],v:4,o:{3:{val:10},4:{val:10}}},
+ {c:['cell','cell','cell','lamp']},{c:['cell','lamp','lamp']},{c:['cell','cell','cell','res','rheo','amm'],o:{3:{val:5},4:{val:4}}}];
+const DEMO_MSG=['شايف؟ العمود ← المفتاح ← المصباح ← ويرجع للعمود. المسار مقفول والمفتاح مقفول، فالتيار ماشي والمصباح منوّر.',
+ 'الأميتر جوه الدائرة نفسها (توالي)، والفولتميتر بسلكين على طرفي المصباح (توازي). بص على القراءتين.',
+ 'دي دائرة قانون أوم: الريوستات والمقاومة والأميتر ورا بعض، والفولتميتر على المقاومة. حرّك المنزلق تحت وشوف القراءات بتتغير مع بعض.',
+ 'ده توصيل التلات أعمدة على التوالي: − كل عمود في + اللي بعده. لما تيجي دورك، جرّب كمان التوازي: كل + مع بعض وكل − مع بعض.',
+ 'دول مصباحين على التوالي في مسار واحد. لما تيجي دورك، جرّب تفك واحد، وبعدين ابني التوازي.',
+ 'قربنا من 0.5 أمبير! بص على الأميتر، وحرّك منزلق الريوستات لحد ما يقرا 0.50 بالظبط.'];
+const S={m:0,un:1,done:{},pts:0,hint:0,err:0,rec:[],r4:{},r5:{},lastErr:false,fin:false};
+
+/* ---------- rendering ---------- */
+const ws=$('#ws');let WW=600,WH=420;
+function size(){const r=ws.getBoundingClientRect();WW=Math.max(280,Math.round(r.width));WH=Math.max(300,Math.round(r.height));ws.setAttribute('viewBox',`0 0 ${WW} ${WH}`);
+ C.forEach(c=>{c.x=Math.min(Math.max(c.x,50),WW-50);c.y=Math.min(Math.max(c.y,50),WH-40)});render();}
+new ResizeObserver(size).observe(ws);
+function body(c){const b=bright(c);switch(c.type){
+ case 'cell':return `<rect x="-22" y="-14" width="44" height="28" rx="5" fill="#2f7bff"/><rect x="-28" y="-6" width="6" height="12" rx="1.5" fill="#cfd8dc"/><text y="5" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">1.5V</text><text x="-36" y="-10" font-size="16" font-weight="800" fill="#e0433a" text-anchor="middle">+</text><text x="36" y="-10" font-size="18" font-weight="800" fill="#2f6fd6" text-anchor="middle">−</text>`;
+ case 'sw':return `<rect x="-24" y="-16" width="48" height="26" rx="5" fill="#26353f"/><circle cx="-16" cy="0" r="4" fill="#ddd"/><circle cx="16" cy="0" r="4" fill="#ddd"/><path d="M-16 0 L${c.on?'16 0':'12 -14'}" stroke="${c.on?'#7dff9a':'#ff8a7a'}" stroke-width="4" stroke-linecap="round"/>`;
+ case 'lamp':return `<circle r="${18+34*b}" fill="#ffd84a" opacity="${(.15+.6*b)*(b>0)}"/><circle r="18" fill="${c.out?'#3a4a54':`rgb(${200+55*b},${200+50*b},${170+40*b})`}" stroke="#fff" stroke-width="2.5"/><path d="M-9 3 q4.5 -12 9 0 q4.5 -12 9 0" fill="none" stroke="${b>.05?'#b06a00':'#555'}" stroke-width="2"/>${c.out?'<path d="M-12 -12 L12 12 M12 -12 L-12 12" stroke="#ff8a7a" stroke-width="3"/>':''}`;
+ case 'res':return `<rect x="-24" y="-11" width="48" height="22" rx="4" fill="#f1e3c6"/><path d="M-20 0 l4 -7 l6 14 l6 -14 l6 14 l6 -14 l6 14 l4 -7" fill="none" stroke="#5a3a17" stroke-width="2"/>`;
+ case 'rheo':{const p=-20+40*(c.val/20);return `<rect x="-26" y="-11" width="52" height="22" rx="4" fill="#f1e3c6"/><path d="M-22 -6 V6 M-16 -6 V6 M-10 -6 V6 M-4 -6 V6 M2 -6 V6 M8 -6 V6 M14 -6 V6 M20 -6 V6" stroke="#9a5a22" stroke-width="2"/><path d="M${p} -22 V-12" stroke="#ffd84a" stroke-width="3"/><path d="M${p-5} -16 L${p} -10 L${p+5} -16Z" fill="#ffd84a"/>`}
+ case 'amm':case 'volt':return `<circle r="20" fill="#f4f6f8" stroke="#fff" stroke-width="2"/><text y="8" text-anchor="middle" font-size="21" font-weight="800" fill="#17232b">${c.type==='amm'?'A':'V'}</text>`;}}
+function label(c){const off=c.rot?{x:c.x+34,y:c.y+5,a:'start'}:{x:c.x,y:c.y+38,a:'middle'};let t='';
+ if(c.type==='res')t=c.val+'Ω';if(c.type==='rheo')t=c.val.toFixed(1)+'Ω';if(c.type==='lamp')t=c.out?'مفكوك':'6Ω';if(c.type==='sw')t=c.on?'مقفول':'مفتوح';
+ let h=t?`<text x="${off.x}" y="${off.y}" text-anchor="${off.a}" font-size="13" font-weight="700" fill="#33444f" direction="ltr">${t}</text>`:'';
+ if(c.type==='amm'||c.type==='volt'){const v=c.type==='amm'?f2(cur(c))+' A':f2(vol(c))+' V';const y=c.rot?c.y:c.y-36,x=c.rot?(c.x<WW/2?c.x+74:c.x-74):c.x;
+  h+=`<rect x="${x-36}" y="${y-13}" width="72" height="24" rx="6" fill="#0b1216" stroke="#33444f"/><text x="${x}" y="${y+5}" text-anchor="middle" font-size="14" font-weight="800" fill="#7dff9a" direction="ltr">${v}</text>`}
+ return h;}
+let FL=[];
+function render(){let wires='',leads='',flows='',bodies='',labels='',terms='';
+ W.forEach((w,k)=>{const ca=C.find(c=>c.id===w.a[0]),cb=C.find(c=>c.id===w.b[0]);if(!ca||!cb)return;const p=term(ca,w.a[1]),q=term(cb,w.b[1]);
+  const mx=(p.x+q.x)/2,my=(p.y+q.y)/2+Math.min(40,Math.hypot(q.x-p.x,q.y-p.y)*.12),d=`M${p.x} ${p.y} Q${mx} ${my} ${q.x} ${q.y}`;
+  wires+=`<path d="${d}" fill="none" stroke="transparent" stroke-width="22" data-w="${k}"/><path d="${d}" fill="none" stroke="${sel&&sel.w===k?'#1f66e0':'#b8642a'}" stroke-width="${sel&&sel.w===k?6:4.5}" stroke-linecap="round" pointer-events="none"/>`;
+  flows+=`<path d="${d}" fill="none" stroke="#ffcc00" stroke-width="7" stroke-linecap="round" stroke-dasharray="0.1 16" pointer-events="none" data-fw="${k}" opacity="0"/>`});
+ C.forEach(c=>{const p=term(c,0),q=term(c,1);
+  leads+=`<path d="M${p.x} ${p.y} L${q.x} ${q.y}" stroke="#6f7f8a" stroke-width="3"/>`;
+  flows+=`<path d="M${p.x} ${p.y} L${q.x} ${q.y}" stroke="#ffcc00" stroke-width="7" stroke-linecap="round" stroke-dasharray="0.1 16" pointer-events="none" data-fc="${c.id}" opacity="0"/>`;
+  const sl=sel&&sel.c===c.id;
+  bodies+=`<g data-c="${c.id}" transform="translate(${c.x} ${c.y}) rotate(${c.rot?90:0})" style="cursor:grab"><rect x="-32" y="-26" width="64" height="52" rx="10" fill="${sl?'#1f66e012':'transparent'}" stroke="${sl?'#ffd84a':'none'}" stroke-dasharray="5 4"/>${body(c)}</g>`;
+  labels+=label(c);
+  [0,1].forEach(t=>{const p=term(c,t),pd=pend&&pend[0]===c.id&&pend[1]===t,col=c.type==='cell'?(t?'#2f6fd6':'#e0433a'):'#33444f';
+   terms+=`<g data-t="${c.id}:${t}"><circle cx="${p.x}" cy="${p.y}" r="24" fill="transparent"/><circle class="${pend&&!pd?'pls':''}" cx="${p.x}" cy="${p.y}" r="${pd?11:8}" fill="${pd?'#ffd84a':'#ffffff'}" stroke="${col}" stroke-width="3"/></g>`})});
+ const grid=`<defs><pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="10" cy="10" r="1.4" fill="#9fb3c255"/></pattern></defs><rect width="${WW}" height="${WH}" fill="url(#dots)"/>`;
+ const empty=C.length?'':`<text x="${WW/2}" y="${WH/2}" text-anchor="middle" fill="#6b7c88" font-size="16" font-weight="700">اسحب المكونات من المخزن هنا</text>`;
+ let fab='';const fb=(x,y,a,ic,col)=>`<g class="fab" data-fab="${a}"><circle cx="${x}" cy="${y}" r="17" fill="${col}" stroke="#fff" stroke-width="2"/><text x="${x}" y="${y+6}" text-anchor="middle" font-size="17" font-weight="800" fill="#fff">${ic}</text></g>`;
+ const sc=sel&&sel.c&&C.find(c=>c.id===sel.c);if(sc){const y=sc.y-62<20?sc.y+70:sc.y-62;fab=fb(sc.x-22,y,'del','×','#c4342b')+fb(sc.x+22,y,'rot','↻','#1f66e0')}
+ if(sel&&sel.w!=null&&W[sel.w]){const w=W[sel.w],ca=C.find(c=>c.id===w.a[0]),cb=C.find(c=>c.id===w.b[0]);if(ca&&cb){const p=term(ca,w.a[1]),q=term(cb,w.b[1]);fab=fb((p.x+q.x)/2,(p.y+q.y)/2-24,'del','×','#c4342b')}}
+ ws.innerHTML=grid+empty+wires+leads+flows+bodies+labels+terms+fab+'<path id="tmp" fill="none" stroke="#1f66e0" stroke-width="3" stroke-dasharray="6 5" pointer-events="none"/>';
+ FL=[];if(SOL){$$('#ws [data-fw]').forEach(e=>{const i=SOL.w[+e.dataset.fw];if(Math.abs(i)>2e-3)FL.push({e,i,o:0})});
+  $$('#ws [data-fc]').forEach(e=>{const r=SOL.c[+e.dataset.fc];if(r&&Math.abs(r.i)>2e-3)FL.push({e,i:r.i,o:0})});FL.forEach(f=>f.e.setAttribute('opacity','1'))}
+ $('#bDel').disabled=!sel;}
+let lt=0;function anim(t){requestAnimationFrame(anim);const dt=Math.min(.05,(t-lt)/1000||0);lt=t;
+ FL.forEach(f=>{const sp=Math.min(220,25+260*Math.abs(f.i));f.o-=Math.sign(f.i)*sp*dt;f.e.setAttribute('stroke-dashoffset',f.o.toFixed(1))})}
+requestAnimationFrame(anim);
+
+/* ---------- analysis ---------- */
+function analyze(){const st=$('#status');let cls='',msg='',err=false;
+ const cells=C.filter(c=>c.type==='cell'),flow=C.some(c=>c.type!=='cell'&&c.type!=='volt'&&cur(c)>.005);
+ if(!C.length)msg='ابدأ بسحب مكونات من المخزن للوحة الشغل.';
+ else if(!cells.length)msg='مفيش مصدر طاقة! التيار محتاج عمود كهربي يدفع الشحنات.';
+ else if(cells.some(c=>cur(c)>5)){err=true;cls='err';const a=C.find(c=>c.type==='amm'&&cur(c)>3);
+  msg=a?'⚠ الأميتر متوصل على التوازي! مقاومته صغيرة جدًا فبيعدي فيه تيار كبير جدًا ممكن يتلفه. الأميتر لازم يتوصل على التوالي.':'⚠ قصر في الدائرة! الطرفين متوصلين بسلك من غير مقاومة، فالتيار كبير جدًا والعمود بيفضى بسرعة ويسخن. افصل السلك ده.'}
+ else if(flow){cls='ok';msg='✓ الدائرة مقفولة والتيار بيمر: في مصدر طاقة ومسار مقفول.'}
+ else{const open=C.find(c=>c.type==='sw'&&!c.on),vs=C.find(c=>c.type==='volt'&&vol(c)>.3),lo=C.find(c=>c.type==='lamp'&&c.out);
+  msg=open?'المفتاح مفتوح، فالدائرة مفتوحة ومفيش تيار. المسه علشان تقفله.':lo?'في مصباح مفكوك، فالمسار اتقطع عنده.':vs?'الفولتميتر متوصل على التوالي! مقاومته كبيرة جدًا فمش بيعدي تيار يذكر، والمصباح مش هينوّر. وصّله على التوازي.':'الدائرة مش مقفولة: في طرف مش متوصل أو سلك ناقص.'}
+ st.className='status '+cls;st.textContent=msg;
+ if(err&&!S.lastErr){S.err++;SND.buzz();say(msg)}S.lastErr=err;
+ const rows=[];C.forEach(c=>{const n=C.filter(x=>x.type===c.type).indexOf(c)+1;
+  if(c.type==='amm')rows.push([TY.amm.n+' '+n,f2(cur(c))+' A']);if(c.type==='volt')rows.push([TY.volt.n+' '+n,f2(vol(c))+' V']);
+  if(c.type==='lamp')rows.push([TY.lamp.n+' '+n+' (إضاءة)',Math.round(bright(c)*100)+'%']);});
+ $('#reads').innerHTML=rows.map(r=>`<div><span>${r[0]}</span><b>${r[1]}</b></div>`).join('');}
+
+/* ---------- mission checks ---------- */
+const by=t=>C.filter(c=>c.type===t);
+function matchPair(){// ammeter in series with element E and voltmeter across E
+ for(const a of by('amm'))for(const v of by('volt'))for(const e of C.filter(c=>'lamp res'.includes(c.type))){const I=cur(e),V=vol(e);
+  if(I>.02&&Math.abs(cur(a)-I)<.02*I+1e-4&&Math.abs(vol(v)-V)<.02*V+1e-3&&cur(a)<3)return{a,v,e,I:cur(a),V:vol(v)}}return null}
+function check(){if(S.fin)return;if(S.demo){$('#mprog').innerHTML='<div class="status">ده مثال للمشاهدة. اضغط «دورك: ابنيها بنفسك».</div>';return}const m=S.m;let txt='';
+ if(m===0){const ok=by('lamp').some(lit)&&by('sw').some(s=>s.on&&cur(s)>.01);if(ok)return done();}
+ if(m===1){const p=matchPair();$('#bRec').disabled=!p;txt=p?'القراءات مظبوطة، اضغط «سجّل القراءة».':'لسه التوصيل مش مكتمل.';
+  if(S.rec.length)txt=`سجلت: I = ${f2(S.rec[0][1])} A ، V = ${f2(S.rec[0][0])} V`;}
+ if(m===2){const p=matchPair();$('#bRec').disabled=!(p&&p.e.type==='res'&&by('rheo').some(r=>cur(r)>.005));txt=graph();}
+ if(m===3){const cs=by('cell'),L=by('lamp').find(lit);
+  if(cs.length===3&&L&&cs.every(c=>cur(c)>.005)){const V=vol(L);
+   if(V>3.8&&!S.r4.s){S.r4.s=bright(L);say('شايف الإضاءة؟ ده التوصيل على التوالي: 4.5 فولت! جرّب دلوقتي التوازي.');SND.ok()}
+   if(V>1.2&&V<1.6&&Math.max(...cs.map(cur))-Math.min(...cs.map(cur))<.02&&!S.r4.p){S.r4.p=bright(L);say('ده التوازي: الإضاءة زي العمود الواحد بالظبط.');SND.ok()}}
+  txt=`<div class="obsl"><div class="${S.r4.s!=null?'d':''}">توالي (4.5V): ${S.r4.s!=null?'إضاءة '+Math.round(S.r4.s*100)+'%':'لسه'}</div><div class="${S.r4.p!=null?'d':''}">توازي (1.5V): ${S.r4.p!=null?'إضاءة '+Math.round(S.r4.p*100)+'%':'لسه'}</div></div>`;
+  if(S.r4.s!=null&&S.r4.p!=null)return done();}
+ if(m===4){const ls=by('lamp');if(ls.length>=2){const [a,b]=ls;const r=S.r5;
+   const test=(on,off)=>{const sv=SOL;SOL=solve({[off.id]:OPEN});const res=lit(on);SOL=sv;return res};
+   if(!a.out&&!b.out&&lit(a)&&lit(b)){const ser=!test(a,b);if(ser&&!r.s){r.s=1;say('مصباحين على التوالي: لاحظ الإضاءة أضعف. فُك واحد منهم!');SND.ok()}if(!ser&&!r.p){r.p=1;say('مصباحين على التوازي: كل واحد منوّر كويس. فُك واحد منهم!');SND.ok()}}
+   if(a.out!==b.out){const on=a.out?b:a,off=a.out?a:b;const sv=SOL;SOL=solve({[off.id]:1/LAMP_R});const both=lit(on)&&lit(off);SOL=sv;
+    if(both&&!lit(on)&&!r.so){r.so=1;say('فكيت مصباح والتاني طفى! في التوالي المسار واحد، فلما يتقطع التيار يقف كله.');SND.ok()}
+    if(both&&lit(on)&&!r.po){r.po=1;say('فكيت مصباح والتاني لسه منوّر! في التوازي كل مصباح ليه مساره.');SND.ok()}}}
+  const r=S.r5,it=(k,t)=>`<div class="${r[k]?'d':''}">${r[k]?'✓ ':''}${t}</div>`;
+  txt=`<div class="obsl">${it('s','مصباحين على التوالي منوّرين')}${it('so','توالي: فُك واحد ← التاني يطفي')}${it('p','مصباحين على التوازي منوّرين')}${it('po','توازي: فُك واحد ← التاني يفضل منوّر')}</div>`;
+  if(r.s&&r.so&&r.p&&r.po)return done();}
+ if(m===5){const a=by('amm').find(x=>cur(x)>.01&&cur(x)<3);txt=a?`الأميتر يقرا الآن <bdi><b>${cur(a).toFixed(3)} A</b></bdi> — المطلوب 0.500 A`:'حط أميتر على التوالي في الدائرة.';
+  if(a&&Math.abs(cur(a)-.5)<=.005)return done();}
+ $('#mprog').innerHTML=txt;}
+function graph(){const R=S.rec,n=R.length;let h=`<table><thead><tr><th>#</th><th>V (فولت)</th><th>I (أمبير)</th><th>V/I (أوم)</th></tr></thead><tbody>${R.map((r,i)=>`<tr><td>${i+1}</td><td>${f2(r[0])}</td><td>${f2(r[1],3)}</td><td>${(r[0]/r[1]).toFixed(1)}</td></tr>`).join('')}</tbody></table>`;
+ const mxI=Math.max(.1,...R.map(r=>r[1]))*1.15,mxV=Math.max(1,...R.map(r=>r[0]))*1.15,X=i=>40+i/mxI*260,Y=v=>190-v/mxV*170;
+ let sv=`<svg class="gr" viewBox="0 0 320 220" aria-label="العلاقة بين V و I"><path d="M40 20 V190 H310" stroke="var(--ink)" stroke-width="2" fill="none"/><text x="314" y="206" font-size="13" text-anchor="end" fill="var(--mut)" direction="ltr">I (A)</text><text x="44" y="16" font-size="13" fill="var(--mut)" direction="ltr">V (V)</text><text x="36" y="204" font-size="12" fill="var(--mut)">0</text>`;
+ if(n>=2){const k=R.reduce((s,r)=>s+r[0]*r[1],0)/R.reduce((s,r)=>s+r[1]*r[1],0);sv+=`<path d="M${X(0)} ${Y(0)} L${X(mxI)} ${Y(k*mxI)}" stroke="var(--cu)" stroke-width="2.5"/>`;
+  if(n>=5)h+=`<p style="margin:6px 0 0"><b>الميل = V / I = ${k.toFixed(2)} أوم</b> = مقاومة الموصل.</p>`}
+ R.forEach(r=>sv+=`<circle cx="${X(r[1])}" cy="${Y(r[0])}" r="5" fill="var(--el)"/>`);return `<p style="margin:0 0 6px">القراءات: ${n} من 5</p>`+h+sv+'</svg>';}
+$('#bRec').onclick=()=>{const p=matchPair();if(!p)return;
+ if(S.m===1){S.rec=[[p.V,p.I]];SND.ok();check();return done()}
+ if(S.rec.some(r=>Math.abs(r[1]-p.I)<.005))return say('القراءة دي قريبة جدًا من قراءة سجلتها قبل كده. حرّك منزلق الريوستات شوية وسجّل تاني.');
+ S.rec.push([p.V,p.I]);SND.ok();check();if(S.rec.length>=5){S.ohmR=p.e.val;done()}else say(`تمام! سجلت القراءة رقم ${S.rec.length}. حرّك المنزلق وسجّل اللي بعدها.`)};
+
+function done(){if(S.done[S.m]){check2();return}S.fin=true;const st=Math.max(1,3-Math.min(S.hint,1)-Math.min(S.err,1)),p=[0,40,70,100][st];
+ S.done[S.m]=st;S.pts+=p;S.un=Math.max(S.un,S.m+2);hud();SND.win();
+ $('#dT').textContent='خلصت مهمة «'+M[S.m].t+'»! (+'+p+' نقطة)';$('#dS').innerHTML=stars(st);
+ let w=M[S.m].why;if(S.m===2&&S.ohmR)w+=` والمقاومة الثابتة اللي استخدمتها قيمتها ${S.ohmR} أوم، قارنها بالميل اللي طلع في الرسم.`;
+ if(S.m===1&&S.rec[0])w=`قريت I = ${f2(S.rec[0][1])} A و V = ${f2(S.rec[0][0])} V، ولو قسمت V ÷ I هتطلع ${(S.rec[0][0]/S.rec[0][1]).toFixed(1)} أوم = مقاومة الحاجة اللي قستها. `+w;
+ $('#dW').textContent=w;$('#dNext').textContent=S.m===5?'النتيجة النهائية':'المهمة اللي بعدها';$('#mDone').classList.add('on');renderBar();}
+function check2(){}
+
+/* ---------- UI ---------- */
+function say(t){$('#ment span').textContent=t}
+const stars=n=>'★'.repeat(n)+'<s>'+'★'.repeat(3-n)+'</s>';
+function hud(){$('#pts').textContent=S.pts;$('#sts').textContent=Object.values(S.done).reduce((a,b)=>a+b,0)}
+function mList(){return M.map((m,i)=>`<button class="lv" data-m="${i}" ${i<S.un?'':'disabled'}><span><b>${i+1}. ${m.t}</b><br><small style="color:var(--mut)">${i<S.un?m.need:'مقفولة — خلّص اللي قبلها'}</small></span><span class="stars">${stars(S.done[i]||0)}</span></button>`).join('')}
+function renderBar(){$('#mbar').innerHTML=M.map((m,i)=>`<button data-m="${i}" class="${i===S.m?'on':''}" ${i<S.un?'':'disabled'}>${i+1}. ${m.t}${S.done[i]?' <span class="stars">'+'★'.repeat(S.done[i])+'</span>':''}</button>`).join('')}
+function show(id){['start','game','end'].forEach(s=>$('#'+s).classList.toggle('hide',s!==id));scrollTo(0,0)}
+function startM(i){S.demo=false;if($('#bDemo'))$('#bDemo').textContent='وصّل لي مثال';S.m=i;S.hint=0;S.err=0;S.rec=[];S.r4={};S.r5={};S.fin=false;S.lastErr=false;S.ohmR=0;C=[];W=[];sel=null;pend=null;UN=[];$('#bUndo').disabled=true;
+ show('game');renderBar();const m=M[i];$('#task').innerHTML=`<b>المهمة ${i+1}: ${m.t}</b><br>${m.task}`;
+ $('#bRec').classList.toggle('hide',!m.rec);$('#bRec').textContent=i===1?'سجّل القراءتين':'سجّل القراءة';$('#bHint').disabled=false;
+ say(m.intro+' حطيت لك المكونات على اللوحة، وصّلها بالأسلاك. ولو محتار اضغط «وصّل لي مثال».');infoP();requestAnimationFrame(()=>{size();placeKit(true)});update();}
+function demo(){if(S.demo){S.demo=false;C=[];W=[];sel=null;pend=null;UN=[];$('#bUndo').disabled=true;$('#bDemo').textContent='وصّل لي مثال';placeKit(true);
+  say('دورك يا بشمهندس! حطيت لك المكونات، وصّلها زي المثال: المس طرف وبعدين الطرف التاني.');return}
+ const D=DEMO[S.m];snap();C=[];W=[];sel=null;pend=null;S.demo=true;if(!S.done[S.m])S.hint=1;
+ const n=D.c.length,cx=WW/2,cy=WH/2,rx=Math.max(80,WW/2-70),ry=Math.max(80,WH/2-70);
+ const ch=D.c.map((t,k)=>{const a=-Math.PI/2+2*Math.PI*k/n;const c={id:uid++,type:t,x:Math.round((cx+rx*Math.cos(a))/10)*10,y:Math.round((cy+ry*Math.sin(a))/10)*10,rot:Math.abs(Math.cos(a))>.7?1:0,on:false,out:false,val:t==='res'?10:t==='rheo'?10:0};Object.assign(c,(D.o||{})[k]||{});C.push(c);return c});
+ ch.forEach((c,k)=>{const nx=ch[(k+1)%n];W.push({a:[c.id,1],b:[nx.id,0]})});
+ if(D.v!=null){const tg=ch[D.v];const v={id:uid++,type:'volt',x:Math.round(cx/10)*10,y:Math.round(cy/10)*10,rot:0,on:false,out:false,val:0};C.push(v);W.push({a:[v.id,0],b:[tg.id,0]});W.push({a:[v.id,1],b:[tg.id,1]})}
+ $('#bDemo').textContent='دورك: ابنيها بنفسك';SND.wire();say('ده مثال جاهز (ومش بيتحسب). '+DEMO_MSG[S.m]+' ولما تفهمه اضغط «دورك».');update()}
+function update(){SOL=solve();render();analyze();check();if(sel&&sel.c)infoP();const rh=by('rheo')[0];$('#quick').classList.toggle('hide',!rh);if(rh){if(document.activeElement!==$('#qr'))$('#qr').value=rh.val;$('#qv').textContent=rh.val.toFixed(1)+' Ω'}}
+$('#qr').addEventListener('pointerdown',()=>snap());$('#qr').oninput=()=>{const rh=by('rheo')[0];if(rh){rh.val=+$('#qr').value;update()}};
+$('#bUndo').onclick=undo;
+$('#bDemo').onclick=demo;
+$('#bKit').onclick=()=>placeKit(false);
+function placeKit(quiet){const need=KIT[S.m].slice();C.forEach(c=>{const i=need.indexOf(c.type);if(i>=0)need.splice(i,1)});if(!need.length)return quiet||say('كل المكونات المطلوبة موجودة على اللوحة. وصّلها بالأسلاك!');
+ snap();const n=C.length+need.length,cx=WW/2,cy=WH/2,rx=Math.max(80,WW/2-70),ry=Math.max(80,WH/2-60);let k=C.length;
+ need.forEach(t=>{const a=-Math.PI/2+2*Math.PI*k/n;k++;const c={id:uid++,type:t,x:Math.round((cx+rx*Math.cos(a))/10)*10,y:Math.round((cy+ry*Math.sin(a))/10)*10,rot:Math.abs(Math.cos(a))>.7?1:0,on:false,out:false,val:t==='res'?10:t==='rheo'?10:0};C.push(c)});
+ SND.put();if(!quiet)say('حطيت لك المكونات المطلوبة. دلوقتي وصّلها: المس طرف وبعدين المس الطرف التاني.');update()}
+$('#parts').innerHTML=Object.entries(TY).map(([k,t])=>`<button class="pt" data-p="${k}">${pIcon(k)}<span>${t.n}</span><small dir="ltr">${t.s}</small></button>`).join('');
+function pIcon(k){const ic={cell:'<rect x="12" y="6" width="28" height="18" rx="3" fill="#2f7bff"/><rect x="8" y="11" width="4" height="8" fill="#9aa"/>',sw:'<circle cx="14" cy="18" r="3" fill="currentColor"/><circle cx="38" cy="18" r="3" fill="currentColor"/><path d="M14 18 L34 6" stroke="#e08a3c" stroke-width="3"/>',
+ lamp:'<circle cx="26" cy="15" r="11" fill="#ffe98a" stroke="currentColor" stroke-width="1.5"/><path d="M20 17 q3 -8 6 0 q3 -8 6 0" fill="none" stroke="#b06a00" stroke-width="1.6"/>',res:'<rect x="8" y="8" width="36" height="14" rx="3" fill="#f1e3c6"/><path d="M11 15 l3 -5 l5 10 l5 -10 l5 10 l5 -10 l4 5" fill="none" stroke="#5a3a17" stroke-width="1.6"/>',
+ rheo:'<rect x="8" y="10" width="36" height="14" rx="3" fill="#f1e3c6"/><path d="M30 2 V10" stroke="#e08a3c" stroke-width="3"/><path d="M12 13 V21 M17 13 V21 M22 13 V21 M27 13 V21 M32 13 V21 M37 13 V21" stroke="#9a5a22" stroke-width="1.5"/>',
+ amm:'<circle cx="26" cy="15" r="12" fill="#f4f6f8" stroke="currentColor"/><text x="26" y="20" text-anchor="middle" font-size="14" font-weight="800" fill="#17232b">A</text>',volt:'<circle cx="26" cy="15" r="12" fill="#f4f6f8" stroke="currentColor"/><text x="26" y="20" text-anchor="middle" font-size="14" font-weight="800" fill="#17232b">V</text>',
+ wire:'<path d="M4 22 C16 0 34 30 48 8" fill="none" stroke="#e08a3c" stroke-width="4" stroke-linecap="round"/>'}[k];return `<svg viewBox="0 0 52 30">${ic}</svg>`}
+function addPart(k,x,y){if(k==='wire'){say('الأسلاك مش محتاجة تتسحب: المس طرف مكوّن وبعدين المس طرف تاني، أو اسحب من طرف للتاني، وهيتعمل سلك نحاس.');return}
+ if(by(k).length>=TY[k].max)return say(`الحد الأقصى ${TY[k].max} من «${TY[k].n}» في اللوحة.`);
+ if(x==null){const pts=[];for(let yy=70;yy<WH-40;yy+=120)for(let xx=WW-70;xx>50;xx-=150)pts.push([xx,yy]);
+  const free=pts.find(([a,b])=>!C.some(c=>Math.hypot(c.x-a,c.y-b)<95))||[WW/2,WH/2];[x,y]=free}
+ snap();const c={id:uid++,type:k,x:Math.round(x/10)*10,y:Math.round(y/10)*10,rot:0,on:false,out:false,val:k==='res'?10:k==='rheo'?10:0};C.push(c);sel={c:c.id};SND.put();
+ if(k==='cell'&&by('cell').length===1)say('العمود ليه قطبين: موجب (+) بالأحمر وسالب (−) بالأزرق.');update();}
+function infoP(){const el=$('#info');const c=sel&&sel.c&&C.find(x=>x.id===sel.c);
+ if(sel&&sel.w!=null){el.innerHTML=`<h4>سلك توصيل</h4><p>سلك نحاس مقاومته صغيرة جدًا، بيوصّل التيار بين المكونات.</p><p>شدة التيار فيه: <bdi><b>${f2(Math.abs(SOL?SOL.w[sel.w]||0:0),3)} A</b></bdi></p><div class="rowb"><button data-act="del">امسح السلك</button></div>`;return}
+ if(!c){el.innerHTML='<h4>معلومات المكوّن</h4><p style="color:var(--mut)">المس أي مكوّن في لوحة الشغل علشان تشوف معلوماته.</p>';return}
+ const I=cur(c),V=vol(c);let h=`<h4>${TY[c.type].n}</h4>`;
+ if(c.type==='cell')h+=`<p>القوة الدافعة الكهربية (emf) = <b>1.5 فولت</b>: الشغل الكلي اللي بيبذله المصدر لنقل شحنة مقدارها 1 كولوم في الدائرة كلها.</p><p><b>تيار مستمر (DC):</b> العمود والبطارية بيدّوا تيار ثابت الشدة والاتجاه. أما <b>التيار المتردد (AC)</b> زي كهربا البيت فبيتغير في الشدة والاتجاه بشكل دوري.</p><p>توالي: القوى بتتجمع (3 أعمدة = 4.5V) زي الكشاف اليدوي. توازي: القوة زي العمود الواحد (1.5V) زي الشاحن المتنقل.</p><p>التيار الخارج منه الآن: <bdi><b>${f2(I,3)} A</b></bdi></p>`;
+ if(c.type==='sw')h+=`<p>المفتاح بيفتح ويقفل المسار. مفتوح = فجوة في الدائرة = مفيش تيار.</p><div class="rowb"><button class="blu" data-act="tog">${c.on?'افتح المفتاح':'اقفل المفتاح'}</button></div>`;
+ if(c.type==='lamp')h+=`<p>فتيلة المصباح من <b>التنجستين</b>: سلك رفيع جدًا وطويل وملفوف، فمقاومته عالية (هنا 6 أوم) وبيسخن لدرجة إنه يتوهج.</p><p>V = <bdi><b>${f2(V)} V</b></bdi> ، I = <bdi><b>${f2(I,3)} A</b></bdi> ، القدرة P = I²R = <bdi><b>${f2(I*I*LAMP_R)} W</b></bdi></p><div class="bar"><i style="width:${Math.round(bright(c)*100)}%"></i></div><div class="rowb"><button class="blu" data-act="out">${c.out?'ركّب المصباح':'فُك المصباح'}</button></div>`;
+ if(c.type==='res')h+=`<p>المقاومة: الممانعة اللي بيلاقيها التيار، وبتتقاس بالأوم (Ω). <b>اختار القيمة:</b></p><div class="chips">${RES_V.map(v=>`<button data-rv="${v}" class="${c.val===v?'on':''}">${v} Ω</button>`).join('')}</div><p>مقاومة السلك <b>تزيد بزيادة طوله</b>، و<b>تقل بزيادة مساحة مقطعه</b>، و<b>بتعتمد على نوع مادته</b> (النحاس مقاومته صغيرة، والنيكل كروم كبيرة).</p><p>V = <bdi><b>${f2(V)} V</b></bdi> ، I = <bdi><b>${f2(I,3)} A</b></bdi>${I>.001?` ، V/I = <bdi><b>${(V/I).toFixed(2)} Ω</b></bdi>`:''}</p>`;
+ if(c.type==='rheo')h+=`<p>الريوستات مقاومة متغيرة: لما تحرك المنزلق بيتغير طول السلك اللي التيار بيعدي فيه، فتتغير المقاومة.</p><label for="rs"><b>المقاومة: <bdi>${c.val.toFixed(1)} Ω</bdi></b></label><input type="range" id="rs" min="0" max="20" step="0.1" value="${c.val}"><p>V = <bdi><b>${f2(V)} V</b></bdi> ، I = <bdi><b>${f2(I,3)} A</b></bdi></p>`;
+ if(c.type==='amm')h+=`<p>بيقيس <b>شدة التيار</b>: كمية الكهربا (Q) اللي بتعدي في مقطع الموصل في الثانية الواحدة، <bdi>I = Q / t</bdi>، ووحدتها الأمبير.</p><p>القراءة الآن <bdi><b>${f2(I,3)} A</b></bdi>، يعني كل ثانية بيعدي <bdi><b>${f2(I,3)} C</b></bdi> (كولوم).</p><p>بيتوصل <b>على التوالي</b> لأن مقاومته صغيرة جدًا. لو اتوصل على التوازي هيعدي فيه تيار كبير يتلفه.</p>`;
+ if(c.type==='volt')h+=`<p>بيقيس <b>فرق الجهد</b>: الشغل المبذول (W) لنقل كمية كهربا (Q) مقدارها 1 كولوم بين نقطتين، <bdi>V = W / Q</bdi>، ووحدته الفولت.</p><p>القراءة الآن <bdi><b>${f2(V)} V</b></bdi>.</p><p>بيتوصل <b>على التوازي</b> لأن مقاومته كبيرة جدًا. لو اتوصل على التوالي مش هيعدي تيار يذكر.</p>`;
+ h+=`<div class="rowb"><button data-act="rot">لِف المكوّن</button><button data-act="del">امسح المكوّن</button></div>`;
+ const keep=document.activeElement&&document.activeElement.id==='rs';if(keep&&c.type==='rheo'){el.querySelector('label b bdi').textContent=c.val.toFixed(1)+' Ω';el.querySelectorAll('p')[1].innerHTML=`V = <bdi><b>${f2(V)} V</b></bdi> ، I = <bdi><b>${f2(I,3)} A</b></bdi>`;return}
+ el.innerHTML=h;const r=$('#rs');if(r)r.oninput=()=>{c.val=+r.value;update()};}
+function delSel(){if(!sel)return;snap();if(sel.c){C=C.filter(c=>c.id!==sel.c);W=W.filter(w=>w.a[0]!==sel.c&&w.b[0]!==sel.c)}else W.splice(sel.w,1);sel=null;SND.click();infoP();update()}
+
+/* ---------- pointer on workspace ---------- */
+const pt=e=>{const r=ws.getBoundingClientRect();return{x:(e.clientX-r.left)*WW/r.width,y:(e.clientY-r.top)*WH/r.height}};
+const nearT=(p,ex)=>{let best=null,d=40;C.forEach(c=>[0,1].forEach(t=>{const q=term(c,t),dd=Math.hypot(q.x-p.x,q.y-p.y);if(dd<d&&!(ex&&ex[0]===c.id&&ex[1]===t)){d=dd;best=[c.id,t]}}));return best};
+let D=null;
+ws.addEventListener('pointerdown',e=>{const fa=e.target.closest('[data-fab]');if(fa){e.preventDefault();const a=fa.dataset.fab;if(a==='del')delSel();else{const c=C.find(x=>x.id===sel.c);if(c){snap();c.rot^=1;SND.click();update()}}return}
+ const p=pt(e),tEl=e.target.closest('[data-t]'),cEl=e.target.closest('[data-c]'),wEl=e.target.closest('[data-w]');ws.setPointerCapture(e.pointerId);
+ if(tEl){const [id,t]=tEl.dataset.t.split(':').map(Number);D={k:'t',from:[id,t],p0:p,mv:false};return}
+ if(cEl){const c=C.find(x=>x.id===+cEl.dataset.c);snap();D={k:'c',c,dx:p.x-c.x,dy:p.y-c.y,p0:p,mv:false};return}
+ if(wEl){sel={w:+wEl.dataset.w};pend=null;infoP();render();return}
+ sel=null;pend=null;infoP();render();});
+ws.addEventListener('pointermove',e=>{if(!D)return;const p=pt(e);if(Math.hypot(p.x-D.p0.x,p.y-D.p0.y)>8)D.mv=true;if(!D.mv)return;
+ if(D.k==='c'){D.c.x=Math.min(Math.max(Math.round((p.x-D.dx)/10)*10,50),WW-50);D.c.y=Math.min(Math.max(Math.round((p.y-D.dy)/10)*10,50),WH-40);render()}
+ if(D.k==='t'){const c=C.find(x=>x.id===D.from[0]),a=term(c,D.from[1]);$('#tmp').setAttribute('d',`M${a.x} ${a.y} L${p.x} ${p.y}`)}});
+function connect(a,b){if(a[0]===b[0]&&a[1]===b[1])return;if(W.some(w=>(w.a+''===a+''&&w.b+''===b+'')||(w.a+''===b+''&&w.b+''===a+'')))return say('السلك ده موجود بالفعل.');
+ snap();W.push({a,b});SND.wire();update()}
+ws.addEventListener('pointerup',e=>{if(!D)return;const d=D;D=null;const p=pt(e);
+ if(d.k==='t'){if(d.mv){const t=nearT(p,d.from);if(t)connect(d.from,t);else render()}
+  else{if(pend&&!(pend[0]===d.from[0]&&pend[1]===d.from[1])){const a=pend;pend=null;connect(a,d.from)}else{pend=pend?null:d.from;render();$('#tip').textContent=pend?'تمام، دلوقتي المس الطرف التاني.':'المس طرف وبعدين طرف تاني علشان توصّل سلك.'}}return}
+ if(d.k==='c'){if(d.mv){update();return}sel={c:d.c.id};pend=null;
+  if(d.c.type==='sw'){d.c.on=!d.c.on;SND.click()}update();infoP()}});
+ws.addEventListener('pointercancel',()=>{D=null;render()});
+
+/* palette drag & tap */
+let PD=null;
+$('#parts').addEventListener('pointerdown',e=>{const b=e.target.closest('[data-p]');if(!b)return;PD={k:b.dataset.p,x:e.clientX,y:e.clientY,g:null};b.setPointerCapture(e.pointerId)});
+$('#parts').addEventListener('pointermove',e=>{if(!PD)return;if(!PD.g&&Math.hypot(e.clientX-PD.x,e.clientY-PD.y)>8){PD.g=document.createElement('div');PD.g.className='ghost';PD.g.textContent=TY[PD.k].n;document.body.appendChild(PD.g)}
+ if(PD.g){PD.g.style.left=e.clientX+'px';PD.g.style.top=e.clientY+'px'}});
+$('#parts').addEventListener('pointerup',e=>{if(!PD)return;const d=PD;PD=null;if(d.g){d.g.remove();const r=ws.getBoundingClientRect();
+ if(e.clientX>r.left&&e.clientX<r.right&&e.clientY>r.top&&e.clientY<r.bottom){const p=pt(e);addPart(d.k,p.x,p.y)}else say('سيب المكوّن فوق لوحة الشغل.')}else addPart(d.k)});
+$('#parts').addEventListener('pointercancel',()=>{if(PD&&PD.g)PD.g.remove();PD=null});
+$('#parts').addEventListener('keydown',e=>{const b=e.target.closest('[data-p]');if(b&&(e.key==='Enter'||e.key===' ')){e.preventDefault();addPart(b.dataset.p)}});
+
+/* ---------- buttons ---------- */
+document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
+ if(t.dataset.m!=null){$('#mDone').classList.remove('on');return startM(+t.dataset.m)}
+ if(t.hasAttribute('data-close'))return t.closest('.modal').classList.remove('on');
+ const c=sel&&sel.c&&C.find(x=>x.id===sel.c);
+ if(t.dataset.act==='del')return delSel();
+ if(t.dataset.act==='rot'&&c){snap();c.rot^=1;SND.click();update();return}
+ if(t.dataset.act==='tog'&&c){snap();c.on=!c.on;SND.click();update();return}
+ if(t.dataset.act==='out'&&c){snap();c.out=!c.out;SND.click();update();return}
+ if(t.dataset.rv&&c){c.val=+t.dataset.rv;SND.click();update();return}});
+$$('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)m.classList.remove('on')}));
+addEventListener('keydown',e=>{if(e.key==='Escape')$$('.modal.on').forEach(m=>m.classList.remove('on'));if((e.key==='Delete'||e.key==='Backspace')&&sel&&!/INPUT/.test(document.activeElement.tagName)&&!$('#game').classList.contains('hide'))delSel()});
+$('#bDel').onclick=delSel;
+$('#bReset').onclick=()=>{const d=S.done[S.m];startM(S.m);say('رجعنا اللوحة فاضية. ابدأ من الأول براحتك.')};
+$('#bHint').onclick=()=>{if(!S.hint&&!S.done[S.m]){S.hint=1}say('تلميح: '+M[S.m].hint)};
+$('#dNext').onclick=()=>{$('#mDone').classList.remove('on');if(S.m===5)end();else startM(S.m+1)};
+$('#bOhm').onclick=$('#go2').onclick=()=>$('#mOhm').classList.add('on');
+$('#go').onclick=()=>{const i=M.findIndex((m,i)=>!S.done[i]);startM(i<0?0:Math.min(i,S.un-1))};
+$('#bHome').onclick=$('#eHome').onclick=()=>{$('#mList').innerHTML=mList();show('start')};
+$('#bSnd').onclick=()=>{SND.on=!SND.on;$('#bSnd').textContent='الصوت: '+(SND.on?'شغال':'مقفول')};
+$('#again').onclick=()=>{S.done={};S.pts=0;S.un=1;hud();startM(0)};
+function end(){show('end');$('#ePts').textContent=S.pts;$('#eList').innerHTML=M.map((m,i)=>`<div class="lv card" style="padding:8px 12px"><span>${i+1}. ${m.t}</span><span class="stars">${stars(S.done[i]||0)}</span></div>`).join('');
+ const r=S.pts/600;$('#eMsg').innerHTML='<b class="nm">مستر محمد</b>'+(r>=.85?'برافو يا بشمهندس! فهمت الدائرة الكهربية وقانون أوم والتوالي والتوازي فهم حقيقي. أنت جاهز للامتحان.':r>=.6?'شغل حلو جدًا! أعد المهمات اللي خدت فيها نجوم أقل من غير تلميحات.':'بداية كويسة! أعد اللعب وركّز على شرطي مرور التيار وطريقة توصيل الأجهزة.')}
+$('#mList').innerHTML=mList();hud();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta property="og:type" content="website">
+<meta property="og:title" content="معمل الكيمياء الافتراضي">
+<meta property="og:description" content="جرّب أنواع التفاعلات الكيميائية في معمل افتراضي آمن. — محمد عادل | MASTER PHAGE">
+<meta property="og:image" content="https://mohamedabdelkader5454-creator.github.io/science-games/teacher.jpg">
+<meta property="og:url" content="https://mohamedabdelkader5454-creator.github.io/science-games/chemlab.html">
+<meta name="twitter:card" content="summary">
+<meta name="description" content="جرّب أنواع التفاعلات الكيميائية في معمل افتراضي آمن.">
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>معمل الكيمياء الافتراضي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: معلم ودود في معمل مدرسي أنيق، دقيق علميًا ومشجع
+   IDEA: منضدة معمل حقيقية: جدار بلاط، رف كواشف، موقد بنزن، أوانٍ زجاجية
+   PICTURE: مشهد SVG حي للإناء والموقد مع جسيمات Canvas (فقاعات، شرر، لهب)
+   COLOUR and TYPE: بترولي عميق #0e3a46، تركواز معملي، لهب برتقالي #ff6a3d؛ خط Cairo
+   LAYOUT: رف | منضدة | لوحة المرشد والنتيجة، تتكدس على الموبايل */
+:root{color-scheme:light;
+--bg:light-dark(#f2fbfa,#08171c);--card:light-dark(#ffffff,#0f262d);--ink:light-dark(#0c2830,#e4eff0);
+--mut:light-dark(#4b6870,#98b3b8);--line:light-dark(#d2e1df,#1d3b43);--deep:#14808a;--teal:light-dark(#127a78,#40b8b0);
+--flame:#ff6a3d;--soft:light-dark(#e1efed,#12313a);--wall:light-dark(#f4f8f7,#0c2027);--ok:light-dark(#1d8a4e,#4cc882);--bad:light-dark(#c4342b,#ff7a6e)}
+:root[data-theme]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Cairo,Tajawal,system-ui,sans-serif;overflow-x:clip;padding-bottom:64px}
+button{font:inherit;color:inherit;cursor:pointer;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);padding:8px 14px}
+button:focus-visible{outline:3px solid var(--flame);outline-offset:2px}
+button:disabled{opacity:.45;cursor:not-allowed}
+.pri{background:var(--flame);border-color:var(--flame);color:#fff;font-weight:700}
+.tl{background:var(--teal);border-color:var(--teal);color:#fff;font-weight:700}
+h1,h2,h3{line-height:1.2;margin:0;text-wrap:balance}
+.eq{font-family:"Cairo",system-ui;font-weight:700;font-size:clamp(16px,2.6vw,21px);unicode-bidi:isolate;white-space:normal;letter-spacing:.3px}
+.eq sub,.eq sup{font-size:.62em}.eq .st{font-style:normal;font-size:.62em;color:var(--mut);vertical-align:-.25em}
+.ar{display:inline-flex;flex-direction:column;align-items:center;line-height:1;margin:0 4px;vertical-align:middle}
+.ar b{font-size:11px;color:var(--flame);font-weight:700}
+/* top bar */
+.top{position:sticky;top:0;z-index:20;background:var(--deep);color:#fff;display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:8px max(3vw,12px)}
+.brand{display:flex;align-items:center;gap:10px;margin-inline-end:auto}
+.brand b{font-size:17px}.brand small{display:block;font-size:12px;opacity:.8;letter-spacing:.5px;direction:ltr;text-align:right}
+.top button{background:transparent;border-color:#ffffff40;color:#fff;font-size:14px;padding:6px 12px}
+.stat{display:flex;gap:6px;align-items:center;font-weight:700;background:#ffffff18;border-radius:999px;padding:4px 12px;min-height:36px}
+.safe{position:fixed;inset:auto 0 0 0;z-index:30;background:#c0392b;color:#fff;display:flex;gap:10px;align-items:center;padding:6px max(3vw,12px);font-size:13px;line-height:1.5}
+.safe b{white-space:normal}.safe span{flex:1}.safe button{background:#fff;color:#c0392b;border:0;font-size:13px;font-weight:700;padding:4px 12px}
+.wrap{max-width:1280px;margin:0 auto;padding:clamp(16px,3vw,32px) max(3vw,12px)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(16px,2.4vw,24px)}
+/* start */
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(16px,3vw,40px);align-items:center;background:linear-gradient(135deg,#d6f4f1,#fff1e6);color:#0c2830;border:1px solid #c9ebe7;border-radius:24px;padding:clamp(20px,4vw,48px);overflow:hidden}
+.hero h1{font-size:clamp(32px,5.4vw,52px);font-weight:800}
+.logo{display:inline-flex;align-items:center;gap:10px;background:#fff;border:1px solid #bfe3df;border-radius:999px;padding:6px 16px 6px 8px;margin-bottom:14px;font-weight:700}
+.logo i{font-style:normal;direction:ltr;letter-spacing:1.5px;color:#d4541f}
+.hero p{font-size:17px;opacity:.92;max-width:60ch}
+.crumb{font-size:14px;color:#127a78;font-weight:600;margin:8px 0 14px}
+.hero .pic svg{width:100%;height:auto;display:block}
+.say{display:flex;gap:12px;align-items:flex-start;margin:18px 0}
+.say .av{flex:none;width:58px;height:58px}
+.bub{background:var(--card);color:var(--ink);border-radius:16px;border-start-start-radius:4px;padding:10px 14px;font-size:15px;border:1px solid var(--line)}
+.bub b.nm{display:block;color:var(--teal);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:16px;margin-top:20px}
+.card h2{font-size:21px;margin-bottom:10px;display:flex;gap:8px;align-items:center}
+.tp{display:grid;gap:8px}.tp div{background:var(--soft);border-radius:12px;padding:8px 12px}
+.tp b{display:block}.tp bdi{direction:ltr;font-weight:700;color:var(--teal)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{background:var(--soft);border-radius:999px;padding:4px 10px;font-size:14px}
+.chip bdi{font-weight:700;color:var(--teal)}
+ol.how{margin:0;padding-inline-start:20px}ol.how li{margin-bottom:6px}
+.lvls{display:grid;gap:8px}
+.lv{display:flex;justify-content:space-between;align-items:center;text-align:start;width:100%}
+.stars{color:#f5b301;letter-spacing:2px;white-space:nowrap}.stars s{color:var(--line);text-decoration:none}
+/* game */
+.lvbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
+.lvbar button{font-size:14px;padding:6px 12px}
+.lvbar button.on{background:var(--deep);color:#fff;border-color:var(--deep)}
+.game{display:grid;gap:16px;grid-template-columns:270px minmax(0,1fr) 370px;grid-template-areas:"shelf bench side"}
+.shelf{grid-area:shelf}.bench{grid-area:bench}.side{grid-area:side}
+.shelf h3,.side h3{font-size:17px;margin-bottom:8px}
+.items{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.it{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 6px;text-align:center;font-size:13px;line-height:1.3;touch-action:pan-x pan-y;user-select:none;-webkit-user-select:none}
+.it svg{width:38px;height:38px}.it bdi{direction:ltr;font-weight:800;color:var(--teal);font-size:13px}
+.it.in{outline:2px solid var(--teal);background:var(--soft)}
+.it.x{border-style:dashed}.it.nd{border:2px solid var(--flame)}.it.nd::after{content:'مطلوبة';font-size:11px;color:var(--flame);font-weight:700}
+.ghost{position:fixed;z-index:50;pointer-events:none;background:var(--card);border:2px solid var(--flame);border-radius:12px;padding:6px 10px;font-weight:700;transform:translate(50%,-50%);box-shadow:0 8px 24px #0004}
+.stage{position:relative;aspect-ratio:320/360;max-height:62vh;margin:0 auto;border-radius:18px;overflow:hidden;border:1px solid var(--line)}
+.stage.drop{outline:3px dashed var(--flame);outline-offset:-6px}
+.stage svg,.stage canvas{position:absolute;inset:0;width:100%;height:100%}
+.stage canvas{pointer-events:none}
+#liq{transition:fill var(--d,2s)}#ppt{transition:fill var(--d,2s),opacity var(--d,2s)}#sideLiq{transition:fill 2.5s}
+.sol .f{fill:var(--c);stroke:#0006;stroke-width:1;transition:fill var(--d,3s)}.sol .k{fill:none;stroke:var(--c);stroke-width:3;stroke-linecap:round;transition:stroke var(--d,3s)}
+.sol .in{transform-box:fill-box;transform-origin:50% 100%;transition:transform var(--d,3s),opacity var(--d,3s)}
+.sol .in.gone{transform:scale(.05);opacity:0}
+#flame{transform-box:fill-box;transform-origin:50% 100%;opacity:0;transition:opacity .4s}
+#flame.on{opacity:1;animation:fl .18s infinite alternate}
+@keyframes fl{to{transform:scaleY(.9) scaleX(1.05)}}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:12px}
+.ves{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:10px}
+.ves button{font-size:14px;padding:6px 12px}.ves button.on{background:var(--teal);color:#fff;border-color:var(--teal)}
+.cont{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;min-height:36px;margin-top:10px}
+.cont .chip button{min-height:28px;padding:0 8px;border:0;background:transparent;font-weight:800;color:var(--bad)}
+.tools{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:8px}
+.tools button{border-color:var(--flame);color:var(--flame);font-weight:700}
+.obs{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:4px;font-size:15px}
+.obs li{background:var(--soft);border-radius:10px;padding:6px 10px;animation:in .4s}
+@keyframes in{from{opacity:0;transform:translateY(6px)}}
+.pulse{animation:pl 1.1s infinite;outline:3px solid var(--flame);outline-offset:2px}@keyframes pl{50%{box-shadow:0 0 0 8px #ff6a3d40}}
+.hintline{display:block;margin-top:6px;padding:6px 10px;background:#fff;border:1px dashed var(--teal);border-radius:10px;font-size:14px}
+.task{background:var(--soft);border-radius:12px;padding:10px 12px;margin:10px 0;font-size:15px}
+.task b{color:var(--flame)}
+.prog{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.prog span{font-size:13px;border-radius:999px;padding:2px 10px;background:var(--soft)}
+.prog span.d{background:var(--ok);color:#fff}
+.res{margin-top:12px;display:grid;gap:10px}
+.box{border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.box h4{margin:0 0 6px;font-size:15px;color:var(--teal)}
+.box.eqb{background:var(--soft);text-align:center}
+.box.no{border-color:var(--bad)}.box.no h4{color:var(--bad)}
+.box.think{border-inline-start:4px solid var(--flame)}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.opts button{font-weight:700;font-size:15px}
+.opts button.ok{background:var(--ok);color:#fff;border-color:var(--ok)}
+.opts button.ng{background:var(--bad);color:#fff;border-color:var(--bad);opacity:.85}
+.redox p{margin:4px 0}
+/* modal */
+.modal{position:fixed;inset:0;z-index:60;background:#041014b8;display:none;align-items:center;justify-content:center;padding:16px}
+.modal.on{display:flex}
+.modal .card{max-width:720px;width:100%;max-height:86vh;overflow:auto}
+.ser{display:flex;flex-wrap:wrap;gap:6px;direction:ltr;justify-content:center;margin:12px 0}
+.ser span{min-width:44px;text-align:center;padding:8px 6px;border-radius:10px;background:var(--soft);font-weight:800}
+.ser span.h{background:var(--flame);color:#fff}.ser span.a{background:var(--teal);color:#fff}
+.big{font-size:clamp(40px,8vw,64px);font-weight:800;color:var(--flame);line-height:1}
+.hide{display:none!important}
+.rowb{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+@media (max-width:1100px){.game{grid-template-columns:240px minmax(0,1fr);grid-template-areas:"shelf bench" "side side"}}
+@media (max-width:760px){.game{grid-template-columns:minmax(0,1fr);grid-template-areas:"side" "shelf" "bench"}
+ .items{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:104px;grid-template-rows:repeat(2,auto);overflow-x:auto;padding-bottom:6px}.safe span{display:none}.safe b::after{content:" محاكاة رقمية فقط — التجارب الحقيقية في معمل المدرسة وبإشراف المعلم"; font-weight:400}.hero{grid-template-columns:1fr}.hero .pic{order:-1;max-width:360px;margin:0 auto}
+ .brand small{display:none}.safe{font-size:12px}.top{position:static}.safe b{flex:1}.safe button{flex:none}}
+@media (max-width:420px){.opts{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01s!important}}
+</style>
+</head>
+<body>
+<header class="top">
+ <div class="brand"><svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><path d="M15 4h10v11l10 18a3 3 0 0 1-3 4H8a3 3 0 0 1-3-4l10-18z" fill="#ffffff22" stroke="#fff" stroke-width="2"/><path d="M9 27h22l3 6a2 2 0 0 1-2 3H8a2 2 0 0 1-2-3z" fill="#ff6a3d"/><circle cx="17" cy="22" r="2" fill="#fff"/><circle cx="23" cy="18" r="1.5" fill="#fff"/></svg>
+  <div><b>معمل الكيمياء الافتراضي</b><small>محمد عادل | MASTER PHAGE</small></div></div>
+ <span class="stat" title="النقاط"><span id="pts">0</span> نقطة</span>
+ <span class="stat" title="النجوم"><span class="stars">★</span><span id="sts">0</span></span>
+ <button id="bSnd" aria-pressed="true">الصوت: شغال</button><button id="bSer">المتسلسلة</button><button id="bSafe">السلامة</button><button id="bHome">الرئيسية</button>
+</header>
+
+<!-- START -->
+<main id="start" class="wrap">
+ <section class="hero">
+  <div>
+   <div class="logo"><svg width="30" height="30" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#ff6a3d"/><path d="M16 9h8v8l7 12a2 2 0 0 1-2 3H11a2 2 0 0 1-2-3l7-12z" fill="#fff"/></svg>محمد عادل <i>| MASTER PHAGE</i></div>
+   <h1>معمل الكيمياء الافتراضي</h1>
+   <div class="crumb">الصف الثالث الإعدادي · الترم الأول · الوحدة الأولى: التفاعلات الكيميائية وآثارها البيئية · الدرس الأول: أنواع التفاعلات الكيميائية</div>
+   <p>ادخل معملًا كاملًا في جيبك: أحرق شريط المغنيسيوم وشاهد لهبه الأبيض، فكّك الحجر الجيري بالحرارة، اجعل الصوديوم يرقص على سطح الماء، وراقب راسب كلوريد الفضة يتكوّن أمامك. في كل تجربة تكتشف نوع التفاعل بنفسك وتجمع النقاط والنجوم.</p>
+   <div class="say"><span class="av" data-av></span><div class="bub"><b class="nm">مستر محمد</b>أهلًا يا بطل! أنا مستر محمد، مرشدك في المعمل اليوم. معانا خمس محطات، وفي آخرهم تحدي الأكسدة والاختزال. جاهز نلبس النظارة الواقية ونبدأ؟</div></div>
+   <div class="rowb"><button class="pri" id="go">ابدأ التجارب</button><button id="go2" class="tl">لوحة المتسلسلة</button></div>
+  </div>
+  <div class="pic"><svg viewBox="0 0 360 300" aria-label="منضدة معمل عليها دورق يغلي فوق موقد بنزن وكأس ملون">
+   <defs><linearGradient id="hg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#3fd0c4"/><stop offset="1" stop-color="#127a78"/></linearGradient><linearGradient id="hf" x1="0" x2="0" y1="1" y2="0"><stop offset="0" stop-color="#2f6bff"/><stop offset=".6" stop-color="#7fb0ff"/><stop offset="1" stop-color="#fff" stop-opacity=".2"/></linearGradient></defs>
+   <g stroke="#14808a22"><path d="M0 60H360M0 120H360M0 180H360M60 0V240M120 0V240M180 0V240M240 0V240M300 0V240"/></g>
+   <rect y="240" width="360" height="60" fill="#8fb9bf"/><rect y="240" width="360" height="6" fill="#6fa3aa"/>
+   <rect x="120" y="226" width="60" height="14" rx="4" fill="#9aa9ae"/><rect x="142" y="170" width="16" height="58" fill="#c3cfd3"/>
+   <path d="M150 170 C138 150 144 128 150 112 C156 128 162 150 150 170Z" fill="url(#hf)"><animateTransform attributeName="transform" type="scale" values="1 1;1.04 .92;1 1" dur=".3s" repeatCount="indefinite" additive="sum"/></path>
+   <path d="M136 24h28v40l40 66a10 10 0 0 1-9 15H105a10 10 0 0 1-9-15l40-66z" fill="#ffffff99" stroke="#2a5560" stroke-width="3"/>
+   <path d="M118 92h64l22 38a10 10 0 0 1-9 15H105a10 10 0 0 1-9-15z" fill="url(#hg)" opacity=".9"/>
+   <g fill="#fff" opacity=".85"><circle cx="140" cy="128" r="4"><animate attributeName="cy" values="140;96" dur="1.6s" repeatCount="indefinite"/></circle><circle cx="160" cy="132" r="3"><animate attributeName="cy" values="140;96" dur="1.2s" repeatCount="indefinite"/></circle><circle cx="150" cy="120" r="2.5"><animate attributeName="cy" values="140;96" dur="2s" repeatCount="indefinite"/></circle></g>
+   <g transform="translate(250 150)"><path d="M0 0h70v84a6 6 0 0 1-6 6H6a6 6 0 0 1-6-6z" fill="#ffffff99" stroke="#2a5560" stroke-width="3"/><path d="M2 38h66v46a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4z" fill="#2f86d6"/><rect x="28" y="20" width="14" height="66" rx="2" fill="#a9b3bb"/><rect x="28" y="62" width="14" height="24" fill="#b5522c"/></g>
+   <g transform="translate(36 166)"><path d="M10 0h20v8l12 52a8 8 0 0 1-8 10H6a8 8 0 0 1-8-10L10 8z" fill="#ffffff99" stroke="#2a5560" stroke-width="3"/><path d="M-2 40h44l2 20a8 8 0 0 1-8 10H6a8 8 0 0 1-8-10z" fill="#f2f2f2"/><path d="M-3 58h46v4a8 8 0 0 1-8 8H5a8 8 0 0 1-8-8z" fill="#8d7aa8"/></g>
+   <text x="300" y="120" fill="#d4541f" font-size="16" font-weight="700" text-anchor="middle" direction="ltr">Zn + CuSO₄</text>
+   <text x="56" y="152" fill="#127a78" font-size="15" font-weight="700" text-anchor="middle" direction="ltr">AgCl ↓</text>
+  </svg></div>
+ </section>
+
+ <div class="grid">
+  <section class="card"><h2>أنواع التفاعلات الأربعة</h2>
+   <div class="tp">
+    <div><b>١) الاتحاد المباشر</b>عنصران أو أكثر يتحدان ليكوّنا مركبًا واحدًا. <bdi>A + B → AB</bdi></div>
+    <div><b>٢) الانحلال</b>مركب يتفكك إلى مكونات أبسط، بالتسخين غالبًا. <bdi>AB → A + B</bdi></div>
+    <div><b>٣) الإحلال البسيط</b>عنصر نشط يحل محل عنصر أقل نشاطًا في مركباته. <bdi>A + BC → AC + B</bdi></div>
+    <div><b>٤) الإحلال المزدوج</b>تبادل بين أيونات مركبين: تعادل، حمض مع ملح، ترسيب. <bdi>AB + CD → AD + CB</bdi></div>
+   </div></section>
+  <section class="card"><h2>العناصر والمواد على الرف</h2><div class="chips" id="matList"></div>
+   <p style="font-size:14px;color:var(--mut);margin:10px 0 0">البروم <bdi dir="ltr">Br₂</bdi> يظهر في التحدي النهائي فقط. الألومنيوم والفضة مضافان للمقارنة بمتسلسلة النشاط.</p></section>
+  <section class="card"><h2>طريقة اللعب</h2><ol class="how">
+   <li>اقرأ مهمة مستر محمد في أعلى اللوحة.</li>
+   <li>اسحب مادة أو مادتين من الرف إلى الإناء، أو المسها لتُضاف مباشرة.</li>
+   <li>اختر الإناء المناسب، وشغّل موقد بنزن إن احتاجت التجربة تسخينًا.</li>
+   <li>اضغط «ابدأ التفاعل» وراقب الظواهر: لهب، فوران، تغير لون، راسب، حرارة.</li>
+   <li>اقرأ المعادلة الموزونة و«قيم فهمك»، ثم أجب: ما نوع هذا التفاعل؟</li>
+   <li>الإجابة من أول مرة = ٣ نجوم و١٠٠ نقطة، ثم ٢ نجمة ثم نجمة واحدة.</li></ol></section>
+  <section class="card"><h2>المستويات</h2><div class="lvls" id="lvList"></div></section>
+ </div>
+</main>
+
+<!-- GAME -->
+<main id="game" class="wrap hide">
+ <div class="lvbar" id="lvbar"></div>
+ <div class="game">
+  <section class="card shelf"><h3>رف المواد</h3><div class="items" id="shelf"></div>
+   <p style="font-size:13px;color:var(--mut);margin:8px 0 0">المواد المطلوبة للمستوى في أول الرف. المس المادة لإضافتها، أو اسحب الرف يمين وشمال لباقي المواد.</p></section>
+  <section class="card bench">
+   <div class="stage" id="stage">
+    <svg viewBox="0 0 320 360" id="scene" aria-label="منضدة المعمل">
+     <defs>
+      <pattern id="tile" width="40" height="40" patternUnits="userSpaceOnUse"><rect width="40" height="40" fill="var(--wall)"/><path d="M40 0H0V40" fill="none" stroke="var(--line)"/></pattern>
+      <clipPath id="vclip"><path id="clipP" d=""/></clipPath>
+      <clipPath id="sclip"><path d="M253 160 L253 222 A9 9 0 0 0 271 222 L271 160Z"/></clipPath>
+      <linearGradient id="fg" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#2557ff"/><stop offset=".55" stop-color="#6fa2ff"/><stop offset="1" stop-color="#cfe0ff" stop-opacity=".3"/></linearGradient>
+      <linearGradient id="gl" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".0"/><stop offset=".2" stop-color="#fff" stop-opacity=".35"/><stop offset=".3" stop-color="#fff" stop-opacity="0"/></linearGradient>
+     </defs>
+     <rect width="320" height="300" fill="url(#tile)"/>
+     <rect y="300" width="320" height="60" fill="#8fb9bf"/><rect y="300" width="320" height="5" fill="#6fa3aa"/>
+     <g id="thermo"><rect x="12" y="12" width="96" height="34" rx="10" fill="var(--card)" stroke="var(--line)"/><rect x="22" y="18" width="6" height="22" rx="3" fill="#ddd"/><rect id="thBar" x="22" y="32" width="6" height="8" rx="3" fill="#ff6a3d"/><text id="tT" x="68" y="34" text-anchor="middle" font-size="15" font-weight="800" fill="var(--ink)" direction="ltr">25 °C</text></g>
+     <!-- burner -->
+     <g id="burner"><rect x="128" y="318" width="64" height="16" rx="5" fill="#7d8b90"/><rect x="151" y="262" width="18" height="58" fill="#aab8bc"/><rect x="149" y="300" width="22" height="7" fill="#5f6d72"/><rect x="151" y="262" width="5" height="58" fill="#fff" opacity=".35"/>
+      <path id="flame" d="M160 262 C146 248 150 232 160 218 C170 232 174 248 160 262Z" fill="url(#fg)"/></g>
+     <g id="liqG" clip-path="url(#vclip)"><rect id="liq" x="80" y="150" width="160" height="100" fill="transparent"/><rect id="ppt" x="80" y="222" width="160" height="30" fill="#fff" opacity="0"/></g>
+     <g id="sols"></g>
+     <g id="drops" opacity="0" style="transition:opacity 4s"><circle cx="150" cy="96" r="2.4" fill="#cfd6dd"/><circle cx="170" cy="110" r="3" fill="#cfd6dd"/><circle cx="152" cy="124" r="2" fill="#cfd6dd"/></g>
+     <path id="vessel" d="" fill="none" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round" opacity=".8"/>
+     <path id="vgl" d="" fill="url(#gl)"/>
+     <g id="tongs" class="hide"><path d="M318 120 L172 196" stroke="#8c979b" stroke-width="5" stroke-linecap="round"/><path d="M318 132 L172 200" stroke="#6b767a" stroke-width="5" stroke-linecap="round"/></g>
+     <g id="side" opacity="0" style="transition:opacity .6s"><path id="dtube" d="M160 90 L160 70 L262 70 L262 206" fill="none" stroke="var(--mut)" stroke-width="3"/><rect id="sideLiq" x="250" y="176" width="26" height="60" fill="#dfeef3" clip-path="url(#sclip)"/><path d="M252 150 L252 222 A10 10 0 0 0 272 222 L272 150" fill="none" stroke="var(--ink)" stroke-width="2.5"/><text x="262" y="252" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">ماء الجير</text></g>
+     <text id="gasL" x="160" y="40" text-anchor="middle" font-size="17" font-weight="800" fill="var(--flame)" direction="ltr"></text>
+     <text id="vName" x="304" y="34" text-anchor="start" font-size="13" font-weight="700" fill="var(--mut)"></text>
+    </svg>
+    <canvas id="fx"></canvas>
+   </div>
+   <div class="cont" id="cont"></div>
+   <div class="ves" id="ves"></div>
+   <div class="ctrl">
+    <button class="tl" id="bHeat">تشغيل موقد بنزن</button>
+    <button class="pri" id="bRun">ابدأ التفاعل</button>
+    <button id="bClr">تفريغ الإناء</button>
+   </div>
+   <div class="tools" id="tools"></div>
+   <ul class="obs" id="obs"></ul>
+  </section>
+  <section class="card side">
+   <div class="say" style="margin:0"><span class="av" data-av></span><div class="bub" id="ment"><b class="nm">مستر محمد</b><span></span></div></div>
+   <div class="task" id="task"></div>
+   <div style="display:flex;gap:8px;flex-wrap:wrap"><button id="bHint">تلميح</button><button id="bLvInfo">عن هذا النوع</button></div>
+   <div class="prog" id="prog"></div>
+   <div class="res" id="res"></div>
+  </section>
+ </div>
+</main>
+
+<!-- END -->
+<main id="end" class="wrap hide">
+ <section class="card" style="max-width:760px;margin:0 auto;text-align:center">
+  <h2 style="justify-content:center;font-size:clamp(26px,4vw,36px)">النتيجة النهائية</h2>
+  <div class="big" id="ePts">0</div><div style="color:var(--mut)">نقطة من أصل <span id="eMax"></span></div>
+  <div class="lvls" id="eLv" style="margin:18px 0;text-align:start"></div>
+  <div class="say" style="text-align:start"><span class="av" data-av></span><div class="bub" id="eMsg"></div></div>
+  <div class="rowb" style="justify-content:center"><button class="pri" id="again">إعادة اللعب</button><button id="eHome">الشاشة الرئيسية</button></div>
+ </section>
+</main>
+
+<div class="safe"><b>احتياطات الأمن والسلامة:</b><span>كل التجارب هنا محاكاة رقمية فقط، ولا تُنفَّذ حقيقية إلا داخل معمل المدرسة وتحت إشراف المعلم، خاصة تجارب الصوديوم والأحماض.</span><button id="bSafe2">التفاصيل</button></div>
+
+<div class="modal" id="mSer"><div class="card"><h2>متسلسلة النشاط الكيميائي</h2>
+ <p>ترتيب الفلزات تنازليًا حسب نشاطها الكيميائي (الأنشط على اليسار):</p><div class="ser" id="ser"></div>
+ <div class="box" style="margin-bottom:8px"><b>القاعدة الأولى:</b> الفلز الذي يسبق الهيدروجين في المتسلسلة يحل محله في الأحماض المخففة، ويتصاعد غاز الهيدروجين.</div>
+ <div class="box" style="margin-bottom:8px"><b>القاعدة الثانية:</b> الفلز الذي يلي الهيدروجين (مثل النحاس والفضة) لا يحل محله، فلا يتفاعل مع الأحماض المخففة.</div>
+ <div class="box"><b>وأيضًا:</b> الفلز الأنشط يحل محل الفلز الأقل نشاطًا في محاليل أملاحه، مثل الزنك مع كبريتات النحاس.</div>
+ <div class="rowb"><button class="pri" data-close>فهمت</button></div></div></div>
+
+<div class="modal" id="mSafe"><div class="card"><h2>احتياطات الأمن والسلامة</h2>
+ <div class="box no" style="margin-bottom:10px"><h4>تنبيه مهم</h4>هذه اللعبة محاكاة تعليمية رقمية. لا تحاول تنفيذ أي تجربة منها في البيت. التجارب الحقيقية تُجرى فقط في معمل المدرسة وتحت إشراف المعلم.</div>
+ <ul style="margin:0;padding-inline-start:20px">
+  <li>البس النظارة الواقية والقفازات والبالطو دائمًا داخل المعمل.</li>
+  <li>الصوديوم فلز شديد النشاط: يُحفظ تحت الكيروسين، ولا يُلمس باليد أبدًا، ويُستخدم بقطعة صغيرة جدًا وبواسطة المعلم فقط.</li>
+  <li>الأحماض والقلويات كاوية: لا تتذوقها ولا تلمسها، وعند التخفيف يُضاف الحمض إلى الماء ببطء وليس العكس.</li>
+  <li>لا تنظر مباشرة إلى لهب المغنيسيوم لأن ضوءه الساطع يؤذي العين.</li>
+  <li>أبخرة الزئبق والبروم سامة: تُجرى تجاربهما فقط في خزانة الغازات أو تُعرض بالفيديو.</li>
+  <li>وجّه فوهة أنبوبة الاختبار بعيدًا عنك وعن زملائك أثناء التسخين.</li>
+  <li>لا تقرّب لهبًا من غاز الهيدروجين إلا بكمية صغيرة جدًا وبإشراف المعلم.</li>
+ </ul><div class="rowb"><button class="pri" data-close>حسنًا</button></div></div></div>
+
+<div class="modal" id="mLv"><div class="card" style="text-align:center"><h2 style="justify-content:center" id="lvT"></h2>
+ <div class="stars big" id="lvS" style="color:#f5b301"></div>
+ <div class="say" style="text-align:start"><span class="av" data-av></span><div class="bub" id="lvM"></div></div>
+ <div class="rowb" style="justify-content:center"><button class="pri" id="lvNext"></button><button data-close>البقاء هنا</button></div></div></div>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const AV='<svg viewBox="0 0 80 80" width="100%" height="100%" aria-label="مستر محمد"><circle cx="40" cy="40" r="40" fill="#cfe7e4"/><path d="M10 80 Q13 57 40 55 Q67 57 70 80Z" fill="#fff" stroke="#a9c4c4"/><path d="M33 56 L40 69 L47 56" fill="#127a78"/><rect x="52" y="62" width="8" height="10" rx="1" fill="#ff6a3d"/><circle cx="40" cy="35" r="16" fill="#e2b48a"/><path d="M24 33 Q24 16 40 16 Q57 16 56 33 Q52 23 40 24 Q30 23 24 33Z" fill="#2a1b12"/><circle cx="33.5" cy="36" r="5.5" fill="#ffffff55" stroke="#1b2a30" stroke-width="2"/><circle cx="46.5" cy="36" r="5.5" fill="#ffffff55" stroke="#1b2a30" stroke-width="2"/><path d="M39 36h2" stroke="#1b2a30" stroke-width="2"/><circle cx="33.5" cy="36.5" r="1.6" fill="#1b2a30"/><circle cx="46.5" cy="36.5" r="1.6" fill="#1b2a30"/><path d="M34 45 Q40 50 46 45" stroke="#7a3b22" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
+$$('[data-av]').forEach(e=>e.innerHTML=AV);
+
+/* ---------- formula formatter ---------- */
+function eqH(s){
+ s=s.replace(/\^([0-9]*[+\-])/g,(m,a)=>'<sup>'+a.replace('-','−')+'</sup>');
+ s=s.replace(/([A-Za-z\)])(\d+)/g,'$1<sub>$2</sub>');
+ s=s.replace(/\((s|l|g|aq)\)/g,'<i class="st">($1)</i>');
+ s=s.replace(/=H>/g,'<span class="ar"><b>تسخين</b>⟶</span>').replace(/->/g,'<span class="ar">⟶</span>');
+ return '<bdi dir="ltr" class="eq">'+s+'</bdi>';
+}
+const fm=f=>'<bdi dir="ltr">'+f.replace(/(\d+)/g,'<sub>$1</sub>')+'</bdi>';
+
+/* ---------- materials ---------- */
+const MAT={
+ mg:{n:'شريط مغنيسيوم',f:'Mg',k:'rib',c:'#c3c9cf'}, fe:{n:'صوف حديدي',f:'Fe',k:'wool',c:'#7b838b'},
+ cu:{n:'سلك نحاس',f:'Cu',k:'wire',c:'#c8743a'}, zn:{n:'قطعة زنك',f:'Zn',k:'plate',c:'#a9b3bb'},
+ al:{n:'رقاقة ألومنيوم',f:'Al',k:'foil',c:'#d5dbe0',x:1}, ag:{n:'سلك فضة',f:'Ag',k:'wire',c:'#dfe3e8',x:1},
+ na:{n:'فلز صوديوم',f:'Na',k:'cube',c:'#ece6d6'}, hgo:{n:'أكسيد زئبق',f:'HgO',k:'pow',c:'#d2401f'},
+ caco3:{n:'حجر جيري',f:'CaCO3',k:'chunk',c:'#efede4'},
+ hcl:{n:'حمض هيدروكلوريك مخفف',f:'HCl',k:'l',c:'#cfe8f066'}, cw:{n:'ماء بارد',f:'H2O',k:'l',c:'#bfe0f066'},
+ hw:{n:'ماء ساخن',f:'H2O',k:'l',c:'#f3d6c866',hot:1}, cuso4:{n:'محلول كبريتات النحاس',f:'CuSO4',k:'l',c:'#2f86d6d0'},
+ naoh:{n:'محلول هيدروكسيد صوديوم',f:'NaOH',k:'l',c:'#d9e8ee66'}, agno3:{n:'محلول نترات الفضة',f:'AgNO3',k:'l',c:'#e3e8ec66'},
+ nacl:{n:'محلول كلوريد صوديوم',f:'NaCl',k:'l',c:'#d9e8ee66'}, na2co3:{n:'محلول كربونات صوديوم',f:'Na2CO3',k:'l',c:'#d9e8ee66'},
+ ind:{n:'دليل يونيفرسال',f:'UI',k:'d',c:'#3fa34dcc'}, lime:{n:'ماء جير رائق',f:'Ca(OH)2',k:'l',c:'#e6eef266'},
+ br2:{n:'بروم',f:'Br2',k:'l',c:'#8a2b0ee0',fin:1}
+};
+const isL=id=>'l d'.includes(MAT[id].k);
+function icon(id){const m=MAT[id],c=m.c.slice(0,7);
+ if(m.k==='l')return `<svg viewBox="0 0 40 40"><path d="M15 4h10v8l7 6v16a3 3 0 0 1-3 3H11a3 3 0 0 1-3-3V18l7-6z" fill="var(--soft)" stroke="var(--ink)" stroke-width="1.6"/><path d="M8.8 22h22.4v12a2 2 0 0 1-2 2H10.8a2 2 0 0 1-2-2z" fill="${c}" opacity="${c==='#8a2b0e'||c==='#2f86d6'?1:.55}"/><rect x="14" y="2" width="12" height="4" rx="1" fill="var(--teal)"/></svg>`;
+ if(m.k==='d')return `<svg viewBox="0 0 40 40"><path d="M14 16h12v16a6 6 0 0 1-12 0z" fill="#3fa34d" stroke="var(--ink)" stroke-width="1.6"/><rect x="16" y="4" width="8" height="12" rx="3" fill="#ff6a3d"/><circle cx="20" cy="36" r="0" /></svg>`;
+ if(m.k==='pow'||m.k==='chunk')return `<svg viewBox="0 0 40 40"><path d="M8 14h24v18a4 4 0 0 1-4 4H12a4 4 0 0 1-4-4z" fill="var(--soft)" stroke="var(--ink)" stroke-width="1.6"/><path d="M10 34 Q14 24 20 23 Q27 24 30 34Z" fill="${c}" stroke="#0002"/><rect x="7" y="10" width="26" height="5" rx="2" fill="var(--teal)"/></svg>`;
+ return `<svg viewBox="0 0 40 40"><g transform="translate(20 36)">${shape(m.k,true)}</g></svg>`.replace(/class="f"/g,`fill="${c}" stroke="#0003"`).replace(/class="k"/g,`fill="none" stroke="${c}" stroke-width="3"`);
+}
+function shape(k,mini){const s={
+ rib:'<rect class="f" x="-3" y="-52" width="6" height="52" rx="1"/>',
+ wool:'<path class="f" d="M-17 0 C-24 -18 -6 -30 -1 -18 C5 -34 24 -22 15 -5 C24 -1 -6 5 -17 0Z"/><path class="k" d="M-10 -6 C-2 -20 6 -6 10 -14" style="stroke-width:1.5"/>',
+ wire:'<path class="k" d="M0 0 L0 -18 C-10 -20 -10 -28 0 -30 C10 -32 10 -40 0 -42 C-10 -44 -10 -52 0 -54"/>',
+ plate:'<rect class="f" x="-9" y="-70" width="18" height="70" rx="2"/>',
+ foil:'<path class="f" d="M-12 0 L-14 -40 L10 -44 L13 -2Z"/>',
+ cube:'<rect class="f" x="-8" y="-12" width="16" height="12" rx="3"/>',
+ pow:'<path class="f" d="M-22 0 Q-10 -16 0 -18 Q12 -16 22 0Z"/>',
+ chunk:'<path class="f" d="M-16 0 L-12 -18 L2 -24 L15 -14 L14 0Z"/>'}[k]||'';
+ return mini?`<g transform="scale(.6)">${s}</g>`:s;}
+
+/* ---------- reactions ---------- */
+const TYPES=['اتحاد مباشر','انحلال','إحلال بسيط','إحلال مزدوج'];
+const RX={},KEY=new Map();
+function rx(id,o){RX[id]=o;(o.keys||[]).forEach(k=>KEY.set(k.split('+').sort().join('+'),id));}
+// steps: ['o',text] ['w',ms] ['liq',color,ms] ['sc',color,ms] ['gone',ms] ['ppt',color,op,ms] ['bub',rate] ['spk',rate] ['glow',color,r] ['gas',color,label] ['temp',t,ms] ['drops'] ['na',1] ['pop'] ['side',color] ['grow',scale,ms]
+rx('mgO',{keys:['mg'],heat:'req',t:0,eq:['2Mg(s) + O2(g) =H> 2MgO(s)'],
+ s:[['o','نمسك الشريط بالملقط ونقرّبه من لهب الموقد في وجود أكسجين الهواء.'],['w',1400],['glow','#ffffff',70],['spk',.4],['o','يشتعل الشريط بلهب أبيض ساطع جدًا (لا تنظر إليه مباشرة في الواقع).'],['sc','#f7f7f2',3500],['w',3600],['glow',0],['spk',0],['o','ينطفئ اللهب ويتبقى مسحوق أبيض هش هو أكسيد المغنيسيوم.']],
+ th:'اتحد المغنيسيوم مع أكسجين الهواء مكوّنًا مادة جديدة واحدة هي أكسيد المغنيسيوم. مادتان دخلتا ومادة واحدة خرجت: هذا هو الاتحاد المباشر A + B → AB، والتسخين كان لبدء التفاعل فقط.',
+ m:'لهب المغنيسيوم الأبيض علامة مميزة للتفاعل. تذكّر: عنصران ← مركب واحد.'});
+rx('feO',{keys:['fe'],heat:'req',t:0,eq:['3Fe(s) + 2O2(g) =H> Fe3O4(s)'],
+ s:[['o','نقرّب الصوف الحديدي من اللهب.'],['w',1200],['glow','#ff9a3c',38],['spk',1],['o','يتوهج الصوف بلون برتقالي وتتطاير منه شرارات لامعة.'],['sc','#2a2b30',4000],['w',4200],['spk',0],['glow',0],['o','يتحول الصوف إلى مادة سوداء هشة هي أكسيد الحديد المغناطيسي.']],
+ th:'الحديد اتحد مع الأكسجين وكوّن مركبًا واحدًا هو أكسيد الحديد المغناطيسي Fe₃O₄. الشرر الذي رأيته هو جسيمات حديد صغيرة تحترق في الهواء.',
+ m:'الصوف الحديدي يحترق لأن سطحه كبير جدًا، أما المسمار الحديدي فلا يحترق بسهولة.'});
+rx('cuO',{keys:['cu'],heat:'req',t:0,eq:['2Cu(s) + O2(g) =H> 2CuO(s)'],
+ s:[['o','نسخّن سلك النحاس في اللهب.'],['w',1500],['glow','#ff5a2a',18],['o','لا يشتعل النحاس بلهب، بل يسخن ويحمر قليلًا.'],['sc','#1c1a1a',4500],['w',4600],['glow',0],['o','تتكون على سطح السلك طبقة سوداء من أكسيد النحاس II.']],
+ th:'النحاس أقل نشاطًا من المغنيسيوم والحديد، لذلك لا يشتعل، لكنه يتحد مع الأكسجين ببطء مكوّنًا طبقة سوداء من CuO. ما زال اتحادًا مباشرًا: نحاس + أكسجين ← أكسيد نحاس.',
+ m:'لاحظ الفرق: كلما زاد نشاط الفلز كان اتحاده بالأكسجين أعنف.'});
+rx('hgo',{keys:['hgo'],heat:'req',t:1,eq:['2HgO(s) =H> 2Hg(l) + O2(g)'],
+ s:[['o','نسخّن مسحوق أكسيد الزئبق الأحمر في أنبوبة اختبار.'],['temp',300,4000],['w',1600],['sc','#cfd5db',5000],['gas','#ffffff',' O₂ '],['o','يتحول لون المسحوق الأحمر تدريجيًا.'],['w',2600],['drops'],['o','تظهر قطرات فضية لامعة من الزئبق على الجدار البارد للأنبوبة.'],['w',2200],['o','يتصاعد غاز عديم اللون هو الأكسجين. جرّب أداة الكشف عنه.']],
+ tool:{l:'قرّب شظية خشبية متوهجة',s:[['glow','#ffb347',22,'mouth'],['w',700],['glow','#ffe08a',34,'mouth'],['o','الشظية المتوهجة تشتعل وتزداد توهجًا: دليل على وجود غاز الأكسجين.'],['w',1600],['glow',0]]},
+ th:'مركب واحد (أكسيد الزئبق) تفكك بالحرارة إلى مادتين أبسط: زئبق وأكسجين. هذا هو الانحلال AB → A + B. أبخرة الزئبق سامة، لذا تُعرض هذه التجربة غالبًا بالفيديو.',
+ m:'ممتاز! الانحلال عكس الاتحاد: مركب واحد يعطي مادتين أو أكثر.'});
+rx('caco3',{keys:['caco3'],heat:'req',t:1,eq:['CaCO3(s) =H> CaO(s) + CO2(g)'],
+ s:[['o','نسخّن الحجر الجيري تسخينًا شديدًا.'],['temp',850,5000],['w',2000],['gas','#ffffff',' CO₂ '],['o','يتصاعد غاز عديم اللون هو ثاني أكسيد الكربون.'],['sc','#fbfbf8',4000],['w',3000],['o','يتبقى جير حي (أكسيد الكالسيوم) أبيض اللون. مرّر الغاز في ماء الجير للتأكد.']],
+ tool:{l:'مرّر الغاز في ماء الجير الرائق',s:[['side','#eef0f2'],['o','يتعكر ماء الجير الرائق: الغاز المتصاعد هو ثاني أكسيد الكربون.']]},
+ th:'كربونات الكالسيوم انحلت بالحرارة الشديدة إلى أكسيد الكالسيوم (الجير الحي) وثاني أكسيد الكربون. هذا التفاعل أساس صناعة الجير من الحجر الجيري.',
+ m:'تعكّر ماء الجير هو الكشف الشهير عن غاز ثاني أكسيد الكربون. احفظه!'});
+rx('mgHCl',{keys:['mg+hcl'],heat:'any',t:2,eq:['Mg(s) + 2HCl(aq) -> MgCl2(aq) + H2(g)'],
+ s:[['o','نضع شريط المغنيسيوم في حمض الهيدروكلوريك المخفف.'],['bub',3],['gas','#ffffff',' H₂ '],['temp',38,5000],['o','فوران شديد وفقاعات غاز حول الشريط، ويسخن الإناء قليلًا.'],['gone',6000],['w',6200],['bub',.6],['o','يختفي الشريط تدريجيًا ويتكون محلول كلوريد المغنيسيوم. قرّب لهبًا من الغاز.']],
+ tool:{l:'قرّب عود ثقاب مشتعل من فوهة الإناء',s:[['pop'],['o','فرقعة! غاز الهيدروجين يشتعل بصوت فرقعة مميز عند تقريب لهب منه.']]},
+ th:'المغنيسيوم يسبق الهيدروجين في متسلسلة النشاط، فحلّ محل هيدروجين الحمض المخفف وتصاعد غاز الهيدروجين. عنصر حل محل عنصر في مركب: إحلال بسيط A + BC → AC + B.',
+ m:'صورة أولى للإحلال البسيط: فلز يحل محل هيدروجين الحمض المخفف.'});
+rx('naH2O',{keys:['na+cw','na+hw'],heat:'any',t:2,eq:['2Na(s) + 2H2O(l) -> 2NaOH(aq) + H2(g) + طاقة حرارية'],warn:1,
+ s:[['o','تنبيه: الصوديوم لا يُلمس باليد ويُستخدم بقطعة صغيرة جدًا بواسطة المعلم فقط.'],['w',1200],['na',1],['bub',2],['gas','#ffffff',' H₂ '],['o','قطعة الصوديوم تطفو وتتحرك بسرعة على سطح الماء مع صوت أزيز.'],['temp',52,6000],['w',2200],['glow','#ffb020',20,'na'],['o','قد يشتعل الهيدروجين الناتج بلهب أصفر برتقالي بسبب الحرارة المنطلقة.'],['w',2600],['gone',3500],['w',3600],['na',0],['glow',0],['bub',0],['o','تذوب القطعة تدريجيًا وتختفي، ويتكون محلول هيدروكسيد الصوديوم القلوي.']],
+ th:'الصوديوم شديد النشاط فحلّ محل هيدروجين الماء وانطلقت طاقة حرارية كبيرة. المغنيسيوم أقل نشاطًا من الصوديوم، لذلك لا يكاد يتفاعل مع الماء البارد ويحتاج إلى ماء ساخن.',
+ m:'صورة ثانية للإحلال البسيط: فلز نشط يحل محل هيدروجين الماء. جرّب بعدها المغنيسيوم مع الماء البارد ثم الساخن وقارن.'});
+rx('znCu',{keys:['zn+cuso4'],heat:'any',t:2,eq:['Zn(s) + CuSO4(aq) -> ZnSO4(aq) + Cu(s)'],
+ s:[['o','نغمس قطعة الزنك في محلول كبريتات النحاس الأزرق.'],['w',1200],['liq','#d6e9f255',9000],['sc','#9a4a28',7000],['temp',31,6000],['o','يبهت اللون الأزرق للمحلول تدريجيًا...'],['w',4500],['o','...ويترسب النحاس الأحمر البني على سطح قطعة الزنك.'],['w',4600],['o','يصبح المحلول عديم اللون تقريبًا: تكوّنت كبريتات الزنك.']],
+ th:'الزنك يسبق النحاس في متسلسلة النشاط، فحلّ محله في محلول ملحه. اختفاء اللون الأزرق يعني اختفاء أيونات النحاس من المحلول، والطبقة الحمراء هي النحاس الذي ترسب.',
+ m:'صورة ثالثة للإحلال البسيط: فلز أنشط يحل محل فلز أقل نشاطًا في محلول أحد أملاحه.'});
+rx('neut',{keys:['naoh+hcl+ind','naoh+hcl'],heat:'any',t:3,eq:['NaOH(aq) + HCl(aq) -> NaCl(aq) + H2O(l)'],run:'neut',
+ tool:{l:'أضف مزيدًا من الحمض',seq:1},
+ th:'الحمض والقلوي تبادلا أيوناتهما: أيون الصوديوم ارتبط بالكلوريد، والهيدروجين ارتبط بالهيدروكسيد مكوّنًا ماء. هذا تعادل، وهو صورة من صور الإحلال المزدوج AB + CD → AD + CB. اللون الأخضر للدليل يعني أن المحلول متعادل.',
+ m:'دليل اليونيفرسال: بنفسجي في القلوي، أخضر عند التعادل، ثم أصفر فبرتقالي فأحمر كلما زادت الحمضية.'});
+rx('co3',{keys:['na2co3+hcl'],heat:'any',t:3,eq:['Na2CO3(aq) + 2HCl(aq) -> 2NaCl(aq) + H2O(l) + CO2(g)','Ca(OH)2(aq) + CO2(g) -> CaCO3(s) + H2O(l)'],
+ s:[['o','نضيف حمض الهيدروكلوريك المخفف إلى محلول كربونات الصوديوم.'],['bub',3.4],['gas','#ffffff',' CO₂ '],['o','فوران شديد وتصاعد فقاعات غاز.'],['w',4000],['bub',.8],['o','مرّر الغاز الناتج في ماء الجير الرائق لتتعرّف عليه.']],
+ tool:{l:'مرّر الغاز في ماء الجير الرائق',s:[['side','#eef0f2'],['o','يتعكر ماء الجير الرائق لتكوّن كربونات الكالسيوم: الغاز هو ثاني أكسيد الكربون.']]},
+ th:'الحمض تفاعل مع ملح (كربونات الصوديوم) وتبادلا الأيونات، فتكوّن كلوريد الصوديوم وحمض الكربونيك غير الثابت الذي تفكك إلى ماء وثاني أكسيد الكربون. حمض + ملح: إحلال مزدوج.',
+ m:'صورة ثانية للإحلال المزدوج: حمض مع ملح. والفوران هنا سببه CO₂ وليس الهيدروجين.'});
+rx('agcl',{keys:['agno3+nacl'],heat:'any',t:3,eq:['AgNO3(aq) + NaCl(aq) -> NaNO3(aq) + AgCl(s)'],
+ s:[['o','نخلط محلول نترات الفضة مع محلول كلوريد الصوديوم.'],['w',800],['ppt','#f7f7f7',1,2500],['liq','#eef2f5aa',2500],['o','يتكون فورًا راسب أبيض لا يذوب في الماء هو كلوريد الفضة.'],['w',4000],['o','نترك الإناء معرضًا للضوء...'],['ppt','#8d7aa8',1,6000],['w',6000],['o','يتحول لون الراسب تدريجيًا إلى البنفسجي بفعل الضوء.']],
+ th:'محلولا ملحين تبادلا أيوناتهما، وكان أحد النواتج (كلوريد الفضة) لا يذوب في الماء فظهر راسبًا. هذا إحلال مزدوج بالترسيب، وتحوّل لونه في الضوء يُستخدم في أفلام التصوير القديمة.',
+ m:'صورة ثالثة للإحلال المزدوج: الترسيب. السهم ↓ أو الرمز (s) يدلان على الراسب.'});
+rx('mgBr',{keys:['mg+br2'],heat:'any',t:0,eq:['Mg(s) + Br2(l) -> MgBr2(s)','Mg -> Mg^2+ + 2e^-','Br2 + 2e^- -> 2Br^-'],
+ s:[['o','نضع شريط المغنيسيوم في البروم (داخل خزانة الغازات فقط في الواقع).'],['gas','#b0532a',' Br₂ '],['temp',60,5000],['w',1500],['o','يتفاعل المغنيسيوم وتنطلق حرارة وأبخرة بنية.'],['gone',6000],['liq','#e9d6c8aa',7000],['w',6500],['gas',0],['o','يختفي اللون البني تدريجيًا ويتكون بروميد المغنيسيوم.']],
+ th:'كل ذرة مغنيسيوم فقدت إلكترونين (تأكسد) وكل جزيء بروم اكتسب هذين الإلكترونين (اختزال). لا يمكن أن يحدث أحدهما دون الآخر: الأكسدة والاختزال عمليتان متلازمتان.',
+ m:'المغنيسيوم هنا عامل مختزل لأنه فقد الإلكترونات، والبروم عامل مؤكسد لأنه اكتسبها.'});
+/* bonus: declarative */
+function B(id,keys,t,eq,s,th,heat){rx(id,{keys,t,eq:[eq],s,th,heat:heat||'any',bonus:1})}
+const fizz=(g,r)=>[['bub',r||2],['gas','#ffffff',g]];
+B('znHCl',['zn+hcl'],2,'Zn(s) + 2HCl(aq) -> ZnCl2(aq) + H2(g)',[...fizz(' H₂ ',2),['o','فقاعات غاز الهيدروجين تتصاعد من سطح الزنك.'],['gone',9000],['w',5000]],'الزنك يسبق الهيدروجين في المتسلسلة فيحل محله في الحمض المخفف.');
+B('feHCl',['fe+hcl'],2,'Fe(s) + 2HCl(aq) -> FeCl2(aq) + H2(g)',[...fizz(' H₂ ',1),['liq','#cfe7c4aa',6000],['o','فقاعات أبطأ من المغنيسيوم، ويميل المحلول للون الأخضر الباهت (كلوريد الحديد II).'],['w',5000]],'الحديد يسبق الهيدروجين لكنه أقل نشاطًا من المغنيسيوم والزنك، فالفوران أهدأ.');
+B('alHCl',['al+hcl'],2,'2Al(s) + 6HCl(aq) -> 2AlCl3(aq) + 3H2(g)',[['o','لا يبدأ التفاعل فورًا! سطح الألومنيوم مغطى بطبقة رقيقة من أكسيد الألومنيوم Al₂O₃ تحميه.'],['w',3500],['bub',.4],['o','يبدأ الحمض في إذابة طبقة الأكسيد ببطء...'],['w',3000],...fizz(' H₂ ',3),['o','بعد تآكل الطبقة يتفاعل الألومنيوم بشدة ويتصاعد الهيدروجين.'],['gone',6000],['w',5000]],'الألومنيوم يسبق الهيدروجين في المتسلسلة، لكن طبقة الأكسيد تؤخر التفاعل في البداية.');
+B('mgHot',['mg+hw'],2,'Mg(s) + 2H2O(l) -> Mg(OH)2(aq) + H2(g)',[['o','في الماء الساخن يبدأ المغنيسيوم في التفاعل.'],...fizz(' H₂ ',.7),['o','تظهر فقاعات هيدروجين بطيئة على سطح الشريط.'],['w',5000]],'المغنيسيوم أقل نشاطًا من الصوديوم، فيحتاج إلى ماء ساخن ليحل محل هيدروجين الماء ببطء.');
+const disp=(id,k,eq,coat,liq,txt)=>B(id,[k],2,eq,[['liq',liq,9000],['sc',coat,7000],['o',txt],['w',6000]],'الفلز الأنشط يحل محل الفلز الأقل نشاطًا في محلول ملحه، حسب متسلسلة النشاط.');
+disp('mgCu','mg+cuso4','Mg(s) + CuSO4(aq) -> MgSO4(aq) + Cu(s)','#9a4a28','#d6e9f255','يبهت اللون الأزرق ويترسب نحاس أحمر بني على المغنيسيوم.');
+disp('feCu','fe+cuso4','Fe(s) + CuSO4(aq) -> FeSO4(aq) + Cu(s)','#9a4a28','#cfe3c6aa','يتحول المحلول من الأزرق إلى الأخضر الباهت ويترسب نحاس بني على الحديد.');
+disp('alCu','al+cuso4','2Al(s) + 3CuSO4(aq) -> Al2(SO4)3(aq) + 3Cu(s)','#9a4a28','#d6e9f255','يبدأ ببطء بسبب طبقة الأكسيد، ثم يبهت اللون الأزرق ويترسب النحاس.');
+disp('cuAg','cu+agno3','Cu(s) + 2AgNO3(aq) -> Cu(NO3)2(aq) + 2Ag(s)','#cfd4d8','#8fc0ea99','تتكون بلورات فضية على سلك النحاس، ويصبح المحلول أزرق فاتحًا.');
+disp('znAg','zn+agno3','Zn(s) + 2AgNO3(aq) -> Zn(NO3)2(aq) + 2Ag(s)','#8e959b','#e9eef2aa','تترسب الفضة على هيئة طبقة رمادية على الزنك.');
+disp('mgAg','mg+agno3','Mg(s) + 2AgNO3(aq) -> Mg(NO3)2(aq) + 2Ag(s)','#8e959b','#e9eef2aa','تترسب الفضة على هيئة طبقة رمادية على المغنيسيوم.');
+disp('feAg','fe+agno3','Fe(s) + 2AgNO3(aq) -> Fe(NO3)2(aq) + 2Ag(s)','#8e959b','#dfeadaaa','تترسب الفضة على الحديد ويميل المحلول للأخضر الباهت.');
+disp('alAg','al+agno3','Al(s) + 3AgNO3(aq) -> Al(NO3)3(aq) + 3Ag(s)','#8e959b','#e9eef2aa','بعد تأخر بسيط بسبب طبقة الأكسيد تترسب الفضة على الألومنيوم.');
+B('caHCl',['caco3+hcl'],3,'CaCO3(s) + 2HCl(aq) -> CaCl2(aq) + H2O(l) + CO2(g)',[...fizz(' CO₂ ',3),['o','فوران شديد ويذوب الحجر الجيري تدريجيًا.'],['gone',8000],['w',6000]],'حمض مع ملح (كربونات): تبادل أيونات وتصاعد ثاني أكسيد الكربون.');
+B('cuOH',['cuso4+naoh'],3,'CuSO4(aq) + 2NaOH(aq) -> Cu(OH)2(s) + Na2SO4(aq)',[['ppt','#4f9fe0',1,2500],['liq','#cfe3f0aa',3500],['o','يتكون راسب أزرق جيلاتيني من هيدروكسيد النحاس II.'],['w',3000]],'ترسيب بين محلولين: إحلال مزدوج.');
+B('agHCl',['agno3+hcl'],3,'AgNO3(aq) + HCl(aq) -> HNO3(aq) + AgCl(s)',[['ppt','#f7f7f7',1,2500],['o','يتكون راسب أبيض من كلوريد الفضة.'],['w',3000]],'حمض مع ملح: تبادل الأيونات وتكوّن راسب.');
+B('limeHCl',['lime+hcl'],3,'Ca(OH)2(aq) + 2HCl(aq) -> CaCl2(aq) + 2H2O(l)',[['temp',30,3000],['o','لا تظهر علامة مرئية، لكن ترتفع درجة الحرارة قليلًا: تعادل.'],['w',3000]],'قلوي مع حمض: تعادل، وهو صورة من الإحلال المزدوج.');
+B('limeCO3',['lime+na2co3'],3,'Ca(OH)2(aq) + Na2CO3(aq) -> CaCO3(s) + 2NaOH(aq)',[['ppt','#f4f4f0',.9,3000],['liq','#eef0f2cc',3000],['o','يتعكر المحلول ويترسب راسب أبيض من كربونات الكالسيوم.'],['w',3000]],'ترسيب بين محلولين: إحلال مزدوج.');
+
+/* ---------- levels ---------- */
+const LV=[
+ {t:'الاتحاد المباشر',f:'A + B → AB',type:0,intro:'في الاتحاد المباشر يتحد عنصران أو أكثر لتكوين مركب واحد. سنستخدم أكسجين الهواء مع ثلاثة فلزات ونقارن سلوكها في اللهب.',
+  ex:[{r:'mgO',task:'أحرق شريط المغنيسيوم في الهواء.',h:'اسحب «شريط مغنيسيوم» وحده إلى الإناء، ثم شغّل موقد بنزن واضغط ابدأ.'},
+      {r:'feO',task:'سخّن الصوف الحديدي في اللهب.',h:'«صوف حديدي» وحده + تشغيل الموقد.'},
+      {r:'cuO',task:'سخّن سلك النحاس وراقب سطحه.',h:'«سلك نحاس» وحده + تشغيل الموقد.'}]},
+ {t:'الانحلال',f:'AB → A + B',type:1,intro:'في الانحلال يتفكك مركب واحد إلى مواد أبسط، وغالبًا بالتسخين. لاحظ الغازات المتصاعدة واكشف عنها.',
+  ex:[{r:'hgo',task:'سخّن أكسيد الزئبق الأحمر واكشف عن الغاز الناتج.',h:'«أكسيد زئبق» وحده + الموقد، ثم أداة الشظية المتوهجة.'},
+      {r:'caco3',task:'سخّن الحجر الجيري تسخينًا شديدًا.',h:'«حجر جيري» وحده + الموقد، ثم مرّر الغاز في ماء الجير.'}]},
+ {t:'الإحلال البسيط',f:'A + BC → AC + B',type:2,intro:'في الإحلال البسيط يحل عنصر نشط محل عنصر أقل نشاطًا. له ثلاث صور، وستجربها كلها. افتح لوحة المتسلسلة كلما احتجت.',
+  ex:[{r:'mgHCl',task:'ضع المغنيسيوم في حمض الهيدروكلوريك المخفف (فلز + حمض).',h:'«شريط مغنيسيوم» + «حمض هيدروكلوريك مخفف»، بلا تسخين.'},
+      {r:'naH2O',task:'ضع قطعة صوديوم صغيرة في الماء (فلز + ماء).',h:'«فلز صوديوم» + «ماء بارد». ثم قارن المغنيسيوم مع الماء البارد والساخن.'},
+      {r:'znCu',task:'اغمس الزنك في محلول كبريتات النحاس (فلز + محلول ملح).',h:'«قطعة زنك» + «محلول كبريتات النحاس».'}]},
+ {t:'الإحلال المزدوج',f:'AB + CD → AD + CB',type:3,intro:'في الإحلال المزدوج يتبادل مركبان أيوناتهما. ومن صوره: التعادل، وتفاعل الحمض مع الملح، والترسيب.',
+  ex:[{r:'neut',task:'عادل هيدروكسيد الصوديوم بالحمض مستخدمًا دليل اليونيفرسال.',h:'«محلول هيدروكسيد صوديوم» + «دليل يونيفرسال» + «حمض هيدروكلوريك مخفف».'},
+      {r:'co3',task:'أضف الحمض إلى كربونات الصوديوم واكشف عن الغاز.',h:'«محلول كربونات صوديوم» + «حمض هيدروكلوريك مخفف»، ثم أداة ماء الجير.'},
+      {r:'agcl',task:'اخلط محلولي نترات الفضة وكلوريد الصوديوم.',h:'«محلول نترات الفضة» + «محلول كلوريد صوديوم».'}]},
+ {t:'الأكسدة والاختزال',f:'فقد e⁻ ⇄ اكتساب e⁻',fin:1,intro:'التحدي النهائي! التأكسد فقد إلكترونات، والاختزال اكتساب إلكترونات، ويحدثان معًا دائمًا. العامل المؤكسد يكتسب الإلكترونات (فيُختزل)، والعامل المختزل يفقدها (فيتأكسد).',
+  ex:[{r:'mgBr',task:'تفاعل المغنيسيوم مع البروم، ثم حدد ماذا حدث للمغنيسيوم.',h:'«شريط مغنيسيوم» + «بروم».',
+       q:{q:'في التفاعل Mg + Br₂ → MgBr₂، ماذا حدث للمغنيسيوم؟',o:['تأكسد لأنه فقد إلكترونين','اختُزل لأنه اكتسب إلكترونين','تأكسد لأنه اكتسب إلكترونين','لم يتغير عدد إلكتروناته'],a:0}},
+      {r:'znCu',task:'أعد تفاعل الزنك مع كبريتات النحاس، وحدد العامل المؤكسد.',h:'«قطعة زنك» + «محلول كبريتات النحاس».',
+       q:{q:'في تفاعل Zn + CuSO₄، ما العامل المؤكسد؟',o:['كبريتات النحاس CuSO₄','الزنك Zn','كبريتات الزنك ZnSO₄','النحاس Cu'],a:0}}]}
+];
+const MAXP=LV.reduce((a,l)=>a+l.ex.length,0)*100;
+const SER=['K','Na','Li','Ba','Ca','Mg','Al','Zn','Fe','Sn','Pb','H','Cu','Hg','Ag','Pt','Au'];
+const SALT={cuso4:'Cu',agno3:'Ag',nacl:'Na',na2co3:'Na'},METAL={mg:'Mg',fe:'Fe',cu:'Cu',zn:'Zn',al:'Al',ag:'Ag',na:'Na'};
+
+/* ---------- state ---------- */
+const S={lvl:0,done:{},pts:0,un:1,items:[],heat:false,ves:'beaker',busy:false,cur:null,tries:0,acid:0};
+
+/* ---------- scene geometry ---------- */
+const VES={
+ beaker:{n:'كأس زجاجية',o:'M104 86 L108 92 L108 226 Q108 234 116 234 L204 234 Q212 234 212 226 L212 92 L216 86',c:'M109 92 L109 226 Q109 233 116 233 L204 233 Q211 233 211 226 L211 92Z',top:150,bot:233,mouth:88,w:96,sc:1},
+ tube:{n:'أنبوبة اختبار',o:'M143 46 L146 50 L146 212 A14 14 0 0 0 174 212 L174 50 L177 46',c:'M147 50 L147 212 A13 13 0 0 0 173 212 L173 50Z',top:150,bot:226,mouth:48,w:22,sc:.55},
+ flask:{n:'دورق مخروطي',o:'M144 74 L148 78 L148 128 L104 222 Q100 234 112 234 L208 234 Q220 234 216 222 L172 128 L172 78 L176 74',c:'M149 78 L149 128 L105 222 Q101 233 112 233 L208 233 Q219 233 215 222 L171 128 L171 78Z',top:168,bot:233,mouth:76,w:90,sc:1},
+ tongs:{n:'ملقط فوق اللهب',o:'',c:'',top:0,bot:232,mouth:200,w:10,sc:1}
+};
+let G=VES.beaker;
+function mode(){const it=S.items;if(!it.length)return S.ves;
+ if(it.some(isL))return S.ves;
+ if(it.every(i=>METAL[i]))return 'tongs';return 'tube';}
+function liqColor(){const it=S.items.filter(isL);if(!it.length)return 'transparent';
+ for(const p of ['br2','cuso4','ind'])if(it.includes(p))return p==='ind'?indCol():MAT[p].c;return MAT[it[0]].c;}
+function indCol(){const it=S.items;if(it.includes('naoh')&&it.includes('hcl'))return '#8a4fc9cc';
+ if(it.includes('hcl'))return '#d8372bcc';if(it.includes('naoh')||it.includes('lime')||it.includes('na2co3'))return '#7a4fc9cc';return '#3fa34dcc';}
+function draw(){
+ const m=mode();G=VES[m];
+ $('#vessel').setAttribute('d',G.o);$('#clipP').setAttribute('d',G.c);$('#vgl').setAttribute('d',G.c||'');
+ $('#tongs').classList.toggle('hide',m!=='tongs');$('#thermo').style.opacity=m==='tongs'?0:1;
+ $('#vName').textContent=S.items.length?G.n:'';
+ const nl=S.items.filter(isL).length,lq=$('#liq');
+ const top=nl>=2?G.top-(m==='tube'?30:20):G.top;G.lt=top;
+ lq.style.setProperty('--d','.6s');lq.setAttribute('y',top);lq.setAttribute('height',260-top);lq.style.fill=nl?liqColor():'transparent';
+ const pp=$('#ppt');pp.style.setProperty('--d','.1s');pp.setAttribute('y',G.bot-(m==='tube'?18:14));pp.style.opacity=0;
+ const sol=S.items.filter(i=>!isL(i));let h='';
+ sol.forEach((id,i)=>{const m2=MAT[id];let x=160+(sol.length>1?(i?24:-24)*G.sc:0),y=G.bot-2;
+  if(id==='na'&&nl){y=top+4;x=150}
+  h+=`<g class="sol" data-id="${id}" transform="translate(${x} ${y}) scale(${G.sc})" style="--c:${m2.c}"><g class="in">${shape(m2.k)}</g></g>`});
+ $('#sols').innerHTML=h;$('#drops').style.opacity=0;$('#side').style.opacity=0;$('#sideLiq').style.fill='#dfeef3';
+ $('#gasL').textContent='';
+ const g=$('#gasL');g.setAttribute('y',Math.max(28,G.mouth-14));
+ setT(S.items.includes('hw')?70:25,0);
+}
+let T=25,tAnim=0;
+function setT(t,ms){const a=T,st=performance.now(),id=++tAnim;
+ const f=n=>{if(id!==tAnim)return;const k=ms?Math.min(1,(n-st)/ms):1;T=a+(t-a)*k;$('#tT').textContent=Math.round(T)+' °C';
+  const hh=Math.min(20,4+T/50);$('#thBar').setAttribute('y',40-hh);$('#thBar').setAttribute('height',hh);if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f);}
+
+
+/* ---------- sounds (Web Audio, synthesized) ---------- */
+const SND={on:true,ac:null,bn:null,last:{},
+ ctx(){if(!this.on)return null;try{if(!this.ac)this.ac=new (window.AudioContext||window.webkitAudioContext)();if(this.ac.state==='suspended')this.ac.resume();return this.ac}catch(e){return null}},
+ thr(k,ms){const n=performance.now();if(n-(this.last[k]||0)<ms)return true;this.last[k]=n;return false},
+ tone(f,d,type,v,f2,delay){const a=this.ctx();if(!a)return;const t=a.currentTime+(delay||0),o=a.createOscillator(),g=a.createGain();o.type=type||'sine';o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(v||.2,t+.01);g.gain.exponentialRampToValueAtTime(0.0001,t+d);o.connect(g).connect(a.destination);o.start(t);o.stop(t+d+.05)},
+ noise(d,v,ff,q,type){const a=this.ctx();if(!a)return null;const n=Math.max(1,Math.floor(a.sampleRate*d)),b=a.createBuffer(1,n,a.sampleRate),c=b.getChannelData(0);for(let i=0;i<n;i++)c[i]=Math.random()*2-1;
+  const src=a.createBufferSource(),f=a.createBiquadFilter(),g=a.createGain(),t=a.currentTime;src.buffer=b;f.type=type||'bandpass';f.frequency.value=ff||1000;f.Q.value=q||1;g.gain.setValueAtTime(v||.2,t);g.gain.exponentialRampToValueAtTime(0.0001,t+d);src.connect(f).connect(g).connect(a.destination);src.start();return src},
+ blip(){this.tone(660,.12,'triangle',.15,990)},
+ bub(){if(this.thr('b',55))return;this.tone(300+Math.random()*500,.07,'sine',.08,900+Math.random()*700)},
+ fizz(){if(this.thr('f',180))return;this.noise(.2,.04,4500,.8,'highpass')},
+ crk(){if(this.thr('c',40))return;this.noise(.04,.25,3000,2)},
+ pop(){this.noise(.35,.9,600,.7,'lowpass');this.tone(140,.3,'sine',.5,50)},
+ whoosh(){this.noise(1.2,.35,900,.6)},
+ sizzle(){if(this.thr('z',300))return;this.noise(.3,.12,6000,1,'highpass')},
+ ok(){[523,659,784].forEach((f,i)=>this.tone(f,.18,'triangle',.18,null,i*.1))},
+ ng(){this.tone(180,.25,'sawtooth',.1,140)},
+ win(){[523,659,784,1047].forEach((f,i)=>this.tone(f,.28,'triangle',.18,null,i*.13))},
+ burner(on){const a=this.ctx();if(this.bn){try{this.bn.stop()}catch(e){}this.bn=null}if(!on||!a)return;
+  const n=a.sampleRate*2,b=a.createBuffer(1,n,a.sampleRate),c=b.getChannelData(0);for(let i=0;i<n;i++)c[i]=Math.random()*2-1;
+  const src=a.createBufferSource(),f=a.createBiquadFilter(),g=a.createGain();src.buffer=b;src.loop=true;f.type='bandpass';f.frequency.value=500;f.Q.value=.5;g.gain.value=.05;src.connect(f).connect(g).connect(a.destination);src.start();this.bn=src}
+};
+/* ---------- particles ---------- */
+const cv=$('#fx'),cx=cv.getContext('2d');let P=[];const E={bub:0,spk:0,glow:null,gas:null,na:0,pop:0};
+function fit(){const r=cv.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);cv.width=Math.round(r.width*d);cv.height=Math.round(r.height*d);}
+const ro=new ResizeObserver(fit);ro.observe($('#stage'));
+let naX=150,naD=1;
+function solEl(){return $('#sols .sol')}
+function naEl(){return $('#sols .sol[data-id=na]')}
+function loop(){requestAnimationFrame(loop);if(!cv.width)return;const k=cv.width/320;cx.setTransform(k,0,0,k,0,0);cx.clearRect(0,0,320,360);
+ const R=Math.random,lt=G.lt||G.top;
+ if(E.na){const n=naEl();if(n){naX+=naD*(1.4+R());if(naX>G.w/2+150||naX<170-G.w/2)naD*=-1;n.setAttribute('transform',`translate(${naX} ${lt+4}) scale(${G.sc})`)}}
+ let bx=160,by=G.bot-6;if(E.na){bx=naX;by=lt+2}else{const s=solEl();if(s&&G!==VES.tongs)by=G.bot-20*G.sc}
+ if(E.bub>0&&G.c){const n=E.bub*.9;for(let i=0;i<n;i++)if(R()<Math.min(1,E.bub*.35))(E.na?SND.sizzle():(SND.bub(),SND.fizz()));P.push({t:'b',x:bx+(R()-.5)*(E.na?14:Math.min(G.w*.5,40)),y:by-R()*20,r:1+R()*2.6,v:.5+R()*1.4});}
+ if(E.spk>0&&R()<E.spk*.5)for(let i=0;i<3;i++,SND.crk())P.push({t:'s',x:160+(R()-.5)*20,y:206,vx:(R()-.5)*6,vy:-R()*5-1,l:1});
+ if(E.gas&&R()<.18)P.push({t:'g',x:160+(R()-.5)*10,y:G.mouth,r:5,l:1,c:E.gas});
+ if(E.glow){const gl=E.glow;let gx=160,gy=G===VES.tongs?208:G.bot-20;if(gl.at==='mouth')gy=G.mouth-6;if(gl.at==='na'){gx=naX;gy=lt-6}
+  const r=gl.r*(.85+R()*.3),gr=cx.createRadialGradient(gx,gy,0,gx,gy,r);gr.addColorStop(0,'#ffffff');gr.addColorStop(.35,gl.c);gr.addColorStop(1,gl.c+'00');
+  cx.fillStyle=gr;cx.beginPath();cx.arc(gx,gy,r,0,7);cx.fill();}
+ if(E.pop>0){const r=60*(1-E.pop)+20,gr=cx.createRadialGradient(160,G.mouth-10,0,160,G.mouth-10,r);gr.addColorStop(0,'#fff8d0');gr.addColorStop(1,'#ff9a3c00');cx.fillStyle=gr;cx.beginPath();cx.arc(160,G.mouth-10,r,0,7);cx.fill();
+  cx.fillStyle='#ff6a3d';cx.font='800 26px Cairo';cx.textAlign='center';cx.fillText('فرقعة!',160,Math.max(40,G.mouth-34));E.pop-=.012;}
+ P=P.filter(p=>{
+  if(p.t==='b'){p.y-=p.v;p.x+=Math.sin(p.y/6)*.3;cx.strokeStyle='#ffffffd0';cx.lineWidth=1;cx.beginPath();cx.arc(p.x,p.y,p.r,0,7);cx.stroke();return p.y>lt+2||(E.na&&p.y>lt-10)}
+  if(p.t==='s'){p.x+=p.vx;p.y+=p.vy;p.vy+=.18;p.l-=.03;cx.strokeStyle=`rgba(255,${180+R()*60|0},80,${p.l})`;cx.lineWidth=1.6;cx.beginPath();cx.moveTo(p.x,p.y);cx.lineTo(p.x-p.vx*2,p.y-p.vy*2);cx.stroke();return p.l>0}
+  if(p.t==='g'){p.y-=.7;p.r+=.25;p.l-=.008;cx.fillStyle=p.c+Math.round(p.l*60).toString(16).padStart(2,'0');cx.beginPath();cx.arc(p.x,p.y,p.r,0,7);cx.fill();return p.l>0&&p.y>0}
+ });}
+requestAnimationFrame(loop);
+
+/* ---------- step runner ---------- */
+let RUN=0;
+function obs(t){const li=document.createElement('li');li.textContent=t;$('#obs').appendChild(li)}
+async function steps(list,id){for(const s of list){if(id!==RUN)return false;const [a,b,c,d]=s,sol=$$('#sols .sol');
+ switch(a){
+  case 'o':obs(b);break;case 'w':await wait(b);break;
+  case 'liq':{const l=$('#liq');l.style.setProperty('--d',(c||2000)+'ms');l.style.fill=b;break}
+  case 'sc':sol.forEach(g=>{g.style.setProperty('--d',(c||3000)+'ms');g.style.setProperty('--c',b)});break;
+  case 'gone':sol.forEach(g=>{g.style.setProperty('--d',(b||3000)+'ms');g.querySelector('.in').classList.add('gone')});break;
+  case 'ppt':{const p=$('#ppt');p.style.setProperty('--d',(d||2000)+'ms');p.style.fill=b;p.style.opacity=c;break}
+  case 'bub':E.bub=b;break;case 'spk':E.spk=b;break;
+  case 'glow':E.glow=b?{c:b,r:c,at:d}:null;if(b&&c>=60)SND.whoosh();break;
+  case 'gas':E.gas=b||null;$('#gasL').textContent=b?c:'';break;
+  case 'temp':setT(b,c);break;case 'drops':$('#drops').style.opacity=1;break;
+  case 'na':E.na=b;naX=150;break;case 'pop':E.pop=1;SND.pop();break;
+  case 'side':{const sd=$('#side');$('#dtube').setAttribute('d',`M160 ${G.mouth} L160 ${G.mouth-22} L262 ${G.mouth-22} L262 206`);sd.style.opacity=1;for(let i=0;i<8;i++){SND.bub();await wait(110)}$('#sideLiq').style.fill=b;break}
+ }}return id===RUN}
+function stopFx(){E.bub=0;E.spk=0;E.glow=null;E.gas=null;E.na=0;E.pop=0;P=[];}
+
+/* ---------- UI ---------- */
+function say(h){$('#ment span').innerHTML=h}
+function stars(n){return '★'.repeat(n)+'<s>'+'★'.repeat(3-n)+'</s>'}
+function lvStars(i){const l=LV[i],v=l.ex.map((e,j)=>S.done[i+'-'+j]||0);if(!v.every(Boolean))return 0;return Math.round(v.reduce((a,b)=>a+b,0)/v.length)}
+function hud(){$('#pts').textContent=S.pts;$('#sts').textContent=Object.values(S.done).reduce((a,b)=>a+b,0)}
+function lvList(){return LV.map((l,i)=>{const ok=i<S.un;return `<button class="lv" data-lv="${i}" ${ok?'':'disabled'}><span><b>المستوى ${i+1}: ${l.t}</b><br><small style="color:var(--mut)">${ok?l.ex.length+' تجارب':'مقفل — أكمل المستوى السابق'}</small></span><span class="stars">${stars(lvStars(i))}</span></button>`}).join('')}
+function renderStart(){$('#lvList').innerHTML=lvList();
+ $('#matList').innerHTML=Object.entries(MAT).map(([k,m])=>`<span class="chip">${m.n} ${m.f==='UI'?'':fm(m.f)}</span>`).join('');}
+function show(id){['start','game','end'].forEach(s=>$('#'+s).classList.toggle('hide',s!==id));scrollTo(0,0)}
+function renderShelf(){const fin=LV[S.lvl].fin;
+ const nd=new Set(LV[S.lvl].ex.flatMap(e=>RX[e.r].keys[0].split('+')));$('#shelf').innerHTML=Object.entries(MAT).filter(([k,m])=>!m.fin||fin).sort((a,b)=>nd.has(b[0])-nd.has(a[0])).map(([k,m])=>`<button class="it${nd.has(k)?' nd':''}${m.x?' x':''}${S.items.includes(k)?' in':''}" data-m="${k}" aria-label="${m.n}">${icon(k)}<span>${m.n}</span>${m.f==='UI'?'':fm(m.f)}</button>`).join('');}
+function renderCont(){$('#cont').innerHTML=S.items.length?S.items.map(k=>`<span class="chip">${MAT[k].n} <button data-rm="${k}" aria-label="إزالة">×</button></span>`).join(''):'<span style="color:var(--mut);font-size:14px">الإناء فارغ — اسحب مادة من الرف</span>';
+ guide();const lq=S.items.some(isL);$('#ves').innerHTML=lq?['beaker','tube','flask'].map(v=>`<button data-v="${v}" class="${S.ves===v?'on':''}">${VES[v].n}</button>`).join(''):(S.items.length?`<span style="font-size:14px;color:var(--mut)">الإناء: ${VES[mode()].n}</span>`:'');}
+function renderBar(){$('#lvbar').innerHTML=LV.map((l,i)=>`<button data-lv="${i}" class="${i===S.lvl?'on':''}" ${i<S.un?'':'disabled'}>${i+1}. ${l.t} <span class="stars">${lvStars(i)?'★'.repeat(lvStars(i)):''}</span></button>`).join('');}
+function curEx(){const l=LV[S.lvl];return l.ex.findIndex((e,j)=>!S.done[S.lvl+'-'+j])}
+function renderTask(){const l=LV[S.lvl],j=curEx();
+ $('#task').innerHTML=`<b>المستوى ${S.lvl+1}: ${l.t}</b> — <bdi dir="ltr">${l.f}</bdi><br>`+(j<0?'أنجزت كل تجارب هذا المستوى! جرّب تركيبات حرة أو انتقل للتالي.':'المهمة: '+l.ex[j].task+`<span class="hintline">المواد: ${target(l.ex[j]).map(k=>MAT[k].n).join(' + ')}${RX[l.ex[j].r].heat==='req'?' + تشغيل الموقد':''}</span><div style="margin-top:8px"><button class="tl" id="bAuto">حط لي المواد المطلوبة</button></div>`);
+ const ba=$('#bAuto');if(ba)ba.onclick=autoFill;guide();
+ $('#prog').innerHTML=l.ex.map((e,j)=>`<span class="${S.done[S.lvl+'-'+j]?'d':''}">تجربة ${j+1}${S.done[S.lvl+'-'+j]?' ✓':''}</span>`).join('');}
+function target(e){return RX[e.r].keys[0].split('+')}
+function autoFill(){if(S.busy)return;const j=curEx();if(j<0)return;if(S.cur){resetBench();$('#res').innerHTML=''}
+ S.items=target(LV[S.lvl].ex[j]).slice();SND.blip();draw();renderCont();renderShelf();if(innerWidth<760)$('#stage').scrollIntoView({behavior:'smooth',block:'start'});
+ say(RX[LV[S.lvl].ex[j].r].heat==='req'&&!S.heat?'حطيت لك المواد. دلوقتي اضغط «تشغيل موقد بنزن» اللي بينوّر.':'حطيت لك المواد. اضغط «ابدأ التفاعل» اللي بينوّر وشوف اللي هيحصل!');}
+function guide(){document.querySelectorAll('.pulse').forEach(x=>x.classList.remove('pulse'));if(S.busy||S.cur||!$('#game')||$('#game').classList.contains('hide'))return;
+ const j=curEx();if(j<0)return;const e=LV[S.lvl].ex[j],t=target(e),same=t.length===S.items.length&&t.every(k=>S.items.includes(k));
+ if(!same){const b=$('#bAuto');if(b)b.classList.add('pulse');t.filter(k=>!S.items.includes(k)).forEach(k=>{const x=document.querySelector(`#shelf [data-m="${k}"]`);if(x)x.classList.add('pulse')});return}
+ if(RX[e.r].heat==='req'&&!S.heat){$('#bHeat').classList.add('pulse');return}
+ $('#bRun').classList.add('pulse');}
+function resetBench(){RUN++;stopFx();S.items=[];S.heat=false;S.busy=false;S.cur=null;S.acid=0;$('#flame').classList.remove('on');SND.burner(false);$('#bHeat').textContent='تشغيل موقد بنزن';
+ $('#obs').innerHTML='';$('#tools').innerHTML='';draw();renderCont();renderShelf();}
+function startLevel(i){S.lvl=i;show('game');resetBench();$('#res').innerHTML='';renderBar();renderTask();
+ say(LV[i].intro+(LV[i].fin?' وعلى الرف الآن مادة جديدة: البروم.':''));}
+
+function addItem(k){if(S.busy)return say('انتظر حتى تنتهي التجربة الحالية، أو اضغط «تفريغ الإناء».');
+ if(S.cur){resetBench();$('#res').innerHTML=''}
+ if(S.items.includes(k))return say('هذه المادة موجودة في الإناء بالفعل.');
+ if(S.items.length>=3)return say('الإناء ممتلئ! ثلاث مواد كحد أقصى. أزل مادة أولًا.');
+ S.items.push(k);SND.blip();draw();renderCont();renderShelf();
+ if(k==='na')say('انتبه: الصوديوم لا يُلمس باليد أبدًا، ويُحفظ تحت الكيروسين. هنا نجربه رقميًا فقط.');}
+
+/* ---------- smart no-reaction ---------- */
+function noRx(){const it=S.items,has=x=>it.includes(x),only=(...a)=>it.length===a.length&&a.every(has);
+ const met=it.filter(i=>METAL[i]),liq=it.filter(isL);
+ if(has('ind')){const r=it.filter(i=>i!=='ind');
+  if(r.length===1&&isL(r[0])){const m={hcl:'أحمر: المحلول حمضي.',naoh:'بنفسجي: المحلول قلوي.',lime:'بنفسجي: ماء الجير قلوي.',na2co3:'أزرق بنفسجي: كربونات الصوديوم قلوية التأثير.',cw:'أخضر: الماء متعادل.',hw:'أخضر: الماء متعادل.',nacl:'أخضر: محلول ملح الطعام متعادل.',agno3:'أخضر تقريبًا: المحلول متعادل.',cuso4:'يغطي لون كبريتات النحاس الأزرق على لون الدليل.'}[r[0]];
+   if(m)return{h:'اختبار بالدليل — ليس تفاعلًا من الدرس',t:'لون دليل اليونيفرسال '+m+' الدليل يكشف نوع الوسط ولا يُعد تفاعلًا من الأنواع الأربعة.',show:1}}}
+ if(met.length===1&&liq.length===1&&has('hcl')){const M=METAL[met[0]];
+  if(M==='Cu'||M==='Ag')return{h:'لا يحدث تفاعل',t:`${MAT[met[0]].n} يأتي بعد الهيدروجين في متسلسلة النشاط (… H > Cu > Hg > Ag …)، فلا يستطيع أن يحل محل هيدروجين الحمض المخفف، ولا يتصاعد غاز.`,ser:1}
+  if(M==='Na')return{h:'تجربة خطيرة جدًا',t:'تفاعل الصوديوم مع الأحماض عنيف جدًا وقد ينفجر، لذلك لا يُجرى أبدًا في المعمل المدرسي. جرّب الصوديوم مع الماء بدلًا منه.'}}
+ if(only('mg','cw'))return{h:'تفاعل بطيء جدًا لا يُلاحَظ',t:'المغنيسيوم أقل نشاطًا من الصوديوم، فلا يكاد يتفاعل مع الماء البارد. جرّب الماء الساخن!',slow:1}
+ if(met.length===1&&liq.length===1&&(has('cw')||has('hw')))return{h:'لا يحدث تفاعل ملحوظ',t:`${MAT[met[0]].n} لا يتفاعل مع الماء في هذه الظروف؛ الفلزات المتوسطة النشاط مثل الزنك والحديد تتفاعل مع بخار الماء الساخن جدًا فقط، أما النحاس والفضة فلا يتفاعلان.`}
+ if(met.length===1&&liq.length===1&&SALT[liq[0]]){const a=SER.indexOf(METAL[met[0]]),b=SER.indexOf(SALT[liq[0]]);
+  if(a>=b)return{h:'لا يحدث تفاعل',t:`${MAT[met[0]].n} ليس أنشط من ${SALT[liq[0]]==='Na'?'الصوديوم':SALT[liq[0]]==='Cu'?'النحاس':'الفضة'} في متسلسلة النشاط، والفلز الأقل نشاطًا لا يحل محل الفلز الأكثر نشاطًا في محلول ملحه.`,ser:1}}
+ if(it.length===1)return isL(it[0])?{h:'مادة واحدة فقط',t:S.heat?'تسخين المحلول وحده يرفع حرارته أو يبخر الماء فقط، وهذا تغير فيزيائي. أضف مادة أخرى.':'أضف مادة أخرى لتبدأ التفاعل.'}:{h:'لا تغير ملحوظ',t:'هذه المادة لا تعطي تغيرًا ملحوظًا في هذه الظروف. هل جربت التسخين أو إضافة مادة أخرى؟'};
+ return{h:'لا يحدث تفاعل',t:'هذه المواد لا تتفاعل معًا في هذه الظروف. لا بأس، العلماء يتعلمون من كل محاولة! راجع المهمة واضغط «تلميح» إن احتجت.'};}
+
+/* ---------- run ---------- */
+async function go(){if(S.busy)return;if(S.cur){resetBench();$('#res').innerHTML='';return say('تم تفريغ الإناء. اختر موادك من جديد.')}
+ if(!S.items.length)return say('الإناء فارغ! اسحب مادة من الرف أولًا.');
+ const id=KEY.get(S.items.slice().sort().join('+'));$('#res').innerHTML='';$('#obs').innerHTML='';
+ if(!id){const n=noRx(),my=++RUN;S.cur='x';
+  if(n.slow){S.busy=true;E.bub=.08;await wait(3500);if(my!==RUN)return;E.bub=0;S.busy=false}
+  $('#res').innerHTML=`<div class="box no"><h4>${n.h}</h4>${n.t}${n.ser?'<div style="margin-top:8px"><button data-open="mSer">افتح لوحة المتسلسلة</button></div>':''}</div>`;
+  say(n.slow?'لاحظت؟ لا شيء تقريبًا. المغنيسيوم يحتاج ماءً ساخنًا. جرّب!':'لا تقلق، هذه أيضًا معلومة علمية مهمة. عدّل التركيبة وحاول مرة أخرى.');return}
+ const r=RX[id];
+ if(r.heat==='req'&&!S.heat)return say('هذا التفاعل يحتاج إلى تسخين. شغّل موقد بنزن أولًا ثم اضغط «ابدأ التفاعل».');
+ S.busy=true;S.cur=id;const my=++RUN;$('#bRun').disabled=true;say(r.warn?'تذكّر: هذه تجربة خطيرة في الواقع، تُجرى فقط بواسطة المعلم. راقب الآن...':'راقب جيدًا وسجّل ملاحظاتك...');
+ guide();const ok=r.run==='neut'?await neut(my):await steps(r.s,my);
+ $('#bRun').disabled=false;if(!ok)return;S.busy=false;
+ if(r.tool)$('#tools').innerHTML=`<button id="tool">${r.tool.l}</button>`;
+ result(id);}
+async function neut(my){const ind=S.items.includes('ind');
+ obs('نضيف حمض الهيدروكلوريك المخفف قطرة قطرة إلى هيدروكسيد الصوديوم.');
+ if(!ind){await steps([['temp',31,3000],['w',2500],['o','لا يظهر تغير مرئي، لكن ترتفع درجة الحرارة قليلًا. أضف دليل يونيفرسال لترى نقطة التعادل.']],my);return my===RUN}
+ return steps([['liq','#7a4fc9cc',10],['o','الدليل بنفسجي في البداية: الوسط قلوي.'],['w',1600],['liq','#3f6fd0cc',2200],['w',2200],['temp',30,3000],['liq','#3fa34dcc',2200],['w',2300],['o','عند نقطة التعادل يصبح لون الدليل أخضر: المحلول متعادل (ملح + ماء).'],['o','جرّب زر «أضف مزيدًا من الحمض» وراقب الألوان.']],my);}
+async function tool(){const r=RX[S.cur];if(!r||!r.tool||S.busy)return;const my=RUN;
+ if(r.tool.seq){if(!S.items.includes('ind'))return say('أضف دليل اليونيفرسال من البداية لترى تغير الألوان.');
+  const c=[['#e8d23acc','أصفر: المحلول أصبح حمضيًا ضعيفًا.'],['#f08a2acc','برتقالي: الحمضية تزداد.'],['#d8372bcc','أحمر: المحلول حمضي قوي (زيادة كبيرة من الحمض).']][Math.min(S.acid++,2)];
+  await steps([['liq',c[0],1500],['o',c[1]]],my);return}
+ S.busy=true;$('#tool').disabled=true;await steps(r.tool.s,my);S.busy=false;}
+function result(id){const r=RX[id],L=LV[S.lvl],j=L.ex.findIndex(e=>e.r===id),key=S.lvl+'-'+j,count=j>=0&&!S.done[key];
+ let h=`<div class="box eqb"><h4>المعادلة الكيميائية الموزونة</h4>${eqH(r.eq[0])}</div>`;
+ if(id==='co3')h+=`<div class="box"><h4>الكشف عن الغاز</h4>${eqH(r.eq[1])}</div>`;
+ if(id==='mgBr'||(id==='znCu'&&L.fin))h+=redox(id);
+ h+=`<div class="box think"><h4>قيم فهمك</h4>${r.th}</div>`;
+ if(count){S.tries=0;S.qk=key;S.qj=j;const e=L.ex[j];
+  const q=e.q||{q:'ما نوع هذا التفاعل؟',o:TYPES,a:r.t};const ord=shuf(q.o.map((t,i)=>i));
+  h+=`<div class="box"><h4>${q.q}</h4><div class="opts">${ord.map(i=>`<button data-a="${i}" data-c="${i===q.a?1:0}">${q.o[i]}</button>`).join('')}</div></div>`;
+  say('أحسنت المراقبة! اقرأ المعادلة و«قيم فهمك»، ثم أجب عن السؤال.');}
+ else{const o=LV.findIndex(l=>l.ex.some(e=>e.r===id));
+  h+=`<div class="box"><h4>نوع التفاعل: ${r.t!=null?TYPES[r.t]:''}</h4>${j>=0?'أنجزت هذه التجربة من قبل في هذا المستوى.':r.bonus?'تجربة إضافية للاستكشاف (بدون نقاط). رائع أنك جربتها!':'هذه التجربة تنتمي إلى المستوى '+(o+1)+': '+LV[o].t+'.'}</div><div class="rowb"><button class="tl" data-next>تفريغ الإناء وتجربة جديدة</button></div>`;
+  say(r.bonus?'تجربة ذكية! ربطت بين الظاهرة ومتسلسلة النشاط. ارجع للمهمة متى شئت.':'جميل! لكن لاحظ مهمة المستوى الحالي في الأعلى.');}
+ $('#res').innerHTML=h;}
+function redox(id){return id==='mgBr'?`<div class="box redox"><h4>الأكسدة والاختزال</h4><p>${eqH('Mg -> Mg^2+ + 2e^-')} <b>تأكسد</b> (فقد إلكترونات)</p><p>${eqH('Br2 + 2e^- -> 2Br^-')} <b>اختزال</b> (اكتساب إلكترونات)</p><p>العمليتان متلازمتان: الإلكترونات التي فقدها المغنيسيوم اكتسبها البروم.</p></div>`
+ :`<div class="box redox"><h4>نسترجع: الزنك مع كبريتات النحاس</h4><p>${eqH('Zn -> Zn^2+ + 2e^-')} <b>تأكسد</b> — الزنك <b>عامل مختزل</b></p><p>${eqH('Cu^2+ + 2e^- -> Cu')} <b>اختزال</b> — كبريتات النحاس <b>عامل مؤكسد</b></p><p><b>العامل المؤكسد:</b> مادة تكتسب الإلكترونات فتُختزل، وتسبب تأكسد غيرها.<br><b>العامل المختزل:</b> مادة تفقد الإلكترونات فتتأكسد، وتسبب اختزال غيرها.</p></div>`}
+function answer(b){if(b.disabled)return;S.tries++;
+ if(b.dataset.c!=='1'){b.classList.add('ng');b.disabled=true;SND.ng();say(['فكّر مرة أخرى: كم مادة دخلت وكم مادة خرجت؟','قريب! ارجع للصيغة العامة لكل نوع في المهمة.','لا بأس، الخطأ جزء من التعلم. حاول مرة أخرى.'][Math.min(S.tries-1,2)]);return}
+ const st=S.tries===1?3:S.tries===2?2:1,p=[0,100,60,30][Math.min(S.tries,3)];
+ S.done[S.qk]=st;S.pts+=p;SND.ok();hud();$$('.opts button').forEach(x=>x.disabled=true);b.classList.add('ok');b.disabled=false;
+ const r=RX[S.cur];say(['رائع! ','ممتاز! ','أحسنت! '][3-st]+r.m+` (+${p} نقطة)`);
+ const box=b.closest('.box');box.insertAdjacentHTML('beforeend',`<div style="margin-top:10px"><span class="stars" style="font-size:22px">${stars(st)}</span></div><div class="rowb"><button class="pri" data-next>التالي</button></div>`);
+ renderTask();renderBar();}
+function next(){const L=LV[S.lvl];$('#res').innerHTML='';resetBench();
+ if(curEx()<0&&!S.shown[S.lvl]){S.shown[S.lvl]=1;S.un=Math.max(S.un,S.lvl+2);renderBar();const s=lvStars(S.lvl);
+  $('#lvT').textContent='أنهيت مستوى '+L.t+'!';$('#lvS').innerHTML=stars(s);
+  $('#lvM').innerHTML='<b class="nm">مستر محمد</b>'+(s===3?'أداء عبقري! ثلاث نجوم كاملة، أنت كيميائي حقيقي.':s===2?'شغل جميل جدًا! راجع «قيم فهمك» وستصل للنجوم الثلاث.':'أنهيت المستوى وهذا هو المهم. أعد المحاولة لاحقًا لتجمع نجومًا أكثر.');
+  $('#lvNext').textContent=L.fin?'عرض النتيجة النهائية':'المستوى التالي';$('#mLv').classList.add('on');SND.win();return}
+ renderTask();const j=curEx();if(j>=0)say('التجربة التالية: '+L.ex[j].task);}
+S.shown={};
+function end(){show('end');$('#ePts').textContent=S.pts;$('#eMax').textContent=MAXP;
+ $('#eLv').innerHTML=LV.map((l,i)=>`<div class="lv box"><span>${i+1}. ${l.t}</span><span class="stars">${stars(lvStars(i))}</span></div>`).join('');
+ const r=S.pts/MAXP;$('#eMsg').innerHTML='<b class="nm">مستر محمد</b>'+(r>=.85?'مبروك يا بطل! أتقنت أنواع التفاعلات الكيميائية الأربعة والأكسدة والاختزال. أنت جاهز للامتحان.':r>=.6?'نتيجة قوية! راجع الأنواع التي أخطأت فيها وأعد اللعب لتحصد كل النجوم.':'بداية جيدة! أعد اللعب وركز على الصيغة العامة لكل نوع، وسترى الفرق بنفسك.');}
+
+/* ---------- drag & tap ---------- */
+let drag=null;
+$('#shelf').addEventListener('pointerdown',e=>{const b=e.target.closest('[data-m]');if(!b||e.pointerType!=='mouse')return;drag={k:b.dataset.m,x:e.clientX,y:e.clientY,g:null,id:e.pointerId};b.setPointerCapture(e.pointerId)});
+addEventListener('pointermove',e=>{if(!drag)return;if(!drag.g&&Math.hypot(e.clientX-drag.x,e.clientY-drag.y)>8){drag.g=document.createElement('div');drag.g.className='ghost';drag.g.textContent=MAT[drag.k].n;document.body.appendChild(drag.g)}
+ if(drag.g){drag.g.style.left=e.clientX+'px';drag.g.style.top=e.clientY+'px';const r=$('#stage').getBoundingClientRect();$('#stage').classList.toggle('drop',e.clientX>r.left&&e.clientX<r.right&&e.clientY>r.top&&e.clientY<r.bottom)}});
+addEventListener('pointerup',e=>{if(!drag)return;const d=drag;drag=null;$('#stage').classList.remove('drop');
+ if(d.g){d.g.remove();const r=$('#stage').getBoundingClientRect();if(e.clientX>r.left&&e.clientX<r.right&&e.clientY>r.top&&e.clientY<r.bottom)addItem(d.k);else say('أفلت المادة فوق الإناء لإضافتها.')}else addItem(d.k)});
+addEventListener('pointercancel',()=>{if(drag&&drag.g)drag.g.remove();drag=null;$('#stage').classList.remove('drop')});
+$('#shelf').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(b&&e.pointerType!=='mouse'&&e.detail!==0)addItem(b.dataset.m)});
+$('#shelf').addEventListener('keydown',e=>{const b=e.target.closest('[data-m]');if(b&&(e.key==='Enter'||e.key===' ')){e.preventDefault();addItem(b.dataset.m)}});
+
+/* ---------- events ---------- */
+document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
+ if(t.dataset.lv!=null){$('#mLv').classList.remove('on');return startLevel(+t.dataset.lv)}
+ if(t.dataset.rm){if(S.busy)return;S.items=S.items.filter(k=>k!==t.dataset.rm);if(S.cur){RUN++;stopFx();S.cur=null;$('#res').innerHTML='';$('#tools').innerHTML='';$('#obs').innerHTML=''}draw();renderCont();renderShelf();return}
+ if(t.dataset.v){S.ves=t.dataset.v;draw();renderCont();return}
+ if(t.dataset.a!=null)return answer(t);
+ if(t.hasAttribute('data-next'))return next();
+ if(t.hasAttribute('data-close'))return t.closest('.modal').classList.remove('on');
+ if(t.dataset.open)return $('#'+t.dataset.open).classList.add('on');
+ if(t.id==='tool')return tool();
+});
+$$('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)m.classList.remove('on')}));
+addEventListener('keydown',e=>{if(e.key==='Escape')$$('.modal.on').forEach(m=>m.classList.remove('on'))});
+$('#bHeat').onclick=()=>{S.heat=!S.heat;setTimeout(guide,0);$('#flame').classList.toggle('on',S.heat);SND.burner(S.heat);$('#bHeat').textContent=S.heat?'إطفاء الموقد':'تشغيل موقد بنزن';if(S.heat&&!S.busy)say('الموقد يعمل. اللهب الأزرق هو أسخن لهب لموقد بنزن.')};
+$('#bRun').onclick=go;
+$('#bSnd').onclick=()=>{SND.on=!SND.on;if(!SND.on)SND.burner(false);else if(S.heat)SND.burner(true);$('#bSnd').textContent='الصوت: '+(SND.on?'شغال':'مقفول');$('#bSnd').setAttribute('aria-pressed',SND.on)};
+$('#bClr').onclick=()=>{resetBench();$('#res').innerHTML='';say('تم تفريغ الإناء وتنظيفه.')};
+$('#bHint').onclick=()=>{const j=curEx();say(j<0?'أنهيت المهام! جرّب تركيبات حرة مثل الحديد مع كبريتات النحاس أو النحاس مع الحمض.':'تلميح: '+LV[S.lvl].ex[j].h)};
+$('#bLvInfo').onclick=()=>say(LV[S.lvl].intro);
+$('#go').onclick=()=>startLevel(Math.min(S.un-1,LV.findIndex((l,i)=>!lvStars(i))<0?0:LV.findIndex((l,i)=>!lvStars(i))));
+$('#go2').onclick=$('#bSer').onclick=()=>$('#mSer').classList.add('on');
+$('#bSafe').onclick=$('#bSafe2').onclick=()=>$('#mSafe').classList.add('on');
+$('#bHome').onclick=$('#eHome').onclick=()=>{RUN++;stopFx();S.busy=false;renderStart();show('start')};
+$('#lvNext').onclick=()=>{$('#mLv').classList.remove('on');if(LV[S.lvl].fin)end();else startLevel(S.lvl+1)};
+$('#again').onclick=()=>{S.done={};S.pts=0;S.un=1;S.shown={};hud();startLevel(0)};
+$('#ser').innerHTML=SER.map(s=>`<span class="${s==='H'?'h':['Mg','Zn','Fe','Cu','Ag','Na','Al'].includes(s)?'a':''}">${s==='H'?'(H)':s}</span>`).join('<b style="align-self:center">&gt;</b>');
+renderStart();draw();hud();
+}
+</script>
+</body>
+</html>
