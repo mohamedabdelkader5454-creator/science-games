@@ -15,7 +15,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>الامتحانات الإلكترونية</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Lalezar&family=Cinzel:wght@900&family=Aref+Ruqaa:wght@700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Lalezar&family=Rubik:wght@900&family=Cinzel:wght@900&family=Aref+Ruqaa:wght@700&display=swap" rel="stylesheet">
 <style>
 /* COLOUR and TYPE: كحلي #0d1b3d وذهبي #e0a526 زي الصفحة الرئيسية؛ Cairo للنص، Cinzel لـ MASTER PHAGE، Aref Ruqaa لاسم المدرس */
 :root{color-scheme:light;--navy:#0d1b3d;--navy2:#16295a;--gold:#e0a526;--gold2:#ffd76a;--bg:#eef1f7;--card:#fff;--ink:#14213d;--mut:#5b667c;--line:#dce2ec;--blue:#0d1b3d;--sky:#f3f5fa;--or:#e0a526;--ok:#178a4c;--bad:#c4342b}
@@ -91,6 +91,10 @@ input[type=text]:focus{border-color:var(--gold)}
 .hide{display:none!important}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
+<style>
+/* ===== العناوين الكبيرة بخط غلاف الفيسبوك ===== */
+.hero h1{font-family:"Rubik",Cairo,sans-serif;font-weight:900;color:#fbf0d9;font-size:clamp(32px,8.6vw,46px);line-height:1.3;text-shadow:-1.5px -1.5px 0 #4a3208,1.5px -1.5px 0 #4a3208,-1.5px 1.5px 0 #4a3208,1.5px 1.5px 0 #4a3208,0px -1.5px 0 #4a3208,0px 1.5px 0 #4a3208,-1.5px 0px 0 #4a3208,1.5px 0px 0 #4a3208,0 2px 0 #c9921c,-1px 3px 0 #b07f12,-1px 4px 0 #8a6410,-2px 5px 0 #5e440b,0 8px 10px #00000055}
+</style>
 </head>
 <body>
 <header class="top"><a class="home" href="index.html" aria-label="الصفحة الرئيسية">🏠</a><b id="pgTitle">الامتحانات الإلكترونية · علوم إعدادي</b><span class="brand"><span class="mp">MASTER PHAGE</span><img src="teacher.jpg" alt="محمد عادل"></span></header>
@@ -143,7 +147,7 @@ const LA={'التركيب الذري للمادة':'تركيب الذرة','ال
 function lessonOf(q){if(q.g!==1||!q.l)return null;const b=q.l.replace(/\s*\([^)]*\)\s*$/,'');return LA[b]||b}
 function lessons(){if(C.u==='all')return[];return[...new Set(Q.filter(q=>q.g===C.g&&q.t===C.t&&q.u===C.u).map(lessonOf).filter(Boolean))]}
 if(CLASS){C.g=1;C.n=10;C.m=10;document.title='امتحان الحصة · منصة محمد عادل';$('#pgTitle').textContent='امتحان الحصة · علوم إعدادي';$('#heroT').textContent='امتحان الحصة ⏱️';
- $('#heroImg').src='img/white.jpg';$('#heroP').textContent='اختار صفك والوحدة والدرس، وجاوب 10 أسئلة في 10 دقايق. النتيجة بتطلع فورًا، ابعتها لمستر محمد.';$('#nmWrap').classList.add('hide');$('#bGo').textContent='ابدأ امتحان الحصة'}let EX=null,timer=0;
+ $('#heroImg').src='img/paper.jpg';$('#heroImg').style.objectPosition='50% 12%';$('#heroP').textContent='اختار صفك والوحدة والدرس، وجاوب 10 أسئلة في 10 دقايق. النتيجة بتطلع فورًا، ابعتها لمستر محمد.';$('#nmWrap').classList.add('hide');$('#bGo').textContent='ابدأ امتحان الحصة'}let EX=null,timer=0;
 function units(){return [...new Set(Q.filter(q=>q.g===C.g&&q.t===C.t).map(q=>q.u))]}
 function pool(){return Q.filter(q=>q.g===C.g&&q.t===C.t&&(C.u==='all'||q.u===C.u)&&(C.md==='all'||String(q.md)===String(C.md))&&(!CLASS||C.ls==='all'||lessonOf(q)===C.ls))}
 function models(){return C.u==='all'?[]:[...new Set(Q.filter(q=>q.g===C.g&&q.t===C.t&&q.u===C.u&&q.md).map(q=>q.md))]}
