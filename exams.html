@@ -131,7 +131,7 @@ function start(same){const name=$('#nm').value.trim();if(!name){$('#nm').focus()
 function render(){const it=EX.items[EX.i],n=EX.items.length;$('#qNo').textContent=`السؤال ${EX.i+1} من ${n} · ${it.type==='tf'?'صح أم خطأ':'اختر الإجابة الصحيحة'}`;
  $('#qT').textContent=it.q;const K=['أ','ب','ج','د'];
  $('#qO').innerHTML=it.opts.map((o,j)=>`<button data-j="${j}" class="${EX.ans[EX.i]===j?'sel':''}"><span class="k">${K[j]}</span><span>${esc(o.text)}</span></button>`).join('');
- $('#qO').querySelectorAll('button').forEach(b=>b.onclick=()=>{EX.ans[EX.i]=+b.dataset.j;render();if(EX.i<n-1)setTimeout(()=>{EX.i++;render()},250)});
+ $('#qO').querySelectorAll('button').forEach(b=>b.onclick=()=>{EX.ans[EX.i]=+b.dataset.j;const i0=EX.i;render();if(i0<n-1)setTimeout(()=>{if(EX&&EX.i===i0&&EX.i<EX.items.length-1){EX.i++;render()}},250)});
  $('#bPrev').disabled=EX.i===0;$('#bNext').textContent=EX.i===n-1?'آخر سؤال':'التالي';$('#bNext').disabled=EX.i===n-1;
  $('#bFlag').textContent=EX.flag[EX.i]?'شيل العلامة':'علّم للمراجعة';
  $('#pg').style.width=(Object.keys(EX.ans).length/n*100)+'%';
