@@ -18,7 +18,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Lalezar&family=Cinzel:wght@900&family=Aref+Ruqaa:wght@700&display=swap" rel="stylesheet">
 <style>
 /* COLOUR and TYPE: كحلي #0d1b3d وذهبي #e0a526 زي الصفحة الرئيسية؛ Cairo للنص، Cinzel لـ MASTER PHAGE، Aref Ruqaa لاسم المدرس */
-:root{color-scheme:light;--navy:#0d1b3d;--navy2:#16295a;--gold:#e0a526;--gold2:#ffd76a;--bg:#f4f1ea;--card:#fff;--ink:#14213d;--mut:#5d6880;--line:#e4dccb;--blue:#0d1b3d;--sky:#f7f1e1;--or:#e0a526;--ok:#178a4c;--bad:#c4342b}
+:root{color-scheme:light;--navy:#0d1b3d;--navy2:#16295a;--gold:#e0a526;--gold2:#ffd76a;--bg:#eef1f7;--card:#fff;--ink:#14213d;--mut:#5b667c;--line:#dce2ec;--blue:#0d1b3d;--sky:#f3f5fa;--or:#e0a526;--ok:#178a4c;--bad:#c4342b}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Cairo,Tajawal,system-ui,sans-serif;overflow-x:clip}
 button,input{font:inherit;color:inherit}
@@ -45,7 +45,7 @@ h1,h2{line-height:1.25;margin:0;text-wrap:balance}
 @media (min-width:620px){.hpic{aspect-ratio:4/5;max-height:none;order:2}}
 label.l{display:flex;align-items:center;gap:8px;font-weight:800;margin:16px 0 8px;color:var(--navy)}
 label.l::before{content:"";width:6px;height:20px;border-radius:3px;background:var(--gold)}
-input[type=text]{width:100%;min-height:52px;border:2px solid var(--line);border-radius:14px;padding:8px 14px;font-size:17px;background:#fffdf8}
+input[type=text]{width:100%;min-height:52px;border:2px solid var(--line);border-radius:14px;padding:8px 14px;font-size:17px;background:var(--sky)}
 input[type=text]:focus{border-color:var(--gold)}
 .chips{display:flex;flex-wrap:wrap;gap:8px}.chips button{font-size:15px;border-radius:999px;padding:6px 16px}
 .chips button.on{background:var(--navy);border-color:var(--navy);color:#fff;box-shadow:inset 0 -3px 0 var(--gold)}
@@ -53,12 +53,12 @@ input[type=text]:focus{border-color:var(--gold)}
 .bar{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:10px}
 .timer{font-weight:800;background:var(--navy);color:var(--gold2);border-radius:999px;padding:6px 16px;font-variant-numeric:tabular-nums;direction:ltr;font-size:18px}
 .timer.low{background:var(--bad);color:#fff;animation:pulse 1s infinite}@keyframes pulse{50%{transform:scale(1.06)}}
-.prog{height:12px;background:#e9e2d2;border-radius:6px;overflow:hidden;margin-bottom:12px}.prog i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--gold2));transition:width .3s}
+.prog{height:12px;background:#dce2ec;border-radius:6px;overflow:hidden;margin-bottom:12px}.prog i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--gold2));transition:width .3s}
 .meta{font-size:14px;color:var(--mut)}
 #qNo{display:inline-block;background:var(--sky);color:var(--navy);font-weight:800;border-radius:999px;padding:2px 12px}
 .q{font-size:clamp(19px,3.4vw,23px);font-weight:800;margin:10px 0 16px;color:var(--navy)}
 .opts{display:grid;gap:10px}
-.opts button{text-align:start;font-weight:700;min-height:60px;font-size:18px;border-radius:16px;display:flex;gap:12px;align-items:center;background:#fffdf8}
+.opts button{text-align:start;font-weight:700;min-height:60px;font-size:18px;border-radius:16px;display:flex;gap:12px;align-items:center;background:#fff}
 .opts button .k{flex:none;width:36px;height:36px;border-radius:12px;display:grid;place-items:center;background:var(--navy);font-weight:800;color:var(--gold2)}
 .opts button.sel{border-color:var(--gold);background:#fff6dd;box-shadow:0 0 0 3px #e0a52633}.opts button.sel .k{background:var(--gold);color:var(--navy)}
 .nav{display:flex;gap:8px;justify-content:space-between;margin-top:16px;flex-wrap:wrap}
@@ -67,7 +67,7 @@ input[type=text]:focus{border-color:var(--gold)}
 .map button.a{background:var(--navy);border-color:var(--navy);color:#fff}.map button.cur{outline:3px solid var(--gold);outline-offset:1px}.map button.f{border-color:var(--gold);background:#fff1cc;color:var(--navy)}
 .score{font-family:Lalezar,Cairo,sans-serif;font-size:clamp(52px,12vw,80px);color:var(--navy);line-height:1;margin-top:6px}
 .grade{display:inline-block;font-size:22px;font-weight:800;border-radius:999px;padding:4px 18px;margin-top:8px}
-.rev{display:grid;gap:10px}.rev div{border:1px solid var(--line);border-inline-start:5px solid var(--bad);border-radius:14px;padding:10px 12px;font-size:15px;background:#fffdf8}
+.rev{display:grid;gap:10px}.rev div{border:1px solid var(--line);border-inline-start:5px solid var(--bad);border-radius:14px;padding:10px 12px;font-size:15px;background:#fff}
 .rev b{display:block;color:var(--navy)}.okc{color:var(--ok);font-weight:800}.ngc{color:var(--bad);font-weight:800}
 .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
 .modal{position:fixed;inset:0;background:#0d1b3dc0;display:none;align-items:center;justify-content:center;padding:16px;z-index:20}.modal.on{display:flex}
@@ -76,6 +76,18 @@ input[type=text]:focus{border-color:var(--gold)}
 .csig{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:12px;padding-top:10px;border-top:1px dashed #e0a52699}
 .csig img{width:52px;height:52px;border-radius:50%;object-fit:cover;border:3px solid var(--gold)}
 .csig .rq{font-family:"Aref Ruqaa",Cairo,serif;font-weight:700;font-size:28px;color:var(--navy);line-height:1.2}.csig .mp{font-size:13px;color:#b07f12;display:block}
+.ch{display:flex;align-items:center;gap:10px;font-size:19px;color:var(--navy);margin:0 0 4px}.ch span{width:38px;height:38px;border-radius:12px;background:var(--navy);display:grid;place-items:center;font-size:19px;box-shadow:inset 0 -3px 0 var(--gold)}
+#sSetup{counter-reset:st}.setup label.l{counter-increment:st}.setup label.l::before{content:counter(st);width:26px;height:26px;border-radius:50%;background:var(--gold);color:var(--navy);display:grid;place-items:center;font-size:14px}
+.gobar{position:sticky;bottom:0;z-index:5;background:#ffffffee;backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:18px;padding:10px;display:flex;flex-direction:column;gap:8px;box-shadow:0 -6px 20px #0d1b3d1a;margin-bottom:max(8px,env(safe-area-inset-bottom,0px))}
+.gobar .note{margin:0;font-size:14px;padding:6px 10px;line-height:1.5}.gobar .pri{width:100%;min-height:56px;font-size:19px}
+@media (min-width:620px){.gobar{flex-direction:row;align-items:center}.gobar .note{flex:1}.gobar .pri{width:auto;padding-inline:28px}}
+.ebar{position:sticky;top:60px;z-index:6;background:var(--bg);padding:6px 0 2px}
+.nav{display:grid!important;grid-template-columns:1fr 1.4fr;gap:10px}.nav button{min-height:54px;font-size:17px}
+.flag{width:100%;margin-top:10px;background:transparent;border-style:dashed;color:var(--mut);font-size:15px}.flag.on,.flag[aria-pressed=true]{border-color:var(--gold);color:var(--navy);background:#fff6dd}
+.rstats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px}
+.rstats div{background:#fff;border:1px solid var(--line);border-top:4px solid var(--c);border-radius:14px;padding:8px 4px;text-align:center;display:flex;flex-direction:column}
+.rstats span{font-size:18px}.rstats b{font-size:22px;color:var(--c);line-height:1.2;direction:ltr}.rstats small{font-size:13px;color:var(--mut);font-weight:700}
+#sRes .row button{flex:1 1 180px;min-height:52px}
 .hide{display:none!important}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
@@ -85,32 +97,34 @@ input[type=text]:focus{border-color:var(--gold)}
 
 <main class="wrap" id="sSetup">
  <section class="card hero"><img class="hpic" id="heroImg" src="img/class.jpg" alt="مستر محمد عادل بيشرح للطلبة"><div><h1 id="heroT">جاهز للامتحان؟</h1><p id="heroP">اختار صفك والوحدة وعدد الأسئلة، وابدأ. التصحيح بيطلع فورًا ومعاه مراجعة الأسئلة اللي غلطت فيها.</p></div></section>
- <section class="card">
+ <section class="card setup"><h2 class="ch"><span>👤</span>بياناتك</h2>
   <label class="l" for="nm">اسمك</label><input type="text" id="nm" placeholder="اكتب اسمك هنا" autocomplete="name">
   <label class="l">الصف</label><div class="chips" id="cG"></div>
   <label class="l">الترم</label><div class="chips" id="cT"></div>
+ </section>
+ <section class="card setup"><h2 class="ch"><span>📝</span>اختار امتحانك</h2>
   <label class="l">الوحدة</label><div class="chips" id="cU"></div>
   <div id="lsWrap" class="hide"><label class="l">الدرس</label><div class="chips" id="cL"></div></div>
   <div id="mdWrap"><label class="l">النموذج</label><div class="chips" id="cMd"></div></div>
   <div id="nmWrap"><label class="l">عدد الأسئلة</label><div class="chips" id="cN"></div>
   <label class="l">الوقت</label><div class="chips" id="cM"></div></div>
-  <p class="note" id="avail" style="margin-top:14px"></p>
-  <div class="row"><button class="pri" id="bGo">ابدأ الامتحان</button></div>
  </section>
+ <div class="gobar"><p class="note" id="avail"></p><button class="pri" id="bGo">ابدأ الامتحان</button></div>
 </main>
 
 <main class="wrap hide" id="sExam">
- <div class="bar"><span class="meta" id="eInfo"></span><span class="timer" id="tm"></span></div>
- <div class="prog"><i id="pg"></i></div>
+ <div class="ebar"><div class="bar"><span class="meta" id="eInfo"></span><span class="timer" id="tm"></span></div>
+ <div class="prog"><i id="pg"></i></div></div>
  <section class="card"><div class="meta" id="qNo"></div><p class="q" id="qT"></p><div class="opts" id="qO"></div>
-  <div class="nav"><button id="bPrev">السابق</button><button id="bFlag">علّم للمراجعة</button><button class="pri" id="bNext">التالي</button></div></section>
- <section class="card"><b>خريطة الأسئلة</b> <span class="meta">(الكحلي = اتجاوب، الذهبي = متعلّم للمراجعة)</span><div class="map" id="map"></div>
+  <div class="nav"><button id="bPrev">→ السابق</button><button class="pri" id="bNext">التالي ←</button></div><button class="flag" id="bFlag">🚩 علّم للمراجعة</button></section>
+ <section class="card"><h2 class="ch"><span>🗺️</span>خريطة الأسئلة</h2><span class="meta">(الكحلي = اتجاوب، الذهبي = متعلّم للمراجعة)</span><div class="map" id="map"></div>
   <div class="row"><button class="org" id="bSub">سلّم الامتحان</button></div></section>
 </main>
 
 <main class="wrap hide" id="sRes">
  <section class="card cert" id="cert"></section>
- <section class="card"><h2 style="font-size:20px;margin-bottom:10px">راجع الأسئلة اللي غلطت فيها</h2><div class="rev" id="rev"></div></section>
+ <div class="rstats" id="rStats"></div>
+ <section class="card"><h2 class="ch"><span>🔎</span>راجع الأسئلة اللي غلطت فيها</h2><div class="rev" id="rev"></div></section>
  <section class="card"><div class="row" style="margin-top:0"><button class="pri" id="bCopy">انسخ النتيجة لإرسالها للمدرس</button><button id="bRetry">أعد نفس الامتحان</button><button id="bNew">امتحان جديد</button></div><p class="meta" id="copyMsg"></p></section>
 </main>
 
@@ -154,8 +168,8 @@ function render(){const it=EX.items[EX.i],n=EX.items.length;$('#qNo').textConten
  $('#qT').textContent=it.q;const K=['أ','ب','ج','د'];
  $('#qO').innerHTML=it.opts.map((o,j)=>`<button data-j="${j}" class="${EX.ans[EX.i]===j?'sel':''}"><span class="k">${K[j]}</span><span>${esc(o.text)}</span></button>`).join('');
  $('#qO').querySelectorAll('button').forEach(b=>b.onclick=()=>{EX.ans[EX.i]=+b.dataset.j;const i0=EX.i;render();if(i0<n-1)setTimeout(()=>{if(EX&&EX.i===i0&&EX.i<EX.items.length-1){EX.i++;render()}},250)});
- $('#bPrev').disabled=EX.i===0;$('#bNext').textContent=EX.i===n-1?'آخر سؤال':'التالي';$('#bNext').disabled=EX.i===n-1;
- $('#bFlag').textContent=EX.flag[EX.i]?'شيل العلامة':'علّم للمراجعة';
+ $('#bPrev').disabled=EX.i===0;$('#bNext').textContent=EX.i===n-1?'آخر سؤال':'التالي ←';$('#bNext').disabled=EX.i===n-1;
+ $('#bFlag').textContent=EX.flag[EX.i]?'🚩 شيل العلامة':'🚩 علّم للمراجعة';$('#bFlag').setAttribute('aria-pressed',EX.flag[EX.i]?'true':'false');
  $('#pg').style.width=(Object.keys(EX.ans).length/n*100)+'%';
  $('#map').innerHTML=EX.items.map((_,k)=>`<button data-k="${k}" class="${k in EX.ans?'a':''} ${EX.flag[k]?'f':''} ${k===EX.i?'cur':''}" aria-label="السؤال ${k+1}">${k+1}</button>`).join('');
  $('#map').querySelectorAll('button').forEach(b=>b.onclick=()=>{EX.i=+b.dataset.k;render()});}
@@ -164,7 +178,8 @@ function finish(){clearInterval(timer);$('#mSub').classList.remove('on');const n
  const pct=Math.round(ok/n*100),sec=Math.round((Date.now()-EX.t0)/1000);
  const gr=pct>=90?['ممتاز','#178a4c']:pct>=75?['جيد جدًا','#1f66e0']:pct>=65?['جيد','#6a4fc9']:pct>=50?['مقبول','#f08a24']:['محتاج مراجعة','#c4342b'];
  const d=new Date().toLocaleDateString('ar-EG',{year:'numeric',month:'long',day:'numeric'});
- EX.res={ok,n,pct,gr:gr[0],sec,d};
+ EX.res={ok,n,pct,gr:gr[0],sec,d};const _un=wrong.filter(w=>w.j==null).length;
+ $('#rStats').innerHTML=[['✅',ok,'صح','#178a4c'],['❌',wrong.length-_un,'غلط','#c4342b'],['⏸️',_un,'متجاوبش','#8a94a8'],['⏱️',`${sec/60|0}:${String(sec%60).padStart(2,'0')}`,'الوقت','#0d1b3d']].map(([i,v,t,c])=>`<div style="--c:${c}"><span>${i}</span><b>${v}</b><small>${t}</small></div>`).join('');
  $('#cert').innerHTML=`<div class="meta">${EX.cfg.n===10&&CLASS?'نتيجة امتحان الحصة':'نتيجة امتحان العلوم'} · ${esc(GN[EX.cfg.g])} · ${esc(TN[EX.cfg.t])}</div><h2 style="font-size:24px;margin:6px 0">${esc(EX.name)}</h2>
   <div class="score">${ok} / ${n}</div><div class="grade" style="background:${gr[1]}1a;color:${gr[1]}">${gr[0]} · ${pct}%</div>
   <p class="meta">${esc(EX.cfg.u==='all'?'كل الوحدات':EX.cfg.u)}${CLASS&&EX.cfg.ls!=='all'?' · '+esc(EX.cfg.ls):''}${EX.cfg.md!=='all'?' · نموذج '+esc(EX.cfg.md):''} · الوقت: ${sec/60|0} دقيقة و${sec%60} ثانية · ${d}</p><div class="csig"><img src="teacher.jpg" alt=""><div><span class="rq">محمد عادل</span><span class="mp">MASTER PHAGE</span></div></div>`;
