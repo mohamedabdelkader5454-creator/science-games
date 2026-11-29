@@ -55,17 +55,18 @@ section.sec{margin-top:34px;scroll-margin-top:70px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:10px 22px;border-radius:14px;background:var(--gold);color:var(--navy);font-weight:800;font-size:18px;text-decoration:none;box-shadow:0 4px 0 #b07f12;margin-top:12px}
 .btn:active{transform:translateY(2px);box-shadow:0 2px 0 #b07f12}.btn.ghost{background:var(--navy);color:#fff;box-shadow:0 4px 0 #000a}
 .btns{display:flex;flex-wrap:wrap;gap:10px}
-.filters{display:grid;grid-template-columns:repeat(4,auto);justify-content:start;gap:8px;margin-bottom:12px}@media (max-width:420px){.filters{grid-template-columns:repeat(4,1fr)}.filters button{padding:6px 4px;font-size:15px}}
-.filters button{font:inherit;font-weight:800;font-size:16px;min-height:48px;padding:6px 16px;border-radius:999px;border:2px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
-.filters button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
-.filters button small{color:inherit;opacity:.7;font-size:13px}
+.filters{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:8px;margin-bottom:12px}@media (max-width:420px){.filters{grid-template-columns:repeat(3,1fr)}.filters a{padding:6px 4px;font-size:15px}}
+.filters a{text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:4px;font:inherit;font-weight:800;font-size:16px;min-height:48px;padding:6px 16px;border-radius:999px;border:2px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
+.filters a:hover{border-color:var(--gold)}
+.filters a small{color:inherit;opacity:.7;font-size:13px}
 .grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr))}
 .gcard{display:flex;flex-direction:column;overflow:hidden;background:var(--card);border-radius:18px;text-decoration:none;box-shadow:0 6px 18px #0d1b3d14;border:2px solid transparent;transition:transform .15s,border-color .15s}
 .gcard:hover{border-color:var(--gold);transform:translateY(-3px)}.gcard:active{transform:scale(.98)}
 .gcard img{display:block;width:100%;aspect-ratio:1200/630;object-fit:cover;background:#dde3ee}
 .gcard>span{padding:10px 14px 14px;display:flex;flex-direction:column;gap:2px}.gcard b{font-size:18px}.gcard small{color:var(--mut);font-size:15px;line-height:1.45}
 .gcard em{font-style:normal;align-self:flex-start;margin-top:6px;background:#e0a52622;color:#7a5600;border-radius:999px;padding:2px 12px;font-size:13px;font-weight:800}
-.gcard[hidden]{display:none}
+.gsub{margin-top:18px;scroll-margin-top:70px}.gh{display:flex;align-items:center;gap:10px;background:var(--navy);color:#fff;border-radius:16px;padding:10px 14px;margin-bottom:12px;border-inline-start:6px solid var(--gold)}
+.gh .gn{width:40px;height:40px;border-radius:12px;background:var(--gold);color:var(--navy);display:grid;place-items:center;font-weight:800;font-size:20px;flex:none}.gh h3{margin:0;font-size:19px;flex:1}.gh small{color:var(--gold2);font-weight:700;font-size:14px;white-space:nowrap}
 .soonbox{text-align:center;padding:26px 18px}.soonbox i{font-style:normal;font-size:50px}.soonbox h3{margin:6px 0}.soonbox p{color:var(--mut);margin:0}
 .badge{display:inline-block;background:var(--gold);color:var(--navy);border-radius:999px;padding:2px 12px;font-size:13px;font-weight:800}
 footer{background:var(--navy);color:#cfd8ee;text-align:center;padding:24px 16px max(24px,env(safe-area-inset-bottom,0px));margin-top:40px}
@@ -96,42 +97,37 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offse
 <div class="btns"><a class="btn" href="quiz.html">ابدأ امتحان الحصة ←</a></div></div>
 <div class="gstat"><div><b>10</b>أسئلة</div><div><b>10</b>دقايق</div><div><b>فوري</b>التصحيح</div></div></div></section>
 <section class="sec" id="games"><div class="sh"><h2>🎮 الألعاب</h2><span class="bar"></span></div>
-<div class="filters" role="group" aria-label="فلترة الألعاب حسب الصف"><button class="on" data-f="0">الكل <small>27</small></button><button data-f="1">أولى <small>14</small></button><button data-f="2">تانية <small>9</small></button><button data-f="3">تالتة <small>4</small></button></div>
-<div class="grid" id="grid">
-<a class="gcard" data-g="1" href="elements.html"><img src="covers/elements.jpg" alt="" loading="lazy"><span><b>⚛️ مغامرة العناصر</b><small>وصّل الذرات للاستقرار، ورجّع كل عنصر لمكانه في الجدول الدوري.</small><em>أولى إعدادي</em></span></a>
-<a class="gcard" data-g="1" href="cell.html"><img src="covers/cell.jpg" alt="" loading="lazy"><span><b>🔬 رحلة جوه الخلية</b><small>ادخل الخلية الحيوانية والنباتية والأميبا وقابل العضيات.</small><em>أولى إعدادي</em></span></a>
-<a class="gcard" data-g="1" href="nucleus.html"><img src="covers/nucleus.jpg" alt="" loading="lazy"><span><b>⚛️ غوّاص النواة</b><small>اغطس في بحر الجسيمات وابنِ ذرات الهيدروجين والصوديوم والكلور.</small><em>أولى إعدادي</em></span></a>
-<a class="gcard" data-g="1" href="vault.html"><img src="covers/vault.jpg" alt="" loading="lazy"><span><b>🗄️ خزنة العناصر</b><small>افتح صناديق الجدول الدوري دورة بعد دورة بالأسئلة.</small><em>أولى إعدادي</em></span></a>
-<a class="gcard" data-g="1" href="sorting.html"><img src="covers/sorting.jpg" alt="" loading="lazy"><span><b>🏭 مصنع الفرز</b><small>افرز المواد على السير: متجانس، غير متجانس، عنصر، مركب.</small><em>أولى إعدادي</em></span></a>
-<a class="gcard" data-g="1" href="bonds.html"><img src="covers/bonds.jpg" alt="" loading="lazy"><span><b>🔗 ماكينة الروابط</b><small>كوّن مركبات بروابط أيونية وتساهمية في ماكينة الذرات.</small><em>أولى إعدادي</em></span></a>
-<a class="gcard" data-g="1" href="static.html"><img src="covers/static.jpg" alt="" loading="lazy"><span><b>⚡ ورشة الكهرباء الساكنة</b><small>اصطد الأجسام المشحونة وافرزها وافتح أجهزة الورشة.</small><em>أولى إعدادي</em></span></a>
-<a class="gcard" data-g="1" href="magnet.html"><img src="covers/magnet.jpg" alt="" loading="lazy"><span><b>🧲 خزنة المغناطيس</b><small>افتح 12 صندوقًا بتجارب مغناطيسية ونظّف برادة الحديد.</small><em>أولى إعدادي</em></span></a>
-<a class="gcard" data-g="1" href="space.html"><img src="covers/space.jpg" alt="" loading="lazy"><span><b>🚀 رحلة الفضاء</b><small>طِر من الأرض إلى القمر واحسب الوزن والكتلة.</small><em>أولى إعدادي</em></span></a>
-<a class="gcard" data-g="1" href="cellfactory.html"><img src="covers/cellfactory.jpg" alt="" loading="lazy"><span><b>🧫 مصنع الخلية</b><small>ركّب عضيات الخلية النباتية والحيوانية والبكتيرية.</small><em>أولى إعدادي</em></span></a>
-<a class="gcard" data-g="1" href="organism.html"><img src="covers/organism.jpg" alt="" loading="lazy"><span><b>🌱 رحلة الكائن</b><small>5 محطات: تغذية وتنفس ونقل وإخراج وحركة.</small><em>أولى إعدادي</em></span></a>
-<a class="gcard" data-g="1" href="microbes.html"><img src="covers/microbes.jpg" alt="" loading="lazy"><span><b>🦠 معمل الميكروبات</b><small>افتح 15 صندوقًا: نافع أم ضار؟ وأين يُستخدم؟</small><em>أولى إعدادي</em></span></a>
-<a class="gcard" data-g="1" href="solar.html"><img src="covers/solar.jpg" alt="" loading="lazy"><span><b>🪐 رحلة النظام الشمسي</b><small>سافر من الشمس إلى نبتون وجرّب الليل والنهار والفصول.</small><em>أولى إعدادي</em></span></a>
-<a class="gcard" data-g="1" href="moon.html"><img src="covers/moon.jpg" alt="" loading="lazy"><span><b>🌙 مدار القمر</b><small>رتّب أطوار القمر الثمانية واكتشف الظل والخسوف.</small><em>أولى إعدادي</em></span></a>
-<a class="gcard" data-g="2" href="nutrition.html"><img src="covers/nutrition.jpg" alt="" loading="lazy"><span><b>🧪 معمل التغذية: محقق الغذاء</b><small>اكشف عن الجلوكوز والنشا والبروتين والدهون بالكواشف.</small><em>تانية إعدادي</em></span></a>
-<a class="gcard" data-g="2" href="changes.html"><img src="covers/changes.jpg" alt="" loading="lazy"><span><b>🕵️ محقق التغيرات</b><small>14 قضية: تغير فيزيائي ولا كيميائي؟</small><em>تانية إعدادي</em></span></a>
-<a class="gcard" data-g="2" href="metals.html"><img src="covers/metals.jpg" alt="" loading="lazy"><span><b>🧭 رحلة استكشاف الفلزات</b><small>افحص 7 فلزات واختار الفلز المناسب لكل استخدام.</small><em>تانية إعدادي</em></span></a>
-<a class="gcard" data-g="2" href="plates.html"><img src="covers/plates.jpg" alt="" loading="lazy"><span><b>🌍 إنقاذ المدينة: مغامرة الصفائح</b><small>حرّك الصفائح التكتونية وأنقذ 3 مدن من الزلازل.</small><em>تانية إعدادي</em></span></a>
-<a class="gcard" data-g="2" href="fossils.html"><img src="covers/fossils.jpg" alt="" loading="lazy"><span><b>🦴 حفّار الحفريات</b><small>احفر في 4 طبقات واكتشف 8 حفريات.</small><em>تانية إعدادي</em></span></a>
-<a class="gcard" data-g="2" href="minerals.html"><img src="covers/minerals.jpg" alt="" loading="lazy"><span><b>💎 بعثة المعادن والتربة</b><small>بعثة جيولوجية تحت الأرض: المعادن وخواصها ونشأتها، والتبلّر، والتربة، والموارد غير المتجددة.</small><em>تانية إعدادي</em></span></a>
-<a class="gcard" data-g="2" href="mini.html"><img src="covers/mini.jpg" alt="" loading="lazy"><span><b>🔬 المحقق المصغّر</b><small>اتصغّر وانزل جوه التجربة: نفس الجزيئات ولا جزيئات جديدة؟ وامسك المتهم الغامض.</small><em>تانية إعدادي</em></span></a>
-<a class="gcard" data-g="2" href="lavoisier.html"><img src="covers/lavoisier.jpg" alt="" loading="lazy"><span><b>⚖️ ميزان لافوازييه</b><small>افتح أبواب ماكينة الوزن بمعادلات موزونة ورموز حالة صح.</small><em>تانية إعدادي</em></span></a>
-<a class="gcard" data-g="2" href="factory.html"><img src="covers/factory.jpg" alt="" loading="lazy"><span><b>🏭 مفتش المصنع المغشوش</b><small>اكشف الغش في مصنع الأغذية بكاشف بندكت واليود وبيوريت وسودان 4.</small><em>تانية إعدادي</em></span></a>
-<a class="gcard" data-g="3" href="equations.html"><img src="covers/equations.jpg" alt="" loading="lazy"><span><b>⚗️ معمل موازنة المعادلات</b><small>وازن المعادلات وصنّف التفاعلات وابني المعادلة.</small><em>تالتة إعدادي</em></span></a>
-<a class="gcard" data-g="3" href="electricity.html"><img src="covers/electricity.jpg" alt="" loading="lazy"><span><b>⚡ ورشة الكهرباء</b><small>جمّع الدوائر الكهربية بإيدك وشوف قانون أوم بيشتغل قدامك.</small><em>تالتة إعدادي</em></span></a>
-<a class="gcard" data-g="3" href="chemlab.html"><img src="covers/chemlab.jpg" alt="" loading="lazy"><span><b>🧫 معمل الكيمياء الافتراضي</b><small>جرّب أنواع التفاعلات الكيميائية في معمل افتراضي آمن.</small><em>تالتة إعدادي</em></span></a>
-<a class="gcard" data-g="3" href="genetics.html"><img src="covers/genetics.jpg" alt="" loading="lazy"><span><b>🌱 مزرعة الوراثة</b><small>مربع بانيت وتجارب مندل على البازلاء والأرانب والأبقار.</small><em>تالتة إعدادي</em></span></a>
-</div></section>
+<nav class="filters" aria-label="ألعاب كل صف"><a href="#games-1">أولى <small>14</small></a><a href="#games-2">تانية <small>9</small></a><a href="#games-3">تالتة <small>4</small></a></nav>
+<div class="gsub" id="games-1"><div class="gh"><span class="gn">1</span><h3>ألعاب الصف الأول الإعدادي</h3><small>14 لعبة</small></div><div class="grid"><a class="gcard" href="elements.html"><img src="covers/elements.jpg" alt="" loading="lazy"><span><b>⚛️ مغامرة العناصر</b><small>وصّل الذرات للاستقرار، ورجّع كل عنصر لمكانه في الجدول الدوري.</small></span></a>
+<a class="gcard" href="cell.html"><img src="covers/cell.jpg" alt="" loading="lazy"><span><b>🔬 رحلة جوه الخلية</b><small>ادخل الخلية الحيوانية والنباتية والأميبا وقابل العضيات.</small></span></a>
+<a class="gcard" href="nucleus.html"><img src="covers/nucleus.jpg" alt="" loading="lazy"><span><b>⚛️ غوّاص النواة</b><small>اغطس في بحر الجسيمات وابنِ ذرات الهيدروجين والصوديوم والكلور.</small></span></a>
+<a class="gcard" href="vault.html"><img src="covers/vault.jpg" alt="" loading="lazy"><span><b>🗄️ خزنة العناصر</b><small>افتح صناديق الجدول الدوري دورة بعد دورة بالأسئلة.</small></span></a>
+<a class="gcard" href="sorting.html"><img src="covers/sorting.jpg" alt="" loading="lazy"><span><b>🏭 مصنع الفرز</b><small>افرز المواد على السير: متجانس، غير متجانس، عنصر، مركب.</small></span></a>
+<a class="gcard" href="bonds.html"><img src="covers/bonds.jpg" alt="" loading="lazy"><span><b>🔗 ماكينة الروابط</b><small>كوّن مركبات بروابط أيونية وتساهمية في ماكينة الذرات.</small></span></a>
+<a class="gcard" href="static.html"><img src="covers/static.jpg" alt="" loading="lazy"><span><b>⚡ ورشة الكهرباء الساكنة</b><small>اصطد الأجسام المشحونة وافرزها وافتح أجهزة الورشة.</small></span></a>
+<a class="gcard" href="magnet.html"><img src="covers/magnet.jpg" alt="" loading="lazy"><span><b>🧲 خزنة المغناطيس</b><small>افتح 12 صندوقًا بتجارب مغناطيسية ونظّف برادة الحديد.</small></span></a>
+<a class="gcard" href="space.html"><img src="covers/space.jpg" alt="" loading="lazy"><span><b>🚀 رحلة الفضاء</b><small>طِر من الأرض إلى القمر واحسب الوزن والكتلة.</small></span></a>
+<a class="gcard" href="cellfactory.html"><img src="covers/cellfactory.jpg" alt="" loading="lazy"><span><b>🧫 مصنع الخلية</b><small>ركّب عضيات الخلية النباتية والحيوانية والبكتيرية.</small></span></a>
+<a class="gcard" href="organism.html"><img src="covers/organism.jpg" alt="" loading="lazy"><span><b>🌱 رحلة الكائن</b><small>5 محطات: تغذية وتنفس ونقل وإخراج وحركة.</small></span></a>
+<a class="gcard" href="microbes.html"><img src="covers/microbes.jpg" alt="" loading="lazy"><span><b>🦠 معمل الميكروبات</b><small>افتح 15 صندوقًا: نافع أم ضار؟ وأين يُستخدم؟</small></span></a>
+<a class="gcard" href="solar.html"><img src="covers/solar.jpg" alt="" loading="lazy"><span><b>🪐 رحلة النظام الشمسي</b><small>سافر من الشمس إلى نبتون وجرّب الليل والنهار والفصول.</small></span></a>
+<a class="gcard" href="moon.html"><img src="covers/moon.jpg" alt="" loading="lazy"><span><b>🌙 مدار القمر</b><small>رتّب أطوار القمر الثمانية واكتشف الظل والخسوف.</small></span></a></div></div>
+<div class="gsub" id="games-2"><div class="gh"><span class="gn">2</span><h3>ألعاب الصف الثاني الإعدادي</h3><small>9 لعبة</small></div><div class="grid"><a class="gcard" href="nutrition.html"><img src="covers/nutrition.jpg" alt="" loading="lazy"><span><b>🧪 معمل التغذية: محقق الغذاء</b><small>اكشف عن الجلوكوز والنشا والبروتين والدهون بالكواشف.</small></span></a>
+<a class="gcard" href="changes.html"><img src="covers/changes.jpg" alt="" loading="lazy"><span><b>🕵️ محقق التغيرات</b><small>14 قضية: تغير فيزيائي ولا كيميائي؟</small></span></a>
+<a class="gcard" href="metals.html"><img src="covers/metals.jpg" alt="" loading="lazy"><span><b>🧭 رحلة استكشاف الفلزات</b><small>افحص 7 فلزات واختار الفلز المناسب لكل استخدام.</small></span></a>
+<a class="gcard" href="plates.html"><img src="covers/plates.jpg" alt="" loading="lazy"><span><b>🌍 إنقاذ المدينة: مغامرة الصفائح</b><small>حرّك الصفائح التكتونية وأنقذ 3 مدن من الزلازل.</small></span></a>
+<a class="gcard" href="fossils.html"><img src="covers/fossils.jpg" alt="" loading="lazy"><span><b>🦴 حفّار الحفريات</b><small>احفر في 4 طبقات واكتشف 8 حفريات.</small></span></a>
+<a class="gcard" href="minerals.html"><img src="covers/minerals.jpg" alt="" loading="lazy"><span><b>💎 بعثة المعادن والتربة</b><small>بعثة جيولوجية تحت الأرض: المعادن وخواصها ونشأتها، والتبلّر، والتربة، والموارد غير المتجددة.</small></span></a>
+<a class="gcard" href="mini.html"><img src="covers/mini.jpg" alt="" loading="lazy"><span><b>🔬 المحقق المصغّر</b><small>اتصغّر وانزل جوه التجربة: نفس الجزيئات ولا جزيئات جديدة؟ وامسك المتهم الغامض.</small></span></a>
+<a class="gcard" href="lavoisier.html"><img src="covers/lavoisier.jpg" alt="" loading="lazy"><span><b>⚖️ ميزان لافوازييه</b><small>افتح أبواب ماكينة الوزن بمعادلات موزونة ورموز حالة صح.</small></span></a>
+<a class="gcard" href="factory.html"><img src="covers/factory.jpg" alt="" loading="lazy"><span><b>🏭 مفتش المصنع المغشوش</b><small>اكشف الغش في مصنع الأغذية بكاشف بندكت واليود وبيوريت وسودان 4.</small></span></a></div></div>
+<div class="gsub" id="games-3"><div class="gh"><span class="gn">3</span><h3>ألعاب الصف الثالث الإعدادي</h3><small>4 لعبة</small></div><div class="grid"><a class="gcard" href="equations.html"><img src="covers/equations.jpg" alt="" loading="lazy"><span><b>⚗️ معمل موازنة المعادلات</b><small>وازن المعادلات وصنّف التفاعلات وابني المعادلة.</small></span></a>
+<a class="gcard" href="electricity.html"><img src="covers/electricity.jpg" alt="" loading="lazy"><span><b>⚡ ورشة الكهرباء</b><small>جمّع الدوائر الكهربية بإيدك وشوف قانون أوم بيشتغل قدامك.</small></span></a>
+<a class="gcard" href="chemlab.html"><img src="covers/chemlab.jpg" alt="" loading="lazy"><span><b>🧫 معمل الكيمياء الافتراضي</b><small>جرّب أنواع التفاعلات الكيميائية في معمل افتراضي آمن.</small></span></a>
+<a class="gcard" href="genetics.html"><img src="covers/genetics.jpg" alt="" loading="lazy"><span><b>🌱 مزرعة الوراثة</b><small>مربع بانيت وتجارب مندل على البازلاء والأرانب والأبقار.</small></span></a></div></div>
+</section>
 <section class="sec" id="notes"><div class="sh"><h2>📚 المذكرات</h2><span class="bar"></span></div>
 <div class="panel soonbox"><i>📚</i><h3>المذكرات <span class="badge">قريبًا</span></h3><p>مذكرات وملازم العلوم لكل الصفوف هتنزل هنا قريب.</p></div></section>
 </main>
 <footer><img src="teacher.jpg" alt=""><b>محمد عادل</b><i>MASTER PHAGE</i><div style="font-size:14px;margin-top:6px">علوم المرحلة الإعدادية · كل حاجة بتشتغل على الموبايل والكمبيوتر</div></footer>
-<script>
-document.querySelectorAll('.filters button').forEach(b=>b.onclick=()=>{const f=b.dataset.f;document.querySelectorAll('.filters button').forEach(x=>x.classList.toggle('on',x===b));
- document.querySelectorAll('.gcard').forEach(c=>c.hidden=f!=='0'&&c.dataset.g!==f)});
-</script>
 </body></html>
