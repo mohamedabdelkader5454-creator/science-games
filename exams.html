@@ -65,21 +65,23 @@ input[type=text]{width:100%;min-height:48px;border:2px solid var(--line);border-
 .cert{border:3px double var(--blue);border-radius:18px;padding:18px;text-align:center;background:linear-gradient(180deg,#fff,#f4f9ff)}
 .hide{display:none!important}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.top .home{text-decoration:none;font-size:22px;min-width:44px;min-height:44px;display:inline-grid;place-items:center;border-radius:12px;background:#fff;border:1px solid var(--line);margin-inline-end:6px}
 </style>
 </head>
 <body>
-<header class="top"><b>الامتحانات الإلكترونية · علوم إعدادي</b><span class="brand">محمد عادل <i>| MASTER PHAGE</i></span></header>
+<header class="top"><a class="home" href="index.html" aria-label="الصفحة الرئيسية">🏠</a><b id="pgTitle">الامتحانات الإلكترونية · علوم إعدادي</b><span class="brand">محمد عادل <i>| MASTER PHAGE</i></span></header>
 
 <main class="wrap" id="sSetup">
- <section class="card hero"><h1>جاهز للامتحان؟</h1><p>اختار صفك والوحدة وعدد الأسئلة، وابدأ. التصحيح بيطلع فورًا ومعاه مراجعة الأسئلة اللي غلطت فيها.</p></section>
+ <section class="card hero"><h1 id="heroT">جاهز للامتحان؟</h1><p id="heroP">اختار صفك والوحدة وعدد الأسئلة، وابدأ. التصحيح بيطلع فورًا ومعاه مراجعة الأسئلة اللي غلطت فيها.</p></section>
  <section class="card">
   <label class="l" for="nm">اسمك</label><input type="text" id="nm" placeholder="اكتب اسمك هنا" autocomplete="name">
   <label class="l">الصف</label><div class="chips" id="cG"></div>
   <label class="l">الترم</label><div class="chips" id="cT"></div>
   <label class="l">الوحدة</label><div class="chips" id="cU"></div>
+  <div id="lsWrap" class="hide"><label class="l">الدرس</label><div class="chips" id="cL"></div></div>
   <div id="mdWrap"><label class="l">النموذج</label><div class="chips" id="cMd"></div></div>
-  <label class="l">عدد الأسئلة</label><div class="chips" id="cN"></div>
-  <label class="l">الوقت</label><div class="chips" id="cM"></div>
+  <div id="nmWrap"><label class="l">عدد الأسئلة</label><div class="chips" id="cN"></div>
+  <label class="l">الوقت</label><div class="chips" id="cM"></div></div>
   <p class="note" id="avail" style="margin-top:14px"></p>
   <div class="row"><button class="pri" id="bGo">ابدأ الامتحان</button></div>
  </section>
@@ -109,23 +111,31 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const shuffle=a=>{const r=a.slice();for(let i=r.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[r[i],r[j]]=[r[j],r[i]]}return r};
 const GN={1:'الأول الإعدادي',2:'الثاني الإعدادي',3:'الثالث الإعدادي'},TN={1:'الترم الأول',2:'الترم الثاني'};
-const C={g:3,t:1,u:'all',md:'all',n:20,m:20};let EX=null,timer=0;
+const C={g:3,t:1,u:'all',md:'all',n:20,m:20,ls:'all'};
+const CLASS=/quiz(\.html)?$/.test(location.pathname)||location.hash==='#class';
+const LA={'التركيب الذري للمادة':'تركيب الذرة','الجدول الدوري لتصنيف العناصر':'الجدول الدوري','الجدول الدوري وتصنيف العناصر':'الجدول الدوري','المادة وخواصها':'المادة وخصائصها','الخسوف والكسوف':'خسوف القمر'};
+function lessonOf(q){if(q.g!==1||!q.l)return null;const b=q.l.replace(/\s*\([^)]*\)\s*$/,'');return LA[b]||b}
+function lessons(){if(C.u==='all')return[];return[...new Set(Q.filter(q=>q.g===C.g&&q.t===C.t&&q.u===C.u).map(lessonOf).filter(Boolean))]}
+if(CLASS){C.g=1;C.n=10;C.m=10;document.title='امتحان الحصة · منصة محمد عادل';$('#pgTitle').textContent='امتحان الحصة · علوم إعدادي';$('#heroT').textContent='امتحان الحصة ⏱️';
+ $('#heroP').textContent='اختار صفك والوحدة والدرس، وجاوب 10 أسئلة في 10 دقايق. النتيجة بتطلع فورًا، ابعتها لمستر محمد.';$('#nmWrap').classList.add('hide');$('#bGo').textContent='ابدأ امتحان الحصة'}let EX=null,timer=0;
 function units(){return [...new Set(Q.filter(q=>q.g===C.g&&q.t===C.t).map(q=>q.u))]}
-function pool(){return Q.filter(q=>q.g===C.g&&q.t===C.t&&(C.u==='all'||q.u===C.u)&&(C.md==='all'||String(q.md)===String(C.md)))}
+function pool(){return Q.filter(q=>q.g===C.g&&q.t===C.t&&(C.u==='all'||q.u===C.u)&&(C.md==='all'||String(q.md)===String(C.md))&&(!CLASS||C.ls==='all'||lessonOf(q)===C.ls))}
 function models(){return C.u==='all'?[]:[...new Set(Q.filter(q=>q.g===C.g&&q.t===C.t&&q.u===C.u&&q.md).map(q=>q.md))]}
 function chips(id,items,key){$(id).innerHTML=items.map(([v,t,dis])=>`<button data-v="${esc(v)}" class="${String(C[key])===String(v)?'on':''}" ${dis?'disabled':''}>${esc(t)}</button>`).join('');
- $(id).querySelectorAll('button').forEach(b=>b.onclick=()=>{const v=b.dataset.v;C[key]=isNaN(+v)||v===''?v:+v;if(key==='u')C.md='all';if(key==='g'||key==='t'){C.u='all';C.md='all';if(key==='g'&&!Q.some(q=>q.g===C.g&&q.t===C.t))C.t=1}setup()})}
-function setup(){chips('#cG',[[1,'أولى'],[2,'تانية'],[3,'تالتة']],'g');
+ $(id).querySelectorAll('button').forEach(b=>b.onclick=()=>{const v=b.dataset.v;C[key]=isNaN(+v)||v===''?v:+v;if(key==='u'){C.md='all';C.ls='all'}if(key==='g'||key==='t'){C.u=CLASS?units0(C.g,C.t):'all';C.md='all';C.ls='all';if(key==='g'&&!Q.some(q=>q.g===C.g&&q.t===C.t))C.t=1}setup()})}
+function units0(g,t){return [...new Set(Q.filter(q=>q.g===g&&q.t===t).map(q=>q.u))][0]||'all'}
+function setup(){if(CLASS&&!units().includes(C.u))C.u=units0(C.g,C.t);chips('#cG',[[1,'أولى'],[2,'تانية'],[3,'تالتة']],'g');
  chips('#cT',[[1,'الترم الأول',!Q.some(q=>q.g===C.g&&q.t===1)],[2,'الترم الثاني',!Q.some(q=>q.g===C.g&&q.t===2)]],'t');
- chips('#cU',[['all','كل الوحدات'],...units().map(u=>[u,u.replace(/^الوحدة /,'')])],'u');
- const ms=models();$('#mdWrap').classList.toggle('hide',!ms.length);if(ms.length)chips('#cMd',[['all','كل النماذج'],...ms.map(m=>[m,'نموذج '+m])],'md');
- const n=pool().length;chips('#cN',[...[10,20,30].filter(x=>x<n).map(x=>[x,x+' سؤال']),['all','كل الأسئلة ('+n+')']],'n');if(C.n!=='all'&&C.n>=n)C.n='all';
+ chips('#cU',[...(CLASS?[]:[['all','كل الوحدات']]),...units().map(u=>[u,u.replace(/^الوحدة /,'')])],'u');
+ const ls=CLASS?lessons():[];$('#lsWrap').classList.toggle('hide',!ls.length);if(ls.length)chips('#cL',[['all','كل دروس الوحدة'],...ls.map(l=>[l,l])],'ls');
+ const ms=CLASS?[]:models();$('#mdWrap').classList.toggle('hide',!ms.length);if(ms.length)chips('#cMd',[['all','كل النماذج'],...ms.map(m=>[m,'نموذج '+m])],'md');
+ const n=pool().length;if(CLASS){C.n=Math.min(10,n);C.m=10}chips('#cN',[...[10,20,30].filter(x=>x<n).map(x=>[x,x+' سؤال']),['all','كل الأسئلة ('+n+')']],'n');if(!CLASS&&C.n!=='all'&&C.n>=n)C.n='all';
  chips('#cM',[[0,'بدون وقت'],[10,'10 دقائق'],[20,'20 دقيقة'],[30,'30 دقيقة']],'m');
- $('#avail').textContent=(C.g===3&&C.t===1?'أسئلة تالتة إعدادي من نماذج مستر محمد عادل. ':'')+`متاح ${n} سؤال في الاختيار ده.`+(C.g===3&&!Q.some(q=>q.g===3&&q.t===2)?' أسئلة الترم الثاني لتالتة إعدادي هتضاف قريبًا.':'');}
+ $('#avail').textContent=CLASS?`امتحان الحصة: ${C.n} أسئلة في 10 دقايق، من ${n} سؤال متاح${C.ls!=='all'?' في درس «'+C.ls+'»':' في الوحدة'}.`+(C.g!==1?' (الأسئلة هنا متقسمة بالوحدة).':''):(C.g===3&&C.t===1?'أسئلة تالتة إعدادي من نماذج مستر محمد عادل. ':'')+`متاح ${n} سؤال في الاختيار ده.`+(C.g===3&&!Q.some(q=>q.g===3&&q.t===2)?' أسئلة الترم الثاني لتالتة إعدادي هتضاف قريبًا.':'');}
 function build(qs){return qs.map(q=>q.type==='tf'?{...q,opts:[{text:'صح ✓',correct:q.a===true},{text:'خطأ ✗',correct:q.a===false}]}:{...q,opts:shuffle(q.o.map((t,i)=>({text:t,correct:i===q.a})))})}
 function start(same){const name=$('#nm').value.trim();if(!name){$('#nm').focus();$('#nm').placeholder='اكتب اسمك الأول من فضلك';return}
  const qs=same&&EX?EX.src:shuffle(pool()).slice(0,C.n==='all'?undefined:C.n);EX={name,src:qs,items:build(shuffle(qs)),ans:{},flag:{},i:0,t0:Date.now(),cfg:{...C}};
- show('sExam');$('#eInfo').textContent=`${GN[C.g]} · ${TN[C.t]} · ${C.u==='all'?'كل الوحدات':C.u}${C.md!=='all'?' · نموذج '+C.md:''}`;
+ show('sExam');$('#eInfo').textContent=`${GN[C.g]} · ${TN[C.t]} · ${C.u==='all'?'كل الوحدات':C.u}${C.md!=='all'?' · نموذج '+C.md:''}${CLASS&&C.ls!=='all'?' · '+C.ls:''}`;
  clearInterval(timer);if(C.m){const end=Date.now()+C.m*60000;const tick=()=>{const s=Math.max(0,Math.round((end-Date.now())/1000));$('#tm').textContent=`${String(s/60|0).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`;$('#tm').classList.toggle('low',s<60);if(!s){clearInterval(timer);finish()}};tick();timer=setInterval(tick,500)}else $('#tm').textContent='بدون وقت';
  render();}
 function render(){const it=EX.items[EX.i],n=EX.items.length;$('#qNo').textContent=`السؤال ${EX.i+1} من ${n} · ${it.type==='tf'?'صح أم خطأ':'اختر الإجابة الصحيحة'}`;
@@ -143,9 +153,9 @@ function finish(){clearInterval(timer);$('#mSub').classList.remove('on');const n
  const gr=pct>=90?['ممتاز','#178a4c']:pct>=75?['جيد جدًا','#1f66e0']:pct>=65?['جيد','#6a4fc9']:pct>=50?['مقبول','#f08a24']:['محتاج مراجعة','#c4342b'];
  const d=new Date().toLocaleDateString('ar-EG',{year:'numeric',month:'long',day:'numeric'});
  EX.res={ok,n,pct,gr:gr[0],sec,d};
- $('#cert').innerHTML=`<div class="meta">نتيجة امتحان العلوم · ${esc(GN[EX.cfg.g])} · ${esc(TN[EX.cfg.t])}</div><h2 style="font-size:24px;margin:6px 0">${esc(EX.name)}</h2>
+ $('#cert').innerHTML=`<div class="meta">${EX.cfg.n===10&&CLASS?'نتيجة امتحان الحصة':'نتيجة امتحان العلوم'} · ${esc(GN[EX.cfg.g])} · ${esc(TN[EX.cfg.t])}</div><h2 style="font-size:24px;margin:6px 0">${esc(EX.name)}</h2>
   <div class="score">${ok} / ${n}</div><div class="grade" style="background:${gr[1]}1a;color:${gr[1]}">${gr[0]} · ${pct}%</div>
-  <p class="meta">${esc(EX.cfg.u==='all'?'كل الوحدات':EX.cfg.u)}${EX.cfg.md!=='all'?' · نموذج '+esc(EX.cfg.md):''} · الوقت: ${sec/60|0} دقيقة و${sec%60} ثانية · ${d}</p><p style="font-weight:800;margin:0">محمد عادل <bdi>| MASTER PHAGE</bdi></p>`;
+  <p class="meta">${esc(EX.cfg.u==='all'?'كل الوحدات':EX.cfg.u)}${CLASS&&EX.cfg.ls!=='all'?' · '+esc(EX.cfg.ls):''}${EX.cfg.md!=='all'?' · نموذج '+esc(EX.cfg.md):''} · الوقت: ${sec/60|0} دقيقة و${sec%60} ثانية · ${d}</p><p style="font-weight:800;margin:0">محمد عادل <bdi>| MASTER PHAGE</bdi></p>`;
  $('#rev').innerHTML=wrong.length?wrong.map(({it,j})=>`<div><b>${esc(it.q)}</b>إجابتك: <span class="ngc">${j==null?'لم تُجب':esc(it.opts[j].text)}</span><br>الصح: <span class="okc">${esc(it.opts.find(o=>o.correct).text)}</span>${it.c?`<br><small>${esc(it.c)}</small>`:''}<br><small class="meta">${esc(it.l)}</small></div>`).join(''):'<div style="border-inline-start-color:var(--ok)">ولا غلطة! برافو عليك 👏</div>';
  show('sRes');}
 function show(id){['sSetup','sExam','sRes'].forEach(x=>$('#'+x).classList.toggle('hide',x!==id));scrollTo(0,0)}
