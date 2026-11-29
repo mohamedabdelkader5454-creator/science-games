@@ -15,7 +15,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>الامتحانات الإلكترونية</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Lalezar&family=Cinzel:wght@900&family=Aref+Ruqaa:wght@700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=El+Messiri:wght@600;700&family=Cinzel:wght@900&family=Aref+Ruqaa:wght@700&display=swap" rel="stylesheet">
 <style>
 /* COLOUR and TYPE: كحلي #0d1b3d وذهبي #e0a526 زي الصفحة الرئيسية؛ Cairo للنص، Cinzel لـ MASTER PHAGE، Aref Ruqaa لاسم المدرس */
 :root{color-scheme:light;--navy:#0d1b3d;--navy2:#16295a;--gold:#e0a526;--gold2:#ffd76a;--bg:#eef1f7;--card:#fff;--ink:#14213d;--mut:#5b667c;--line:#dce2ec;--blue:#0d1b3d;--sky:#f3f5fa;--or:#e0a526;--ok:#178a4c;--bad:#c4342b}
@@ -91,6 +91,7 @@ input[type=text]:focus{border-color:var(--gold)}
 .hide{display:none!important}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
+<style>.hero h1,.ch,.score,.gobar .pri,.top b{font-family:"El Messiri",Cairo,sans-serif;font-weight:700}.hero h1{font-size:clamp(32px,8.6vw,44px)}.ch{font-size:20px}.score{font-weight:700}.hpic{object-position:50% 12%}</style>
 </head>
 <body>
 <header class="top"><a class="home" href="index.html" aria-label="الصفحة الرئيسية">🏠</a><b id="pgTitle">الامتحانات الإلكترونية · علوم إعدادي</b><span class="brand"><span class="mp">MASTER PHAGE</span><img src="teacher.jpg" alt="محمد عادل"></span></header>
@@ -138,12 +139,15 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const shuffle=a=>{const r=a.slice();for(let i=r.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[r[i],r[j]]=[r[j],r[i]]}return r};
 const GN={1:'الأول الإعدادي',2:'الثاني الإعدادي',3:'الثالث الإعدادي'},TN={1:'الترم الأول',2:'الترم الثاني'};
 const C={g:3,t:1,u:'all',md:'all',n:20,m:20,ls:'all'};
-const CLASS=/quiz(\.html)?$/.test(location.pathname)||location.hash==='#class';
+const HW=/homework(\.html)?$/.test(location.pathname)||location.hash==='#hw';
+const CLASS=HW||/quiz(\.html)?$/.test(location.pathname)||location.hash==='#class';const QN=HW?15:10,QM=HW?0:10;
 const LA={'التركيب الذري للمادة':'تركيب الذرة','الجدول الدوري لتصنيف العناصر':'الجدول الدوري','الجدول الدوري وتصنيف العناصر':'الجدول الدوري','المادة وخواصها':'المادة وخصائصها','الخسوف والكسوف':'خسوف القمر'};
 function lessonOf(q){if(q.g!==1||!q.l)return null;const b=q.l.replace(/\s*\([^)]*\)\s*$/,'');return LA[b]||b}
 function lessons(){if(C.u==='all')return[];return[...new Set(Q.filter(q=>q.g===C.g&&q.t===C.t&&q.u===C.u).map(lessonOf).filter(Boolean))]}
 if(CLASS){C.g=1;C.n=10;C.m=10;document.title='امتحان الحصة · منصة محمد عادل';$('#pgTitle').textContent='امتحان الحصة · علوم إعدادي';$('#heroT').textContent='امتحان الحصة ⏱️';
- $('#heroImg').src='img/paper.jpg';$('#heroImg').style.objectPosition='50% 12%';$('#heroP').textContent='اختار صفك والوحدة والدرس، وجاوب 10 أسئلة في 10 دقايق. النتيجة بتطلع فورًا، ابعتها لمستر محمد.';$('#nmWrap').classList.add('hide');$('#bGo').textContent='ابدأ امتحان الحصة'}let EX=null,timer=0;
+ $('#heroImg').src='img/paper.jpg';$('#heroImg').style.objectPosition='50% 12%';$('#heroP').textContent='اختار صفك والوحدة والدرس، وجاوب 10 أسئلة في 10 دقايق. النتيجة بتطلع فورًا، ابعتها لمستر محمد.';$('#nmWrap').classList.add('hide');$('#bGo').textContent='ابدأ امتحان الحصة'}
+if(HW){C.n=QN;C.m=QM;document.title='الواجب · منصة محمد عادل';$('#pgTitle').textContent='الواجب · علوم إعدادي';$('#heroT').textContent='الواجب 📒';$('#heroImg').src='img/white.jpg';$('#heroImg').style.objectPosition='50% 10%';
+ $('#heroP').textContent='اختار صفك والوحدة والدرس، وحل 15 سؤال من بنك الأسئلة على راحتك من غير وقت. النتيجة بتطلع فورًا، ابعتها لمستر محمد.';$('#bGo').textContent='ابدأ الواجب'}let EX=null,timer=0;
 function units(){return [...new Set(Q.filter(q=>q.g===C.g&&q.t===C.t).map(q=>q.u))]}
 function pool(){return Q.filter(q=>q.g===C.g&&q.t===C.t&&(C.u==='all'||q.u===C.u)&&(C.md==='all'||String(q.md)===String(C.md))&&(!CLASS||C.ls==='all'||lessonOf(q)===C.ls))}
 function models(){return C.u==='all'?[]:[...new Set(Q.filter(q=>q.g===C.g&&q.t===C.t&&q.u===C.u&&q.md).map(q=>q.md))]}
@@ -155,9 +159,9 @@ function setup(){if(CLASS&&!units().includes(C.u))C.u=units0(C.g,C.t);chips('#cG
  chips('#cU',[...(CLASS?[]:[['all','كل الوحدات']]),...units().map(u=>[u,u.replace(/^الوحدة /,'')])],'u');
  const ls=CLASS?lessons():[];$('#lsWrap').classList.toggle('hide',!ls.length);if(ls.length)chips('#cL',[['all','كل دروس الوحدة'],...ls.map(l=>[l,l])],'ls');
  const ms=CLASS?[]:models();$('#mdWrap').classList.toggle('hide',!ms.length);if(ms.length)chips('#cMd',[['all','كل النماذج'],...ms.map(m=>[m,'نموذج '+m])],'md');
- const n=pool().length;if(CLASS){C.n=Math.min(10,n);C.m=10}chips('#cN',[...[10,20,30].filter(x=>x<n).map(x=>[x,x+' سؤال']),['all','كل الأسئلة ('+n+')']],'n');if(!CLASS&&C.n!=='all'&&C.n>=n)C.n='all';
+ const n=pool().length;if(CLASS){C.n=Math.min(QN,n);C.m=QM}chips('#cN',[...[10,20,30].filter(x=>x<n).map(x=>[x,x+' سؤال']),['all','كل الأسئلة ('+n+')']],'n');if(!CLASS&&C.n!=='all'&&C.n>=n)C.n='all';
  chips('#cM',[[0,'بدون وقت'],[10,'10 دقائق'],[20,'20 دقيقة'],[30,'30 دقيقة']],'m');
- $('#avail').textContent=CLASS?`امتحان الحصة: ${C.n} أسئلة في 10 دقايق، من ${n} سؤال متاح${C.ls!=='all'?' في درس «'+C.ls+'»':' في الوحدة'}.`+(C.g!==1?' (الأسئلة هنا متقسمة بالوحدة).':''):(C.g===3&&C.t===1?'أسئلة تالتة إعدادي من نماذج مستر محمد عادل. ':'')+`متاح ${n} سؤال في الاختيار ده.`+(C.g===3&&!Q.some(q=>q.g===3&&q.t===2)?' أسئلة الترم الثاني لتالتة إعدادي هتضاف قريبًا.':'');}
+ $('#avail').textContent=CLASS?`${HW?'الواجب':'امتحان الحصة'}: ${C.n} سؤال ${HW?'من غير وقت':'في 10 دقايق'}، من ${n} سؤال متاح${C.ls!=='all'?' في درس «'+C.ls+'»':' في الوحدة'}.`+(C.g!==1?' (الأسئلة هنا متقسمة بالوحدة).':''):(C.g===3&&C.t===1?'أسئلة تالتة إعدادي من نماذج مستر محمد عادل. ':'')+`متاح ${n} سؤال في الاختيار ده.`+(C.g===3&&!Q.some(q=>q.g===3&&q.t===2)?' أسئلة الترم الثاني لتالتة إعدادي هتضاف قريبًا.':'');}
 function build(qs){return qs.map(q=>q.type==='tf'?{...q,opts:[{text:'صح ✓',correct:q.a===true},{text:'خطأ ✗',correct:q.a===false}]}:{...q,opts:shuffle(q.o.map((t,i)=>({text:t,correct:i===q.a})))})}
 function start(same){const name=$('#nm').value.trim();if(!name){$('#nm').focus();$('#nm').placeholder='اكتب اسمك الأول من فضلك';return}
  const qs=same&&EX?EX.src:shuffle(pool()).slice(0,C.n==='all'?undefined:C.n);EX={name,src:qs,items:build(shuffle(qs)),ans:{},flag:{},i:0,t0:Date.now(),cfg:{...C}};
@@ -180,7 +184,7 @@ function finish(){clearInterval(timer);$('#mSub').classList.remove('on');const n
  const d=new Date().toLocaleDateString('ar-EG',{year:'numeric',month:'long',day:'numeric'});
  EX.res={ok,n,pct,gr:gr[0],sec,d};const _un=wrong.filter(w=>w.j==null).length;
  $('#rStats').innerHTML=[['✅',ok,'صح','#178a4c'],['❌',wrong.length-_un,'غلط','#c4342b'],['⏸️',_un,'متجاوبش','#8a94a8'],['⏱️',`${sec/60|0}:${String(sec%60).padStart(2,'0')}`,'الوقت','#0d1b3d']].map(([i,v,t,c])=>`<div style="--c:${c}"><span>${i}</span><b>${v}</b><small>${t}</small></div>`).join('');
- $('#cert').innerHTML=`<div class="meta">${EX.cfg.n===10&&CLASS?'نتيجة امتحان الحصة':'نتيجة امتحان العلوم'} · ${esc(GN[EX.cfg.g])} · ${esc(TN[EX.cfg.t])}</div><h2 style="font-size:24px;margin:6px 0">${esc(EX.name)}</h2>
+ $('#cert').innerHTML=`<div class="meta">${CLASS?(HW?'نتيجة الواجب':'نتيجة امتحان الحصة'):'نتيجة امتحان العلوم'} · ${esc(GN[EX.cfg.g])} · ${esc(TN[EX.cfg.t])}</div><h2 style="font-size:24px;margin:6px 0">${esc(EX.name)}</h2>
   <div class="score">${ok} / ${n}</div><div class="grade" style="background:${gr[1]}1a;color:${gr[1]}">${gr[0]} · ${pct}%</div>
   <p class="meta">${esc(EX.cfg.u==='all'?'كل الوحدات':EX.cfg.u)}${CLASS&&EX.cfg.ls!=='all'?' · '+esc(EX.cfg.ls):''}${EX.cfg.md!=='all'?' · نموذج '+esc(EX.cfg.md):''} · الوقت: ${sec/60|0} دقيقة و${sec%60} ثانية · ${d}</p><div class="csig"><img src="teacher.jpg" alt=""><div><span class="rq">محمد عادل</span><span class="mp">MASTER PHAGE</span></div></div>`;
  $('#rev').innerHTML=wrong.length?wrong.map(({it,j})=>`<div><b>${esc(it.q)}</b>إجابتك: <span class="ngc">${j==null?'لم تُجب':esc(it.opts[j].text)}</span><br>الصح: <span class="okc">${esc(it.opts.find(o=>o.correct).text)}</span>${it.c?`<br><small>${esc(it.c)}</small>`:''}<br><small class="meta">${esc(it.l)}</small></div>`).join(''):'<div style="border-inline-start-color:var(--ok)">ولا غلطة! برافو عليك 👏</div>';

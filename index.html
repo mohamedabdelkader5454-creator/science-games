@@ -13,7 +13,7 @@
 <meta name="description" content="منصة علوم إعدادي: أسئلة وامتحانات وألعاب تفاعلية وامتحان الحصة ومذكرات وخرائط ذهنية وشرح ومراجعات">
 
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lalezar&family=Cairo:wght@500;700;800&family=Aref+Ruqaa:wght@700&family=Cinzel:wght@700;900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@600;700&family=Cairo:wght@500;700;800&family=Aref+Ruqaa:wght@700&family=Cinzel:wght@700;900&display=swap">
 <style>
 :root{--navy:#0d1b3d;--navy2:#16295a;--gold:#e0a526;--gold2:#ffd76a;--bg:#eef1f7;--card:#fff;--ink:#14213d;--mut:#5b667c;--line:#dce2ec;color-scheme:light}
 *{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth}
@@ -32,14 +32,14 @@ a{color:inherit}
 .hpic{justify-self:center;width:min(300px,78vw);position:relative}
 .hpic::before{content:"";position:absolute;inset:-10px;border-radius:200px 200px 30px 30px;border:2px solid #e0a52677}
 .hpic img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 15%;border-radius:190px 190px 24px 24px;border:5px solid var(--gold);box-shadow:0 18px 40px #0008}
-.fimg{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:50% 20%;border-radius:14px}
+.fimg{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;object-position:50% 8%;border-radius:14px}
 @media (min-width:760px){.feat{grid-template-columns:240px 1.2fr 1fr!important}.fimg{aspect-ratio:1/1}}
 .gban{position:relative;border-radius:20px;overflow:hidden;margin-bottom:14px;box-shadow:0 8px 24px #0d1b3d26}
-.gban img{display:block;width:100%;height:220px;object-fit:cover;object-position:50% 22%}
+.gban img{display:block;width:100%;aspect-ratio:4/3;height:auto;object-fit:cover;object-position:55% 10%}
 .gban>div{position:absolute;inset:auto 0 0 0;padding:40px 16px 14px;background:linear-gradient(transparent,#0d1b3df0);color:#fff;display:flex;flex-direction:column}
 .gban b{font-size:22px;color:var(--gold2)}.gban span{font-size:15px;color:#dfe6f5}
-@media (min-width:760px){.gban img{height:280px}}
-.soonbox.withimg{padding-top:0;overflow:hidden}.sbimg{display:block;width:calc(100% + 36px);margin:0 -18px 8px;height:220px;object-fit:cover;object-position:50% 20%}
+@media (min-width:760px){.gban img{aspect-ratio:21/9;object-position:55% 22%}}
+.soonbox.withimg{padding-top:0;overflow:hidden}.sbimg{display:block;width:calc(100% + 36px);margin:0 -18px 8px;aspect-ratio:4/3;height:auto;object-fit:cover;object-position:50% 8%}@media (min-width:760px){.sbimg{aspect-ratio:21/9}}
 .hero .ph{width:118px;height:118px;border-radius:50%;object-fit:cover;border:5px solid var(--gold);box-shadow:0 10px 30px #0006}
 .hero h1{font-family:"Lalezar","Cairo",sans-serif;font-weight:400;font-size:clamp(36px,10vw,58px);line-height:1.15;margin:12px 0 4px}
 .hero h1 span{color:var(--gold2)}
@@ -102,11 +102,16 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offse
 .cnum{display:block;width:max-content;max-width:100%;margin:14px auto 2px;background:var(--gold);color:var(--navy);font-weight:800;font-size:clamp(20px,6.2vw,25px);white-space:nowrap;direction:ltr;padding:6px 22px;border-radius:999px;letter-spacing:1px;box-shadow:0 4px 0 #b07f12}
 .cbtns{gap:10px!important}.cb{min-width:60px!important}
 .gcard img{object-position:center}
+@media (max-width:759px){.tiles .tile:last-child:nth-child(odd){grid-column:1/-1}}
+/* خط عناوين فخم بدون تأثيرات */
+.sh h2,.tile b,.feat h3,.soonbox h3,.gh h3,.gban b,.gcard b,.btn,.pre,.filters a{font-family:"El Messiri","Cairo",sans-serif;font-weight:700}
+.sh h2{font-size:clamp(26px,7vw,32px);letter-spacing:0}.tile b{font-size:18px}.feat h3{font-size:22px}.gcard b{font-size:19px}
+.pre{font-size:20px;letter-spacing:.5px}
 </style>
 </head>
 <body>
 <header class="top"><div class="in"><img src="teacher.jpg" alt=""><b class="tb"><span class="mp">MASTER PHAGE</span></b>
-<nav aria-label="أقسام المنصة"><a href="#exams">الأسئلة والامتحانات</a><a href="#games">الألعاب</a><a href="#class">امتحان الحصة</a><a href="#notes">المذكرات</a><a href="#maps">خرائط ذهنية</a><a href="#lessons">شرح ومراجعات</a><a href="#contact">تواصل معانا</a></nav></div></header>
+<nav aria-label="أقسام المنصة"><a href="#exams">الأسئلة والامتحانات</a><a href="#games">الألعاب</a><a href="#class">امتحان الحصة</a><a href="#hw">الواجب</a><a href="#notes">المذكرات</a><a href="#maps">خرائط ذهنية</a><a href="#lessons">شرح ومراجعات</a><a href="#stories">حكايات</a><a href="#imagine">تخيّل الشرح</a><a href="#contact">تواصل معانا</a></nav></div></header>
 <div class="hero"><div class="hin"><div class="hpic"><img src="img/hero.jpg" alt="مستر محمد عادل" fetchpriority="high"></div><div class="htxt"><div class="pre">منصة</div><h1 class="brand"><span class="mp">MASTER PHAGE</span></h1><div class="ruq">محمد عادل</div>
 <p>علوم المرحلة الإعدادية: أسئلة وامتحانات إلكترونية، وألعاب تفاعلية، وامتحان الحصة، ومذكرات، وخرائط ذهنية، وشرح ومراجعات.</p><div class="stats"><span><b>1339</b> سؤال</span><span><b>27</b> لعبة</span><span><b>3</b> صفوف</span></div></div></div></div>
 <main>
@@ -114,18 +119,25 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offse
 <a class="tile" href="#exams"><i>📝</i><b>الأسئلة والامتحانات</b><small>1339 سؤال</small></a>
 <a class="tile" href="#games"><i>🎮</i><b>الألعاب</b><small>27 لعبة تفاعلية</small></a>
 <a class="tile" href="#class"><i>⏱️</i><b>امتحان الحصة</b><small>10 أسئلة · 10 دقايق</small></a>
+<a class="tile" href="#hw"><i>📒</i><b>الواجب</b><small>15 سؤال من البنوك</small></a>
 <a class="tile soon" href="#notes"><i>📚</i><b>المذكرات</b><small>قريبًا</small></a>
 <a class="tile soon" href="#maps"><i>🧠</i><b>خرائط ذهنية ومفاتيح</b><small>قريبًا</small></a>
 <a class="tile soon" href="#lessons"><i>🎥</i><b>شرح ومراجعات</b><small>قريبًا</small></a>
+<a class="tile soon" href="#stories"><i>📖</i><b>حكايات</b><small>قريبًا</small></a>
+<a class="tile soon" href="#imagine"><i>💭</i><b>تخيّل الشرح</b><small>قريبًا</small></a>
 </div>
 <section class="sec" id="exams"><div class="sh"><h2>📝 الأسئلة والامتحانات</h2><span class="bar"></span></div>
-<div class="panel feat"><img class="fimg" src="img/class.jpg" alt="مستر محمد عادل بيشرح للطلبة" loading="lazy"><div><h3>منصة الامتحانات الإلكترونية</h3><p>اختار صفك والترم والوحدة وعدد الأسئلة والوقت. التصحيح بيطلع فورًا، ومعاه مراجعة الأسئلة اللي غلطت فيها، وتقدر تبعت نتيجتك للمدرس.</p>
+<div class="panel feat"><img class="fimg" src="img/class.jpg" alt="مستر محمد عادل بيشرح للطلبة" loading="lazy" style="object-position:45% 12%"><div><h3>منصة الامتحانات الإلكترونية</h3><p>اختار صفك والترم والوحدة وعدد الأسئلة والوقت. التصحيح بيطلع فورًا، ومعاه مراجعة الأسئلة اللي غلطت فيها، وتقدر تبعت نتيجتك للمدرس.</p>
 <div class="btns"><a class="btn" href="exams.html">ادخل الامتحانات ←</a></div></div>
 <div class="gstat"><div><b>534</b>أولى</div><div><b>227</b>تانية</div><div><b>578</b>تالتة</div></div></div></section>
 <section class="sec" id="class"><div class="sh"><h2>⏱️ امتحان الحصة</h2><span class="bar"></span></div>
-<div class="panel feat"><img class="fimg" src="img/paper.jpg" alt="مستر محمد عادل بيراجع ورقة امتحان" loading="lazy" style="object-position:50% 12%"><div><h3>امتحان سريع على درس النهارده</h3><p>اختار الصف والوحدة والدرس، وجاوب 10 أسئلة في 10 دقايق. النتيجة بتطلع على طول، وابعتها لمستر محمد.</p>
+<div class="panel feat"><img class="fimg" src="img/paper.jpg" alt="مستر محمد عادل بيراجع ورقة امتحان" loading="lazy" style="object-position:50% 10%"><div><h3>امتحان سريع على درس النهارده</h3><p>اختار الصف والوحدة والدرس، وجاوب 10 أسئلة في 10 دقايق. النتيجة بتطلع على طول، وابعتها لمستر محمد.</p>
 <div class="btns"><a class="btn" href="quiz.html">ابدأ امتحان الحصة ←</a></div></div>
 <div class="gstat"><div><b>10</b>أسئلة</div><div><b>10</b>دقايق</div><div><b>فوري</b>التصحيح</div></div></div></section>
+<section class="sec" id="hw"><div class="sh"><h2>📒 الواجب</h2><span class="bar"></span></div>
+<div class="panel feat"><img class="fimg" src="img/white.jpg" alt="مستر محمد عادل بيرسم الخلية على السبورة" loading="lazy" style="object-position:50% 6%"><div><h3>واجب على درسك من بنك الأسئلة</h3><p>اختار الصف والوحدة والدرس، وحل 15 سؤال من بنوك أسئلة مستر محمد على راحتك من غير وقت. التصحيح بيطلع فورًا، وابعت النتيجة لمستر محمد.</p>
+<div class="btns"><a class="btn" href="homework.html">ابدأ الواجب ←</a></div></div>
+<div class="gstat"><div><b>15</b>سؤال</div><div><b>بدون</b>وقت</div><div><b>3</b>صفوف</div></div></div></section>
 <section class="sec" id="games"><div class="sh"><h2>🎮 الألعاب</h2><span class="bar"></span></div>
 <div class="gban"><img src="img/lab.jpg" alt="مستر محمد عادل في المعمل" loading="lazy"><div><b>اتعلم وإنت بتلعب 🧪</b><span>ألعاب تفاعلية لكل درس، بتشتغل على الموبايل والكمبيوتر.</span></div></div>
 <nav class="filters" aria-label="ألعاب كل صف"><a href="#games-1">أولى <small>14</small></a><a href="#games-2">تانية <small>9</small></a><a href="#games-3">تالتة <small>4</small></a></nav>
@@ -158,13 +170,17 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offse
 <a class="gcard" href="genetics.html"><img src="covers/genetics.jpg" alt="" loading="lazy"><span><b>🌱 مزرعة الوراثة</b><small>مربع بانيت وتجارب مندل على البازلاء والأرانب والأبقار.</small></span></a></div></div>
 </section>
 <section class="sec" id="notes"><div class="sh"><h2>📚 المذكرات</h2><span class="bar"></span></div>
-<div class="panel soonbox withimg"><img class="sbimg" src="img/hall.jpg" alt="مستر محمد عادل ماسك كتاب" loading="lazy" style="object-position:50% 14%"><i>📚</i><h3>المذكرات <span class="badge">قريبًا</span></h3><p>مذكرات وملازم العلوم لكل الصفوف هتنزل هنا قريب.</p></div></section>
+<div class="panel soonbox withimg"><img class="sbimg" src="img/hall.jpg" alt="مستر محمد عادل ماسك كتاب" loading="lazy" style="object-position:50% 8%"><i>📚</i><h3>المذكرات <span class="badge">قريبًا</span></h3><p>مذكرات وملازم العلوم لكل الصفوف هتنزل هنا قريب.</p></div></section>
 <section class="sec" id="maps"><div class="sh"><h2>🧠 خرائط ذهنية ومفاتيح</h2><span class="bar"></span></div>
-<div class="panel soonbox withimg"><img class="sbimg" src="img/dna.jpg" alt="مستر محمد عادل بيشرح الـDNA" loading="lazy" style="object-position:50% 25%"><i>🧠</i><h3>خرائط ذهنية ومفاتيح <span class="badge">قريبًا</span></h3><p>خرائط ذهنية ومفاتيح لكل درس تلخّصلك المنهج في صفحة واحدة.</p></div></section>
+<div class="panel soonbox withimg"><img class="sbimg" src="img/dna.jpg" alt="مستر محمد عادل بيشرح الـDNA" loading="lazy" style="object-position:35% 12%"><i>🧠</i><h3>خرائط ذهنية ومفاتيح <span class="badge">قريبًا</span></h3><p>خرائط ذهنية ومفاتيح لكل درس تلخّصلك المنهج في صفحة واحدة.</p></div></section>
 <section class="sec" id="lessons"><div class="sh"><h2>🎥 شرح ومراجعات</h2><span class="bar"></span></div>
-<div class="panel soonbox withimg"><img class="sbimg" src="img/board.jpg" alt="مستر محمد عادل بيشرح الخلية على السبورة" loading="lazy"><i>🎥</i><h3>شرح ومراجعات <span class="badge">قريبًا</span></h3><p>شرح الدروس ومراجعات قبل الامتحانات لكل الصفوف.</p></div></section>
+<div class="panel soonbox withimg"><img class="sbimg" src="img/board.jpg" alt="مستر محمد عادل بيشرح الخلية على السبورة" loading="lazy" style="object-position:30% 8%"><i>🎥</i><h3>شرح ومراجعات <span class="badge">قريبًا</span></h3><p>شرح الدروس ومراجعات قبل الامتحانات لكل الصفوف.</p></div></section>
+<section class="sec" id="stories"><div class="sh"><h2>📖 حكايات</h2><span class="bar"></span></div>
+<div class="panel soonbox"><i>📖</i><h3>حكايات <span class="badge">قريبًا</span></h3><p>حكايات علمية ممتعة تقرّبلك الدروس.</p></div></section>
+<section class="sec" id="imagine"><div class="sh"><h2>💭 تخيّل الشرح</h2><span class="bar"></span></div>
+<div class="panel soonbox"><i>💭</i><h3>تخيّل الشرح <span class="badge">قريبًا</span></h3><p>تخيّل الدرس بالصور والمشاهد قبل ما تذاكره.</p></div></section>
 <section class="sec" id="contact"><div class="sh"><h2>📞 تواصل معانا</h2><span class="bar"></span></div>
-<div class="panel contact withimg"><img class="sbimg" src="img/consult.jpg" alt="مستر محمد عادل مع طالب" loading="lazy" style="object-position:38% 6%;height:280px"><p>لأي استفسار عن الحصص أو الامتحانات أو المنصة، كلم مستر محمد عادل مباشرة، وتابعنا على فيسبوك وتيك توك.</p>
+<div class="panel contact withimg"><img class="sbimg" src="img/consult.jpg" alt="مستر محمد عادل مع طالب" loading="lazy" style="object-position:40% 10%"><p>لأي استفسار عن الحصص أو الامتحانات أو المنصة، كلم مستر محمد عادل مباشرة، وتابعنا على فيسبوك وتيك توك.</p>
 <div class="cbtns"><a class="cb wa" href="https://wa.me/201272382330" target="_blank" rel="noopener"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.7 11.7 0 0 0 4.5 4c1.7.7 2.3.8 3.2.7a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.4-.3Z"/></svg></i>واتساب</a><a class="cb ph" href="tel:+201272382330"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.2 11.4 11.4 0 0 0 3.6.6 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1 11.4 11.4 0 0 0 .6 3.6 1 1 0 0 1-.3 1Z"/></svg></i>اتصال</a><a class="cb fb" href="https://www.facebook.com/share/19Mow3aZHS/" target="_blank" rel="noopener"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.5 22v-8h2.7l.4-3.2h-3.1V8.8c0-.9.3-1.5 1.6-1.5h1.7V4.4a22 22 0 0 0-2.5-.1c-2.4 0-4.1 1.5-4.1 4.2v2.3H7.5V14h2.7v8z"/></svg></i>فيسبوك</a><a class="cb tt" href="https://www.tiktok.com/@mohammedabdelkader21" target="_blank" rel="noopener"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.6 5.8A4.3 4.3 0 0 1 15.5 3h-3.1v12.4a2.6 2.6 0 1 1-2.6-2.6c.3 0 .5 0 .8.1V9.7a5.7 5.7 0 1 0 4.9 5.7V9.1a7.3 7.3 0 0 0 4.3 1.4V7.4a4.3 4.3 0 0 1-3.2-1.6Z"/></svg></i>تيك توك</a></div><div class="cnum">📞 0127 238 2330</div></div></section>
 </main>
 <footer><img src="teacher.jpg" alt=""><div class="fcont"><a href="https://wa.me/201272382330" target="_blank" rel="noopener" aria-label="واتساب"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.7 11.7 0 0 0 4.5 4c1.7.7 2.3.8 3.2.7a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.4-.3Z"/></svg></a><a href="tel:+201272382330" aria-label="اتصال"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.2 11.4 11.4 0 0 0 3.6.6 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1 11.4 11.4 0 0 0 .6 3.6 1 1 0 0 1-.3 1Z"/></svg></a><a href="https://www.facebook.com/share/19Mow3aZHS/" target="_blank" rel="noopener" aria-label="فيسبوك"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.5 22v-8h2.7l.4-3.2h-3.1V8.8c0-.9.3-1.5 1.6-1.5h1.7V4.4a22 22 0 0 0-2.5-.1c-2.4 0-4.1 1.5-4.1 4.2v2.3H7.5V14h2.7v8z"/></svg></a><a href="https://www.tiktok.com/@mohammedabdelkader21" target="_blank" rel="noopener" aria-label="تيك توك"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.6 5.8A4.3 4.3 0 0 1 15.5 3h-3.1v12.4a2.6 2.6 0 1 1-2.6-2.6c.3 0 .5 0 .8.1V9.7a5.7 5.7 0 1 0 4.9 5.7V9.1a7.3 7.3 0 0 0 4.3 1.4V7.4a4.3 4.3 0 0 1-3.2-1.6Z"/></svg></a></div><div class="ruq" style="font-size:34px;margin-top:4px">محمد عادل</div><div class="mp" style="font-size:18px">MASTER PHAGE</div><div style="font-size:14px;margin-top:6px">علوم المرحلة الإعدادية · كل حاجة بتشتغل على الموبايل والكمبيوتر</div></footer>
