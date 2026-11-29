@@ -15,64 +15,76 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>الامتحانات الإلكترونية</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Lalezar&family=Cinzel:wght@900&family=Aref+Ruqaa:wght@700&display=swap" rel="stylesheet">
 <style>
-/* VOICE: لجنة امتحان ودودة ومنظمة، واضحة للطالب
-   IDEA: ورقة امتحان رسمية بختم المدرس، لكن على الموبايل
-   PICTURE: كارت السؤال الكبير مع خريطة الأسئلة وعدّاد الوقت
-   COLOUR and TYPE: أبيض وأزرق سماوي #e8f4ff، أزرق #1f66e0، برتقالي للتنبيه #f08a24؛ خط Cairo
-   LAYOUT: عمود واحد هادي: إعداد ← امتحان ← نتيجة ومراجعة */
-:root{color-scheme:light;--bg:#f3f8ff;--card:#fff;--ink:#12263f;--mut:#5a6b80;--line:#d6e3f3;--blue:#1f66e0;--sky:#e6f1ff;--or:#f08a24;--ok:#178a4c;--bad:#c4342b}
+/* COLOUR and TYPE: كحلي #0d1b3d وذهبي #e0a526 زي الصفحة الرئيسية؛ Cairo للنص، Cinzel لـ MASTER PHAGE، Aref Ruqaa لاسم المدرس */
+:root{color-scheme:light;--navy:#0d1b3d;--navy2:#16295a;--gold:#e0a526;--gold2:#ffd76a;--bg:#f4f1ea;--card:#fff;--ink:#14213d;--mut:#5d6880;--line:#e4dccb;--blue:#0d1b3d;--sky:#f7f1e1;--or:#e0a526;--ok:#178a4c;--bad:#c4342b}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Cairo,Tajawal,system-ui,sans-serif;overflow-x:clip}
 button,input{font:inherit;color:inherit}
-button{cursor:pointer;min-height:46px;border-radius:12px;border:2px solid var(--line);background:var(--card);padding:8px 14px}
-button:focus-visible,input:focus-visible{outline:3px solid var(--or);outline-offset:2px}button:disabled{opacity:.45;cursor:not-allowed}
-.pri{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:800}
-.org{background:var(--or);border-color:var(--or);color:#fff;font-weight:800}
+button{cursor:pointer;min-height:48px;border-radius:14px;border:2px solid var(--line);background:var(--card);padding:8px 14px;font-weight:700;transition:transform .12s,border-color .15s,background .15s}
+button:hover:not(:disabled){border-color:var(--gold)}button:active:not(:disabled){transform:scale(.97)}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}button:disabled{opacity:.45;cursor:not-allowed}
+.pri{background:var(--gold);border-color:var(--gold);color:var(--navy);font-weight:800;box-shadow:0 4px 0 #b07f12}
+.pri:active:not(:disabled){transform:translateY(2px);box-shadow:0 2px 0 #b07f12}
+.org{background:var(--navy);border-color:var(--navy);color:#fff;font-weight:800;box-shadow:0 4px 0 #000a}
 .wrap{max-width:760px;margin:0 auto;padding:clamp(14px,3vw,28px) 14px 40px}
-.top{background:linear-gradient(90deg,#dcecff,#fff4e6);border-bottom:1px solid var(--line);padding:10px 14px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
-.top b{font-size:17px}.brand{font-weight:800;color:var(--blue)}.brand i{font-style:normal;direction:ltr;unicode-bidi:isolate;color:var(--or)}
+.top{position:sticky;top:0;z-index:10;background:var(--navy);color:#fff;padding:max(8px,env(safe-area-inset-top,0px)) 14px 8px;display:flex;gap:8px;align-items:center;box-shadow:0 2px 12px #0003}
+.top b{font-size:16px;flex:1}
+.top .home{text-decoration:none;font-size:20px;min-width:44px;min-height:44px;display:inline-grid;place-items:center;border-radius:12px;background:#ffffff14;border:1px solid #ffffff2a}
+.brand{display:flex;align-items:center;gap:8px;font-weight:800}.brand img{width:38px;height:38px;border-radius:50%;object-fit:cover;border:2px solid var(--gold)}
+.mp{font-family:Cinzel,Georgia,serif;font-weight:900;direction:ltr;unicode-bidi:isolate;letter-spacing:.06em;color:var(--gold2)}
+@media (max-width:420px){.brand .mp{display:none}}
 h1,h2{line-height:1.25;margin:0;text-wrap:balance}
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(14px,3vw,24px);margin-bottom:14px}
-.hero h1{font-size:clamp(28px,6vw,42px);font-weight:800}
-.hero p{color:var(--mut);margin:8px 0 0}
-label.l{display:block;font-weight:800;margin:14px 0 6px}
-input[type=text]{width:100%;min-height:48px;border:2px solid var(--line);border-radius:12px;padding:8px 12px;font-size:17px}
-.chips{display:flex;flex-wrap:wrap;gap:8px}.chips button{font-size:15px}.chips button.on{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:700}
-.note{background:var(--sky);border-radius:12px;padding:10px 12px;font-size:15px;color:var(--ink)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(14px,3vw,24px);margin-bottom:14px;box-shadow:0 6px 20px #0d1b3d12}
+.hero{background:radial-gradient(circle at 12% 15%,#e0a52633 0,transparent 45%),linear-gradient(160deg,var(--navy),var(--navy2));color:#fff;border:0;display:grid;gap:14px;align-items:center;overflow:hidden}
+@media (min-width:620px){.hero{grid-template-columns:1fr 190px}}
+.hero h1{font-family:Lalezar,Cairo,sans-serif;font-weight:400;font-size:clamp(32px,8vw,46px);color:var(--gold2)}
+.hero p{color:#d5dcec;margin:8px 0 0}
+.hpic{width:100%;max-height:220px;aspect-ratio:16/10;object-fit:cover;object-position:50% 20%;border-radius:16px;border:3px solid var(--gold)}
+@media (min-width:620px){.hpic{aspect-ratio:4/5;max-height:none;order:2}}
+label.l{display:flex;align-items:center;gap:8px;font-weight:800;margin:16px 0 8px;color:var(--navy)}
+label.l::before{content:"";width:6px;height:20px;border-radius:3px;background:var(--gold)}
+input[type=text]{width:100%;min-height:52px;border:2px solid var(--line);border-radius:14px;padding:8px 14px;font-size:17px;background:#fffdf8}
+input[type=text]:focus{border-color:var(--gold)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips button{font-size:15px;border-radius:999px;padding:6px 16px}
+.chips button.on{background:var(--navy);border-color:var(--navy);color:#fff;box-shadow:inset 0 -3px 0 var(--gold)}
+.note{background:var(--sky);border:1px dashed #e0a52699;border-radius:14px;padding:10px 12px;font-size:15px;color:var(--ink)}
 .bar{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:10px}
-.timer{font-weight:800;background:#fff;border:2px solid var(--line);border-radius:999px;padding:4px 14px;font-variant-numeric:tabular-nums;direction:ltr}
-.timer.low{border-color:var(--bad);color:var(--bad)}
-.prog{height:10px;background:var(--line);border-radius:5px;overflow:hidden;margin-bottom:12px}.prog i{display:block;height:100%;background:var(--blue);transition:width .3s}
+.timer{font-weight:800;background:var(--navy);color:var(--gold2);border-radius:999px;padding:6px 16px;font-variant-numeric:tabular-nums;direction:ltr;font-size:18px}
+.timer.low{background:var(--bad);color:#fff;animation:pulse 1s infinite}@keyframes pulse{50%{transform:scale(1.06)}}
+.prog{height:12px;background:#e9e2d2;border-radius:6px;overflow:hidden;margin-bottom:12px}.prog i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--gold2));transition:width .3s}
 .meta{font-size:14px;color:var(--mut)}
-.q{font-size:clamp(19px,3.4vw,23px);font-weight:800;margin:8px 0 16px}
+#qNo{display:inline-block;background:var(--sky);color:var(--navy);font-weight:800;border-radius:999px;padding:2px 12px}
+.q{font-size:clamp(19px,3.4vw,23px);font-weight:800;margin:10px 0 16px;color:var(--navy)}
 .opts{display:grid;gap:10px}
-.opts button{text-align:start;font-weight:600;min-height:58px;font-size:18px;border-radius:16px;display:flex;gap:10px;align-items:center}
-.opts button .k{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--sky);font-weight:800;color:var(--blue)}
-.opts button.sel{border-color:var(--blue);background:#eaf2ff}.opts button.sel .k{background:var(--blue);color:#fff}
+.opts button{text-align:start;font-weight:700;min-height:60px;font-size:18px;border-radius:16px;display:flex;gap:12px;align-items:center;background:#fffdf8}
+.opts button .k{flex:none;width:36px;height:36px;border-radius:12px;display:grid;place-items:center;background:var(--navy);font-weight:800;color:var(--gold2)}
+.opts button.sel{border-color:var(--gold);background:#fff6dd;box-shadow:0 0 0 3px #e0a52633}.opts button.sel .k{background:var(--gold);color:var(--navy)}
 .nav{display:flex;gap:8px;justify-content:space-between;margin-top:16px;flex-wrap:wrap}
-.map{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:6px;margin-top:10px}
-.map button{min-height:44px;padding:0;font-weight:800;font-size:15px}
-.map button.a{background:#eaf2ff;border-color:var(--blue)}.map button.cur{outline:3px solid var(--or)}.map button.f{border-color:var(--or);background:#fff4e6}
-.score{font-size:clamp(46px,11vw,72px);font-weight:800;color:var(--blue);line-height:1}
+.map{display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:6px;margin-top:10px}
+.map button{min-height:46px;padding:0;font-weight:800;font-size:15px;border-radius:12px}
+.map button.a{background:var(--navy);border-color:var(--navy);color:#fff}.map button.cur{outline:3px solid var(--gold);outline-offset:1px}.map button.f{border-color:var(--gold);background:#fff1cc;color:var(--navy)}
+.score{font-family:Lalezar,Cairo,sans-serif;font-size:clamp(52px,12vw,80px);color:var(--navy);line-height:1;margin-top:6px}
 .grade{display:inline-block;font-size:22px;font-weight:800;border-radius:999px;padding:4px 18px;margin-top:8px}
-.rev{display:grid;gap:10px}.rev div{border:1px solid var(--line);border-inline-start:5px solid var(--bad);border-radius:12px;padding:10px 12px;font-size:15px}
-.rev b{display:block}.okc{color:var(--ok);font-weight:800}.ngc{color:var(--bad);font-weight:800}
+.rev{display:grid;gap:10px}.rev div{border:1px solid var(--line);border-inline-start:5px solid var(--bad);border-radius:14px;padding:10px 12px;font-size:15px;background:#fffdf8}
+.rev b{display:block;color:var(--navy)}.okc{color:var(--ok);font-weight:800}.ngc{color:var(--bad);font-weight:800}
 .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
-.modal{position:fixed;inset:0;background:#0b1a2bb0;display:none;align-items:center;justify-content:center;padding:16px;z-index:20}.modal.on{display:flex}
-.modal .card{max-width:440px;width:100%;text-align:center}
-.cert{border:3px double var(--blue);border-radius:18px;padding:18px;text-align:center;background:linear-gradient(180deg,#fff,#f4f9ff)}
+.modal{position:fixed;inset:0;background:#0d1b3dc0;display:none;align-items:center;justify-content:center;padding:16px;z-index:20}.modal.on{display:flex}
+.modal .card{max-width:440px;width:100%;text-align:center;border-top:6px solid var(--gold)}
+.cert{position:relative;border:0;border-radius:20px;padding:22px 18px;text-align:center;background:linear-gradient(180deg,#fffdf6,#fff);box-shadow:0 0 0 3px var(--gold),0 0 0 8px #fff,0 0 0 10px var(--navy),0 12px 30px #0d1b3d33;margin:12px 6px 22px}
+.csig{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:12px;padding-top:10px;border-top:1px dashed #e0a52699}
+.csig img{width:52px;height:52px;border-radius:50%;object-fit:cover;border:3px solid var(--gold)}
+.csig .rq{font-family:"Aref Ruqaa",Cairo,serif;font-weight:700;font-size:28px;color:var(--navy);line-height:1.2}.csig .mp{font-size:13px;color:#b07f12;display:block}
 .hide{display:none!important}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
-.top .home{text-decoration:none;font-size:22px;min-width:44px;min-height:44px;display:inline-grid;place-items:center;border-radius:12px;background:#fff;border:1px solid var(--line);margin-inline-end:6px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
-<header class="top"><a class="home" href="index.html" aria-label="الصفحة الرئيسية">🏠</a><b id="pgTitle">الامتحانات الإلكترونية · علوم إعدادي</b><span class="brand">محمد عادل <i>| MASTER PHAGE</i></span></header>
+<header class="top"><a class="home" href="index.html" aria-label="الصفحة الرئيسية">🏠</a><b id="pgTitle">الامتحانات الإلكترونية · علوم إعدادي</b><span class="brand"><span class="mp">MASTER PHAGE</span><img src="teacher.jpg" alt="محمد عادل"></span></header>
 
 <main class="wrap" id="sSetup">
- <section class="card hero"><h1 id="heroT">جاهز للامتحان؟</h1><p id="heroP">اختار صفك والوحدة وعدد الأسئلة، وابدأ. التصحيح بيطلع فورًا ومعاه مراجعة الأسئلة اللي غلطت فيها.</p></section>
+ <section class="card hero"><img class="hpic" id="heroImg" src="img/class.jpg" alt="مستر محمد عادل بيشرح للطلبة"><div><h1 id="heroT">جاهز للامتحان؟</h1><p id="heroP">اختار صفك والوحدة وعدد الأسئلة، وابدأ. التصحيح بيطلع فورًا ومعاه مراجعة الأسئلة اللي غلطت فيها.</p></div></section>
  <section class="card">
   <label class="l" for="nm">اسمك</label><input type="text" id="nm" placeholder="اكتب اسمك هنا" autocomplete="name">
   <label class="l">الصف</label><div class="chips" id="cG"></div>
@@ -92,7 +104,7 @@ input[type=text]{width:100%;min-height:48px;border:2px solid var(--line);border-
  <div class="prog"><i id="pg"></i></div>
  <section class="card"><div class="meta" id="qNo"></div><p class="q" id="qT"></p><div class="opts" id="qO"></div>
   <div class="nav"><button id="bPrev">السابق</button><button id="bFlag">علّم للمراجعة</button><button class="pri" id="bNext">التالي</button></div></section>
- <section class="card"><b>خريطة الأسئلة</b> <span class="meta">(الأزرق = اتجاوب، البرتقالي = متعلّم للمراجعة)</span><div class="map" id="map"></div>
+ <section class="card"><b>خريطة الأسئلة</b> <span class="meta">(الكحلي = اتجاوب، الذهبي = متعلّم للمراجعة)</span><div class="map" id="map"></div>
   <div class="row"><button class="org" id="bSub">سلّم الامتحان</button></div></section>
 </main>
 
@@ -117,7 +129,7 @@ const LA={'التركيب الذري للمادة':'تركيب الذرة','ال
 function lessonOf(q){if(q.g!==1||!q.l)return null;const b=q.l.replace(/\s*\([^)]*\)\s*$/,'');return LA[b]||b}
 function lessons(){if(C.u==='all')return[];return[...new Set(Q.filter(q=>q.g===C.g&&q.t===C.t&&q.u===C.u).map(lessonOf).filter(Boolean))]}
 if(CLASS){C.g=1;C.n=10;C.m=10;document.title='امتحان الحصة · منصة محمد عادل';$('#pgTitle').textContent='امتحان الحصة · علوم إعدادي';$('#heroT').textContent='امتحان الحصة ⏱️';
- $('#heroP').textContent='اختار صفك والوحدة والدرس، وجاوب 10 أسئلة في 10 دقايق. النتيجة بتطلع فورًا، ابعتها لمستر محمد.';$('#nmWrap').classList.add('hide');$('#bGo').textContent='ابدأ امتحان الحصة'}let EX=null,timer=0;
+ $('#heroImg').src='img/white.jpg';$('#heroP').textContent='اختار صفك والوحدة والدرس، وجاوب 10 أسئلة في 10 دقايق. النتيجة بتطلع فورًا، ابعتها لمستر محمد.';$('#nmWrap').classList.add('hide');$('#bGo').textContent='ابدأ امتحان الحصة'}let EX=null,timer=0;
 function units(){return [...new Set(Q.filter(q=>q.g===C.g&&q.t===C.t).map(q=>q.u))]}
 function pool(){return Q.filter(q=>q.g===C.g&&q.t===C.t&&(C.u==='all'||q.u===C.u)&&(C.md==='all'||String(q.md)===String(C.md))&&(!CLASS||C.ls==='all'||lessonOf(q)===C.ls))}
 function models(){return C.u==='all'?[]:[...new Set(Q.filter(q=>q.g===C.g&&q.t===C.t&&q.u===C.u&&q.md).map(q=>q.md))]}
@@ -155,7 +167,7 @@ function finish(){clearInterval(timer);$('#mSub').classList.remove('on');const n
  EX.res={ok,n,pct,gr:gr[0],sec,d};
  $('#cert').innerHTML=`<div class="meta">${EX.cfg.n===10&&CLASS?'نتيجة امتحان الحصة':'نتيجة امتحان العلوم'} · ${esc(GN[EX.cfg.g])} · ${esc(TN[EX.cfg.t])}</div><h2 style="font-size:24px;margin:6px 0">${esc(EX.name)}</h2>
   <div class="score">${ok} / ${n}</div><div class="grade" style="background:${gr[1]}1a;color:${gr[1]}">${gr[0]} · ${pct}%</div>
-  <p class="meta">${esc(EX.cfg.u==='all'?'كل الوحدات':EX.cfg.u)}${CLASS&&EX.cfg.ls!=='all'?' · '+esc(EX.cfg.ls):''}${EX.cfg.md!=='all'?' · نموذج '+esc(EX.cfg.md):''} · الوقت: ${sec/60|0} دقيقة و${sec%60} ثانية · ${d}</p><p style="font-weight:800;margin:0">محمد عادل <bdi>| MASTER PHAGE</bdi></p>`;
+  <p class="meta">${esc(EX.cfg.u==='all'?'كل الوحدات':EX.cfg.u)}${CLASS&&EX.cfg.ls!=='all'?' · '+esc(EX.cfg.ls):''}${EX.cfg.md!=='all'?' · نموذج '+esc(EX.cfg.md):''} · الوقت: ${sec/60|0} دقيقة و${sec%60} ثانية · ${d}</p><div class="csig"><img src="teacher.jpg" alt=""><div><span class="rq">محمد عادل</span><span class="mp">MASTER PHAGE</span></div></div>`;
  $('#rev').innerHTML=wrong.length?wrong.map(({it,j})=>`<div><b>${esc(it.q)}</b>إجابتك: <span class="ngc">${j==null?'لم تُجب':esc(it.opts[j].text)}</span><br>الصح: <span class="okc">${esc(it.opts.find(o=>o.correct).text)}</span>${it.c?`<br><small>${esc(it.c)}</small>`:''}<br><small class="meta">${esc(it.l)}</small></div>`).join(''):'<div style="border-inline-start-color:var(--ok)">ولا غلطة! برافو عليك 👏</div>';
  show('sRes');}
 function show(id){['sSetup','sExam','sRes'].forEach(x=>$('#'+x).classList.toggle('hide',x!==id));scrollTo(0,0)}
