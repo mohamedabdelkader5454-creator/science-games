@@ -91,7 +91,7 @@ input[type=text]:focus{border-color:var(--gold)}
 .hide{display:none!important}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
-<style>.hero h1,.ch,.score,.gobar .pri,.top b{font-family:"El Messiri",Cairo,sans-serif;font-weight:700}.hero h1{font-size:clamp(32px,8.6vw,44px)}.ch{font-size:20px}.score{font-weight:700}.hpic{object-position:50% 12%}</style>
+<style>.hero h1,.ch,.score,.gobar .pri,.top b{font-family:"El Messiri",Cairo,sans-serif;font-weight:700}.hero h1{font-size:clamp(32px,8.6vw,44px)}.ch{font-size:20px}.score{font-weight:700}.hpic{aspect-ratio:4/3;max-height:none;object-position:45% 0%}@media (min-width:620px){.hpic{aspect-ratio:4/5}}</style>
 </head>
 <body>
 <header class="top"><a class="home" href="index.html" aria-label="الصفحة الرئيسية">🏠</a><b id="pgTitle">الامتحانات الإلكترونية · علوم إعدادي</b><span class="brand"><span class="mp">MASTER PHAGE</span><img src="teacher.jpg" alt="محمد عادل"></span></header>
@@ -145,8 +145,8 @@ const LA={'التركيب الذري للمادة':'تركيب الذرة','ال
 function lessonOf(q){if(q.g!==1||!q.l)return null;const b=q.l.replace(/\s*\([^)]*\)\s*$/,'');return LA[b]||b}
 function lessons(){if(C.u==='all')return[];return[...new Set(Q.filter(q=>q.g===C.g&&q.t===C.t&&q.u===C.u).map(lessonOf).filter(Boolean))]}
 if(CLASS){C.g=1;C.n=10;C.m=10;document.title='امتحان الحصة · منصة محمد عادل';$('#pgTitle').textContent='امتحان الحصة · علوم إعدادي';$('#heroT').textContent='امتحان الحصة ⏱️';
- $('#heroImg').src='img/paper.jpg';$('#heroImg').style.objectPosition='50% 12%';$('#heroP').textContent='اختار صفك والوحدة والدرس، وجاوب 10 أسئلة في 10 دقايق. النتيجة بتطلع فورًا، ابعتها لمستر محمد.';$('#nmWrap').classList.add('hide');$('#bGo').textContent='ابدأ امتحان الحصة'}
-if(HW){C.n=QN;C.m=QM;document.title='الواجب · منصة محمد عادل';$('#pgTitle').textContent='الواجب · علوم إعدادي';$('#heroT').textContent='الواجب 📒';$('#heroImg').src='img/white.jpg';$('#heroImg').style.objectPosition='50% 10%';
+ $('#heroImg').src='img/paper.jpg';$('#heroImg').style.objectPosition='50% 2%';$('#heroP').textContent='اختار صفك والوحدة والدرس، وجاوب 10 أسئلة في 10 دقايق. النتيجة بتطلع فورًا، ابعتها لمستر محمد.';$('#nmWrap').classList.add('hide');$('#bGo').textContent='ابدأ امتحان الحصة'}
+if(HW){C.n=QN;C.m=QM;document.title='الواجب · منصة محمد عادل';$('#pgTitle').textContent='الواجب · علوم إعدادي';$('#heroT').textContent='الواجب 📒';$('#heroImg').src='img/white.jpg';$('#heroImg').style.objectPosition='50% 0%';
  $('#heroP').textContent='اختار صفك والوحدة والدرس، وحل 15 سؤال من بنك الأسئلة على راحتك من غير وقت. النتيجة بتطلع فورًا، ابعتها لمستر محمد.';$('#bGo').textContent='ابدأ الواجب'}let EX=null,timer=0;
 function units(){return [...new Set(Q.filter(q=>q.g===C.g&&q.t===C.t).map(q=>q.u))]}
 function pool(){return Q.filter(q=>q.g===C.g&&q.t===C.t&&(C.u==='all'||q.u===C.u)&&(C.md==='all'||String(q.md)===String(C.md))&&(!CLASS||C.ls==='all'||lessonOf(q)===C.ls))}
